@@ -70,7 +70,7 @@
           <mat-datepicker #endPicker></mat-datepicker>
           <mat-hint>{{ 'PROMOTIONS.FORM.DATE_OPTIONAL' | translate }}</mat-hint>
           <mat-error>
-            <!-- greška polja (neispravan datum, server) ima prednost; inače greška grupe -->
+            <!-- a field error (invalid date, server) takes priority; otherwise the group error -->
             @if (form.controls.endsAtUtc.invalid) {
               <app-fit-field-error [control]="form.controls.endsAtUtc" />
             } @else if (form.hasError('dateRange')) {

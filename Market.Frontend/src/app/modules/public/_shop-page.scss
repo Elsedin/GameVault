@@ -1,6 +1,6 @@
-// Zajednički stilovi stranica prodavnice (korpa, checkout, konvertor).
-// Koristi se kao: @use '../shop-page';  pa  .cart-page { @include shop-page.page; }
-// Mixini (a ne gotove klase) → u CSS komponente ulazi samo ono što komponenta koristi.
+// Shared styles for store pages (cart, checkout, converter).
+// Used as: @use '../shop-page';  then  .cart-page { @include shop-page.page; }
+// Mixins (rather than ready-made classes) → only what the component uses ends up in its CSS.
 
 $primary-blue: #4a90e2;
 $light-blue: #e8f4fd;
@@ -53,7 +53,7 @@ $text-light: #666666;
   }
 }
 
-// napomena "Narudžba se obračunava u KM ..."
+// note "Narudžba se obračunava u KM ..."
 @mixin km-note {
   display: flex;
   align-items: flex-start;

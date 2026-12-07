@@ -163,7 +163,7 @@
         </th>
         <td mat-cell *matCellDef="let order">
           <div class="action-buttons">
-            <!-- uređivanje stavki: backend dozvoljava samo za narudžbe u statusu Draft -->
+            <!-- editing line items: the backend allows it only for orders in Draft status -->
             @if (order.status === OrderStatusType.Draft) {
               <a
                 mat-icon-button

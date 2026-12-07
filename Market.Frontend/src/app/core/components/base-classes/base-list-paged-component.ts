@@ -28,8 +28,8 @@ export abstract class BaseListPagedComponent<TItem, TRequest extends BasePagedQu
     this.totalItems = result.totalItems;
     this.totalPages = result.totalPages;
 
-    // Tražena stranica više ne postoji (npr. obrisan je zadnji red na zadnjoj stranici)
-    // → učitaj zadnju postojeću stranicu umjesto prikaza prazne tabele.
+    // The requested page no longer exists (e.g. the last row on the last page was deleted)
+    // → load the last existing page instead of showing an empty table.
     const lastPage = Math.max(1, result.totalPages);
     if (result.items.length === 0 && this.paging.page > lastPage) {
       this.goToPage(lastPage);

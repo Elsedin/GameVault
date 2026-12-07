@@ -31,7 +31,7 @@ import { ApiUrlPipe } from './pipes/api-url.pipe';
   ],
   imports: [
     CommonModule,
-    // routerLink u StoreHeaderComponent (samo direktive, bez ruta)
+    // routerLink in StoreHeaderComponent (directives only, no routes)
     RouterModule,
     ReactiveFormsModule,
     FormsModule,

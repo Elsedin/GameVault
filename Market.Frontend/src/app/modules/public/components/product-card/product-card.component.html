@@ -3,7 +3,7 @@
     @if (product.imageUrl | apiUrl; as src) {
       <img [src]="src" [alt]="product.name" loading="lazy" />
     } @else {
-      <!-- placeholder kad proizvod nema sliku -->
+      <!-- placeholder when the product has no image -->
       <mat-icon class="placeholder" aria-hidden="true">inventory_2</mat-icon>
     }
   </div>

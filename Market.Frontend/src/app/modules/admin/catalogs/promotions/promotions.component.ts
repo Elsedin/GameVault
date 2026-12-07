@@ -15,8 +15,8 @@ import { DialogHelperService } from '../../../shared/services/dialog-helper.serv
 import { DialogButton } from '../../../shared/models/dialog-config.model';
 
 /**
- * Promocije – lista (/admin/promotions): pretraga, filter aktivne/neaktivne, straničenje, brisanje.
- * Dodavanje i izmjena su na posebnoj stranici (PromotionUpsertComponent).
+ * Promotions — list (/admin/promotions): search, active/inactive filter, paging, delete.
+ * Add and edit are on a separate page (PromotionUpsertComponent).
  */
 @Component({
   selector: 'app-promotions',
@@ -37,7 +37,7 @@ export class PromotionsComponent
   readonly displayedColumns = ['image', 'title', 'isActive', 'period', 'sortOrder', 'actions'];
 
   readonly searchControl = new FormControl('', { nonNullable: true });
-  /** null = sve, true = aktivne, false = neaktivne */
+  /** null = all, true = active, false = inactive */
   readonly activeControl = new FormControl<boolean | null>(null);
 
   constructor() {

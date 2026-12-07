@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import {GetProductCategoryByIdQueryDto} from '../../../../../api-services/product-categories/product-categories-api.model';
 
-/** Tipizirana forma kategorije: form.controls.name.value je string, ne any. */
+/** Typed category form: form.controls.name.value is a string, not any. */
 export interface ProductCategoryForm {
   name: FormControl<string>;
   isEnabled: FormControl<boolean>;
@@ -11,11 +11,11 @@ export interface ProductCategoryForm {
 /**
  * Service for creating and managing product category forms.
  * Used in modal dialog for both create and edit operations.
- * Poruke grešaka prikazuje <app-fit-field-error> (core/forms/validation-messages.ts).
+ * Error messages are shown by <app-fit-field-error> (core/forms/validation-messages.ts).
  */
 @Injectable()
 export class ProductCategoryFormService {
-  /** isto kao ProductCategoryEntity.Constraints.NameMaxLength na backendu */
+  /** the same as ProductCategoryEntity.Constraints.NameMaxLength on the backend */
   readonly nameMaxLength = 100;
 
   /**
@@ -32,7 +32,7 @@ export class ProductCategoryFormService {
           Validators.maxLength(this.nameMaxLength)
         ]
       }),
-      // nova kategorija je aktivna; backend vraća 409 ako se gasi kategorija sa aktivnim proizvodima
+      // a new category is active; the backend returns 409 if a category with active products is turned off
       isEnabled: new FormControl(category?.isEnabled ?? true, { nonNullable: true })
     });
   }

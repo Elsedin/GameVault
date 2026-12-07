@@ -34,9 +34,9 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatTreeModule } from '@angular/material/tree';
 
-// DateAdapter za mat-datepicker (MatNativeDateModule) NIJE ovdje nego jednom u app-module.ts
-// (BsDateAdapter): modul iz ove liste importuje i svaki lazy modul preko SharedModule-a,
-// a lazy modul bi tada dobio vlastiti NativeDateAdapter umjesto bosanskog.
+// The DateAdapter for mat-datepicker (MatNativeDateModule) is NOT here; it is provided once in app-module.ts
+// (BsDateAdapter): every lazy module also imports a module from this list via SharedModule,
+// and a lazy module would then get its own NativeDateAdapter instead of the Bosnian one.
 export const materialModules = [
   MatAutocompleteModule,
   MatBadgeModule,

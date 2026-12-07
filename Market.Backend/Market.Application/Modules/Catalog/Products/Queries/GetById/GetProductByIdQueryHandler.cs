@@ -8,11 +8,9 @@ public class GetProductByIdQueryHandler(IAppDbContext context, IAppCurrentUser c
         var q = context.Products
             .Where(c => c.Id == request.Id);
 
-        // Same visibility rule as the product list: only the administrator sees disabled products
-        // and products in disabled categories; for everyone else they do not exist (404).
         if (!currentUser.IsAdmin)
         {
-            q = q.Where(x => x.IsEnabled && x.Category!.IsEnabled);
+            q = q.Where(x => x.IsPublished);
         }
 
         var dto = await q
@@ -20,13 +18,11 @@ public class GetProductByIdQueryHandler(IAppDbContext context, IAppCurrentUser c
             {
                 Id = x.Id,
                 Name = x.Name,
-                IsEnabled = x.IsEnabled,
+                IsPublished = x.IsPublished,
+                Status = x.Status,
                 Description = x.Description,
-                Price = x.Price,
-                StockQuantity = x.StockQuantity,
-                CategoryName = x.Category!.Name,
-                CategoryId = x.CategoryId,
-                ImageUrl = x.ImageUrl
+                PriceBam = x.PriceBam,
+                CoverImagePath = x.CoverImagePath
             })
             .FirstOrDefaultAsync(cancellationToken);
 

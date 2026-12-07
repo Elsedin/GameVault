@@ -58,7 +58,7 @@ public partial class DatabaseContext
     {
         base.OnModelCreating(modelBuilder);
 
-        // učitaj sve konfiguracije iz Infrastructure.Database.Configurations
+        // Load every configuration from Infrastructure.Database.Configurations
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(DatabaseContext).Assembly);
 
         ApplyGlobalFielters(modelBuilder);

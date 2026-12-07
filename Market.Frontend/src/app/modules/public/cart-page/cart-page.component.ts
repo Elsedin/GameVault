@@ -3,8 +3,8 @@ import { CartService } from '../../../core/services/cart/cart.service';
 import { CurrencyService } from '../../../core/services/currency/currency.service';
 
 /**
- * Korpa (/cart, anonimno). Narudžba se pravi na /checkout, koji traži prijavu:
- * neprijavljen korisnik ide na login i vraća se na checkout (myAuthGuard + returnUrl).
+ * Cart (/cart, anonymous). The order is placed on /checkout, which requires sign-in:
+ * a signed-out user goes to login and returns to checkout (myAuthGuard + returnUrl).
  */
 @Component({
   selector: 'app-cart-page',

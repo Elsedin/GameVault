@@ -5,9 +5,9 @@ import { AuthFacadeService } from '../services/auth/auth-facade.service';
 import { CurrentUserService } from '../services/auth/current-user.service';
 
 /**
- * Guard za rute koje traže prijavu i/ili ulogu.
+ * Guard for routes that require sign-in and/or a role.
  *
- * Pravila se zadaju u ruti preko helpera myAuthData():
+ * Rules are set on the route via the myAuthData() helper:
  *   {
  *     path: 'admin',
  *     canActivate: [myAuthGuard],
@@ -15,13 +15,13 @@ import { CurrentUserService } from '../services/auth/current-user.service';
  *     ...
  *   }
  *
- * Guard može stajati i na jednoj child ruti (vidi /checkout u public-routing-module.ts).
+ * The guard can also sit on a single child route (see /checkout in public-routing-module.ts).
  *
- * Neprijavljen korisnik ide na /auth/login?returnUrl=<tražena adresa>, a login ga poslije
- * vrati tamo (samo na putanju unutar aplikacije – vidi core/services/auth/return-url.ts).
+ * An unsigned-in user goes to /auth/login?returnUrl=<requested address>, and login later
+ * sends them back there (only to a path inside the app – see core/services/auth/return-url.ts).
  *
- * Napomena: guard samo štiti UI (navigaciju). Pravu zaštitu podataka radi backend
- * ([Authorize] / policy) – frontend se uvijek može zaobići.
+ * Note: the guard only protects the UI (navigation). Real data protection is done by the backend
+ * ([Authorize] / policy) – the frontend can always be bypassed.
  */
 export const myAuthGuard: CanActivateFn = (
   route: ActivatedRouteSnapshot,
@@ -31,28 +31,28 @@ export const myAuthGuard: CanActivateFn = (
   const currentUser = inject(CurrentUserService);
   const router = inject(Router);
 
-  // myAuthData() pakuje pravila pod ključ "auth"
+  // myAuthData() packs the rules under the "auth" key
   const authData = (route.data['auth'] ?? {}) as MyAuthRouteData;
 
   const requireAdmin = authData.requireAdmin === true;
   const requireManager = authData.requireManager === true;
   const requireEmployee = authData.requireEmployee === true;
-  // traženje bilo koje uloge podrazumijeva i prijavu
+  // requiring any role also implies sign-in
   const requireAuth =
     authData.requireAuth === true || requireAdmin || requireManager || requireEmployee;
 
-  // Ako ne traži auth → pusti (javne rute)
+  // If auth is not required → allow (public routes)
   if (!requireAuth) {
     return true;
   }
 
-  // 1) user nije logiran ili mu je sesija istekla → login, uz adresu na koju se vraća
+  // 1) the user is not logged in or their session has expired → login, with the address to return to
   const user = currentUser.snapshot;
   if (!user || !auth.hasValidSession()) {
     return router.createUrlTree(['/auth/login'], { queryParams: { returnUrl: state.url } });
   }
 
-  // 2) role check – ako user nema traženu ulogu → njegova početna ruta
+  // 2) role check – if the user does not have the required role → their home route
   if (
     (requireAdmin && !user.isAdmin) ||
     (requireManager && !user.isManager) ||

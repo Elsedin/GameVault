@@ -1,7 +1,7 @@
-// Zajednički izgled novih admin stranica (promocije, kursna lista, izmjena narudžbe).
-// Isti stil kao postojeće stranice (proizvodi, narudžbe), ali na jednom mjestu:
+// Shared look of the newer admin pages (promotions, exchange rates, order edit).
+// The same style as the existing pages (products, orders), but in one place:
 //   @use '../../admin-page';      .container { @include admin-page.container; }
-// Mixini (a ne gotove klase) → u CSS komponente ulazi samo ono što komponenta koristi.
+// Mixins (rather than ready-made classes) → only what the component uses ends up in its CSS.
 
 $primary-color: #4976b5;
 $primary-dark: #3a5e91;
@@ -27,7 +27,7 @@ $card-shadow: 0 2px 8px rgba(73, 118, 181, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
   box-shadow: $card-shadow;
 }
 
-// naslov stranice sa ikonom lijevo i akcijama desno
+// page title with an icon on the left and actions on the right
 @mixin header-card {
   @include card;
   display: flex;

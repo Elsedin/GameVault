@@ -17,8 +17,8 @@ import { getErrorMessage } from '../../../../../core/interceptors/error-logging-
 import { ToasterService } from '../../../../../core/services/toaster.service';
 
 /**
- * Tipizirana forma promocije. Imena kontrola = imena polja API-ja (startsAtUtc, endsAtUtc),
- * pa applyServerErrors grešku servera na "endsAtUtc" prikaže ispod polja "Kraj".
+ * Typed promotion form. Control names match the API field names (startsAtUtc, endsAtUtc),
+ * so applyServerErrors shows a server error on "endsAtUtc" under the "Kraj" field.
  */
 interface PromotionForm {
   title: FormControl<string>;
@@ -26,19 +26,19 @@ interface PromotionForm {
   targetUrl: FormControl<string>;
   isActive: FormControl<boolean>;
   sortOrder: FormControl<number | null>;
-  /** Date iz datepickera (kalendarski dan); u API ide kao UTC ISO string */
+  /** Date from the datepicker (calendar day); sent to the API as a UTC ISO string */
   startsAtUtc: FormControl<Date | null>;
   endsAtUtc: FormControl<Date | null>;
 }
 
 /**
- * Dodavanje i izmjena promocije (/admin/promotions/add, /admin/promotions/:id/edit).
+ * Add and edit a promotion (/admin/promotions/add, /admin/promotions/:id/edit).
  *
- * PRIMJERI na ovoj formi:
- * - URL validatori (AppValidators.absoluteHttpUrl, httpUrlOrAppPath)
- * - PERIOD sa dva mat-datepickera + CROSS-FIELD validator (AppValidators.dateRange na grupi):
- *   kraj mora biti nakon početka; greška se prikazuje ispod polja "Kraj"
- *   (CrossFieldErrorStateMatcher), a ista greška sa servera stiže na polje endsAtUtc.
+ * EXAMPLES on this form:
+ * - URL validators (AppValidators.absoluteHttpUrl, httpUrlOrAppPath)
+ * - a PERIOD with two mat-datepickers + a CROSS-FIELD validator (AppValidators.dateRange on the group):
+ *   the end must be after the start; the error is shown under the "Kraj" field
+ *   (CrossFieldErrorStateMatcher), and the same error from the server arrives on the endsAtUtc field.
  */
 @Component({
   selector: 'app-promotion-upsert',
@@ -57,11 +57,11 @@ export class PromotionUpsertComponent
   private translate = inject(TranslateService);
   private destroyRef = inject(DestroyRef);
 
-  /** isto kao PromotionEntity.Constraints na backendu */
+  /** the same as PromotionEntity.Constraints on the backend */
   readonly titleMaxLength = 120;
   readonly urlMaxLength = 500;
 
-  /** polje "Kraj" je u grešci i kad je greška 'dateRange' na grupi */
+  /** the "Kraj" field is in error when the group has the 'dateRange' error too */
   readonly dateRangeMatcher = new CrossFieldErrorStateMatcher('dateRange');
 
   promotionId: number | null = null;
@@ -133,7 +133,7 @@ export class PromotionUpsertComponent
     });
   }
 
-  /** Slika iz polja imageUrl, samo ako je URL ispravan (za pregled ispod polja). */
+  /** Image from the imageUrl field, only if the URL is valid (for the preview under the field). */
   get imagePreview(): string | null {
     const control = this.form.controls.imageUrl;
     return control.value && control.valid ? control.value : null;
@@ -167,7 +167,7 @@ export class PromotionUpsertComponent
         startsAtUtc: new FormControl<Date | null>(null),
         endsAtUtc: new FormControl<Date | null>(null)
       },
-      // CROSS-FIELD: validator na GRUPI, jer poredi dva polja
+      // CROSS-FIELD: validator on the GROUP, because it compares two fields
       { validators: AppValidators.dateRange('startsAtUtc', 'endsAtUtc') }
     );
   }

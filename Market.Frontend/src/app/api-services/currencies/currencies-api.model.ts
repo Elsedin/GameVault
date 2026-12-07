@@ -1,54 +1,54 @@
 import { BasePagedQuery } from '../../core/models/paging/base-paged-query';
 import { PageResult } from '../../core/models/paging/page-result';
 
-// Bazna valuta je BAM (KM). rateToBase = koliko KM vrijedi 1 jedinica valute (EUR = 1.95583).
+// The base currency is BAM (KM). rateToBase = how many KM one unit of the currency is worth (EUR = 1.95583).
 
 // === QUERIES (READ) ===
 
 /**
- * Response item for GET /Currencies (anonimno; samo omogućene valute, bazna prva)
+ * Response item for GET /Currencies (anonymous; enabled currencies only, base first)
  * Corresponds to: ListCurrenciesQueryDto.cs
  */
 export interface ListCurrenciesQueryDto {
-  /** ISO 4217, npr. "BAM", "EUR" */
+  /** ISO 4217, e.g. "BAM", "EUR" */
   code: string;
   name: string;
-  /** npr. "KM", "€" */
+  /** e.g. "KM", "€" */
   symbol: string;
-  /** na koliko decimala se zaokružuje iznos u ovoj valuti */
+  /** how many decimal places amounts in this currency are rounded to */
   decimalPlaces: number;
   isBase: boolean;
-  /** kurs koji važi sada (1 za baznu); null = valuta još nema kurs */
+  /** rate that applies now (1 for the base); null = the currency has no rate yet */
   rateToBase: number | null;
-  /** od kada važi trenutni kurs (ISO, UTC); null za baznu i za valutu bez kursa */
+  /** since when the current rate applies (ISO, UTC); null for the base and for a currency without a rate */
   rateValidFromUtc: string | null;
 }
 
 /**
- * Query parameters for GET /Currencies/convert (anonimno)
+ * Query parameters for GET /Currencies/convert (anonymous)
  * Corresponds to: ConvertCurrencyQuery.cs
  */
 export interface ConvertCurrencyRequest {
   amount: number;
   from: string;
   to: string;
-  /** kursevi koji su važili u tom trenutku (ISO, UTC); bez njega → sada */
+  /** rates that applied at that moment (ISO, UTC); without it → now */
   atUtc?: string | null;
 }
 
 /**
- * Response for GET /Currencies/convert – server je izvor istine za konverziju
+ * Response for GET /Currencies/convert – the server is the source of truth for conversion
  * Corresponds to: ConvertCurrencyQueryDto.cs
  */
 export interface ConvertCurrencyQueryDto {
   amount: number;
   from: string;
   to: string;
-  /** zaokruženo na decimale ciljne valute */
+  /** rounded to the target currency's decimal places */
   convertedAmount: number;
-  /** efektivni kurs from → to (6 decimala) */
+  /** effective rate from → to (6 decimal places) */
   rate: number;
-  /** od kada važe primijenjeni kursevi (ISO, UTC) */
+  /** since when the applied rates are valid (ISO, UTC) */
   rateDateUtc: string;
 }
 
@@ -61,7 +61,7 @@ export class ListExchangeRatesRequest extends BasePagedQuery {
 }
 
 /**
- * Response item for GET /Currencies/rates (najnoviji prvi)
+ * Response item for GET /Currencies/rates (newest first)
  * Corresponds to: ListExchangeRatesQueryDto.cs
  */
 export interface ListExchangeRatesQueryDto {
@@ -70,7 +70,7 @@ export interface ListExchangeRatesQueryDto {
   rateToBase: number;
   /** ISO string (UTC) */
   validFromUtc: string;
-  /** npr. "Ručni unos", "Frankfurter (ECB)" */
+  /** e.g. "Ručni unos", "Frankfurter (ECB)" */
   source: string;
 }
 
@@ -82,13 +82,13 @@ export type ListExchangeRatesResponse = PageResult<ListExchangeRatesQueryDto>;
 // === COMMANDS (WRITE) ===
 
 /**
- * Command for POST /Currencies/rates (Admin) – kursevi se ne mijenjaju, dodaje se novi
+ * Command for POST /Currencies/rates (Admin) – rates are not changed; a new one is added
  * Corresponds to: CreateExchangeRateCommand.cs
  */
 export interface CreateExchangeRateCommand {
-  /** valuta koja nije bazna, npr. "USD" */
+  /** a currency that is not the base, e.g. "USD" */
   currencyCode: string;
-  /** > 0, najviše 6 decimala */
+  /** > 0, at most 6 decimal places */
   rateToBase: number;
   /** ISO string (UTC) */
   validFromUtc: string;
@@ -99,10 +99,10 @@ export interface CreateExchangeRateCommand {
  * Corresponds to: RefreshExchangeRatesCommandDto.cs
  */
 export interface RefreshExchangeRatesCommandDto {
-  /** broj novih kurseva */
+  /** number of new rates */
   updated: number;
-  /** izvor, npr. "Frankfurter (ECB)" */
+  /** source, e.g. "Frankfurter (ECB)" */
   source: string;
-  /** omogućene valute koje izvor ne objavljuje (nisu ažurirane) */
+  /** enabled currencies that the source does not publish (they were not updated) */
   skipped: string[];
 }

@@ -40,7 +40,7 @@ const routes: Routes = [
         component: ProductCategoriesComponent,
       },
 
-      // PROMOTIONS (baneri na početnoj stranici)
+      // PROMOTIONS (banners on the home page)
       {
         path: 'promotions',
         component: PromotionsComponent,
@@ -60,7 +60,7 @@ const routes: Routes = [
         component: AdminOrdersComponent,
       },
       {
-        // canDeactivate: pita prije napuštanja stranice sa nesačuvanim izmjenama
+        // canDeactivate: asks before leaving a page with unsaved changes
         path: 'orders/:id/edit',
         component: OrderEditComponent,
         canDeactivate: [unsavedChangesGuard],
@@ -72,13 +72,13 @@ const routes: Routes = [
         component: ExchangeRatesComponent,
       },
 
-      // POSTAVKE APLIKACIJE (prazna stranica – ovdje idu postavke vaše aplikacije)
+      // APPLICATION SETTINGS (empty page — your application's settings go here)
       {
         path: 'settings',
         component: AdminSettingsComponent,
       },
 
-      // MOJ PROFIL (ista stranica kao /client/profile, deklarisana u AccountModule)
+      // MY PROFILE (the same page as /client/profile, declared in AccountModule)
       {
         path: 'profile',
         component: MyProfileComponent,

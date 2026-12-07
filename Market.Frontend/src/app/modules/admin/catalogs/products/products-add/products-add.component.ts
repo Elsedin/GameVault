@@ -67,12 +67,12 @@ export class ProductsAddComponent
     this.api.create(command).subscribe({
       next: ({ id }) => {
         this.stopLoading();
-        // slika se dodaje na stranici za izmjenu (upload traži id proizvoda)
+        // the image is added on the edit page (upload needs the product id)
         this.toaster.success(this.translate.instant('PRODUCTS.DIALOGS.SUCCESS_CREATE_ADD_IMAGE'));
         this.router.navigate(['/admin/products', id, 'edit']);
       },
       error: (err) => {
-        // greške polja idu u mat-error, opšta poruka u error-banner; forma ostaje popunjena
+        // field errors go into mat-error, the general message into the error-banner; the form stays filled in
         this.stopLoading(applyServerErrors(this.form, err));
         console.error('Create product error:', err);
       }
@@ -80,7 +80,7 @@ export class ProductsAddComponent
   }
 
   private loadCategories(): void {
-    // dropdown treba SVE kategorije → allItemsPaging (default paging je 10 po stranici)
+    // the dropdown needs ALL categories → allItemsPaging (the default paging is 10 per page)
     this.categoriesApi
       .list({ onlyEnabled: true, paging: allItemsPaging })
       .pipe(takeUntilDestroyed(this.destroyRef))

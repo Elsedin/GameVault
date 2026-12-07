@@ -1,7 +1,7 @@
 /**
- * Najveće dužine polja korisnika – isto kao MarketUserEntity.Constraints na backendu.
- * Koriste ih registracija (auth/register) i profil (account/my-profile).
- * Pravilo lozinke je u core/forms/validators.ts (AppValidators.password).
+ * Maximum lengths of user fields — the same as MarketUserEntity.Constraints on the backend.
+ * Used by registration (auth/register) and the profile (account/my-profile).
+ * The password rule is in core/forms/validators.ts (AppValidators.password).
  */
 export const USER_CONSTRAINTS = {
   firstnameMaxLength: 100,

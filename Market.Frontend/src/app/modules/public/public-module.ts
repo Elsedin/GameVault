@@ -21,7 +21,7 @@ import {ConverterComponent} from './converter/converter.component';
     CartPageComponent,
     CheckoutComponent,
     ConverterComponent,
-    // dijelovi stranica
+    // page pieces
     ProductCardComponent,
     PromotionsCarouselComponent,
     CartItemsComponent

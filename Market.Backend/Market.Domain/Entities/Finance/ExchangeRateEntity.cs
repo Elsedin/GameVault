@@ -35,7 +35,7 @@ public class ExchangeRateEntity : BaseEntity
     public DateTime ValidFromUtc { get; set; }
 
     /// <summary>
-    /// Where the rate comes from, e.g. "Ručni unos", "Frankfurter (ECB)".
+    /// Where the rate comes from, e.g. "Manual entry", "Frankfurter (ECB)".
     /// </summary>
     public string Source { get; set; } = string.Empty;
 

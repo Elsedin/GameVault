@@ -5,8 +5,8 @@ import { TranslateService } from '@ngx-translate/core';
 /**
  * Global toaster service for displaying notifications.
  * Uses Material Snackbar for consistent UI.
- * Tekst dugmeta "Zatvori" dolazi iz prevoda (COMMON.CLOSE); poruku prosljeđuje pozivalac
- * (već prevedenu, npr. translate.instant('...')).
+ * The "Zatvori" button text comes from translations (COMMON.CLOSE); the caller passes the message
+ * (already translated, e.g. translate.instant('...')).
  */
 @Injectable({
   providedIn: 'root'

@@ -23,18 +23,18 @@ import { CurrentUserDto } from './current-user.dto';
 import { JwtPayloadDto } from './jwt-payload.dto';
 
 /**
- * Glavni auth servis (façade).
- * - priča sa AuthApiService (HTTP)
- * - priča sa AuthStorageService (localStorage)
- * - dekodira JWT i drži CurrentUser kao signal
+ * Main auth service (facade).
+ * - talks to AuthApiService (HTTP)
+ * - talks to AuthStorageService (localStorage)
+ * - decodes the JWT and holds CurrentUser as a signal
  *
- * Koristi se u:
- * - interceptoru (getAccessToken, refresh)
- * - guardovima (isAuthenticated, isAdmin)
- * - komponentama (login, registracija, promjena lozinke, logout, navbar)
+ * Used in:
+ * - the interceptor (getAccessToken, refresh)
+ * - guards (isAuthenticated, isAdmin)
+ * - components (login, registration, password change, logout, navbar)
  *
- * Ovdje su samo pozivi koji mijenjaju tokene. Ostali auth pozivi (zaboravljena lozinka,
- * profil /api/auth/me) idu iz komponente direktno preko AuthApiService.
+ * Only calls that change tokens live here. Other auth calls (forgotten password,
+ * profile /api/auth/me) go from the component directly through AuthApiService.
  */
 @Injectable({ providedIn: 'root' })
 export class AuthFacadeService {
@@ -46,20 +46,20 @@ export class AuthFacadeService {
 
   private _currentUser = signal<CurrentUserDto | null>(null);
 
-  /** readonly signal za UI – čita se kao auth.currentUser() */
+  /** readonly signal for the UI – read as auth.currentUser() */
   currentUser = this._currentUser.asReadonly();
 
-  /** computed signali nad current userom */
+  /** computed signals over the current user */
   isAuthenticated = computed(() => !!this._currentUser());
   isAdmin = computed(() => this._currentUser()?.isAdmin ?? false);
   isManager = computed(() => this._currentUser()?.isManager ?? false);
   isEmployee = computed(() => this._currentUser()?.isEmployee ?? false);
 
-  /** Istek access tokena (ms od epohe), iz JWT "exp" claima. */
+  /** Access token expiry (ms since the epoch), from the JWT "exp" claim. */
   private accessTokenExpiresAtMs: number | null = null;
 
   constructor() {
-    // pokušaj inicijalizacije iz postojećeg access tokena
+    // try to initialize from an existing access token
     this.initializeFromToken();
   }
 
@@ -68,21 +68,21 @@ export class AuthFacadeService {
   // =========================================================
 
   /**
-   * Login korisnika (email + password).
-   * Snima tokene u storage, dekodira JWT i popunjava current user state.
+   * Sign the user in (email + password).
+   * Stores the tokens, decodes the JWT, and fills in the current user state.
    */
   login(payload: LoginCommand): Observable<void> {
     return this.api.login(payload).pipe(
       tap((response: LoginCommandDto) => {
         this.storage.saveLogin(response);           // access + refresh + expiries
-        this.decodeAndSetUser(response.accessToken); // popuni _currentUser
+        this.decodeAndSetUser(response.accessToken); // fill in _currentUser
       }),
       map(() => void 0)
     );
   }
 
   /**
-   * Registracija novog kupca. Backend vraća tokene (kao login), pa je korisnik odmah prijavljen.
+   * Register a new customer. The backend returns tokens (as with login), so the user is signed in immediately.
    */
   register(payload: RegisterCommand): Observable<void> {
     return this.api.register(payload).pipe(
@@ -95,9 +95,9 @@ export class AuthFacadeService {
   }
 
   /**
-   * Promjena lozinke prijavljenog korisnika.
-   * Server opoziva SVE sesije (ostali uređaji su odjavljeni) i vraća nove tokene za ovu –
-   * snimamo ih isto kao kod refresh-a, pa korisnik ovdje ostaje prijavljen.
+   * Change the password of the signed-in user.
+   * The server revokes ALL sessions (other devices are signed out) and returns new tokens for this one –
+   * we store them the same way as on refresh, so the user stays signed in here.
    */
   changePassword(payload: ChangePasswordCommand): Observable<void> {
     return this.api.changePassword(payload).pipe(
@@ -110,43 +110,43 @@ export class AuthFacadeService {
   }
 
   /**
-   * Logout korisnika:
-   * - lokalno očisti state i tokene
-   * - pokuša invalidirati refresh token na serveru (bez drame na error)
+   * Sign the user out:
+   * - locally clear state and tokens
+   * - try to invalidate the refresh token on the server (ignore errors)
    */
   logout(): Observable<void> {
     const refreshToken = this.storage.getRefreshToken();
 
-    // 1) lokalno očisti (optimistic logout)
+    // 1) clear locally (optimistic logout)
     this.clearUserState();
 
-    // 2) nema refresh tokena → nema ni API poziva
+    // 2) no refresh token → no API call either
     if (!refreshToken) {
       return of(void 0);
     }
 
     const payload: LogoutCommand = { refreshToken };
 
-    // 3) pokušaj server-side logout, ignoriši greške
+    // 3) try a server-side logout, ignore errors
     return this.api.logout(payload).pipe(catchError(() => of(void 0)));
   }
 
   /**
-   * Refresh access tokena – koristi refresh token.
-   * Poziva interceptor kada dobije 401.
+   * Refresh the access token – uses the refresh token.
+   * Called by the interceptor when it gets a 401.
    */
   refresh(payload: RefreshTokenCommand): Observable<RefreshTokenCommandDto> {
     return this.api.refresh(payload).pipe(
       tap((response: RefreshTokenCommandDto) => {
-        this.storage.saveRefresh(response);           // snimi nove tokene
-        this.decodeAndSetUser(response.accessToken);  // update current usera
+        this.storage.saveRefresh(response);           // store the new tokens
+        this.decodeAndSetUser(response.accessToken);  // update the current user
       })
     );
   }
 
   /**
-   * Utility za guardove/interceptore – očisti auth state i prebaci na /auth/login.
-   * Trenutna stranica ide kao returnUrl, pa se korisnik nakon ponovne prijave vraća na nju.
+   * Utility for guards/interceptors – clear auth state and go to /auth/login.
+   * The current page goes as returnUrl, so after signing in again the user returns to it.
    */
   redirectToLogin(): void {
     this.clearUserState();
@@ -157,10 +157,10 @@ export class AuthFacadeService {
   }
 
   /**
-   * Da li korisnik ima sesiju koju još može koristiti (koristi je guard):
-   * - nije prijavljen → ne
-   * - ima refresh token koji nije istekao → da (interceptor će na 401 obnoviti access token)
-   * - nema (važećeg) refresh tokena → access token mora još važiti
+   * Whether the user has a session they can still use (used by the guard):
+   * - not signed in → no
+   * - has a refresh token that has not expired → yes (the interceptor will renew the access token on 401)
+   * - has no (valid) refresh token → the access token must still be valid
    */
   hasValidSession(): boolean {
     if (!this._currentUser()) {
@@ -176,18 +176,18 @@ export class AuthFacadeService {
   }
 
   // =========================================================
-  // GETTERI ZA INTERCEPTOR
+  // GETTERS FOR THE INTERCEPTOR
   // =========================================================
 
   /**
-   * Access token za Authorization header.
+   * Access token for the Authorization header.
    */
   getAccessToken(): string | null {
     return this.storage.getAccessToken();
   }
 
   /**
-   * Refresh token za refresh poziv.
+   * Refresh token for the refresh call.
    */
   getRefreshToken(): string | null {
     return this.storage.getRefreshToken();
@@ -198,7 +198,7 @@ export class AuthFacadeService {
   // =========================================================
 
   /**
-   * Na startu aplikacije (konstruktor) – pokušaj obnoviti stanje iz postojećeg tokena.
+   * On application start (constructor) – try to restore state from an existing token.
    */
   private initializeFromToken(): void {
     const token = this.storage.getAccessToken();
@@ -208,7 +208,7 @@ export class AuthFacadeService {
   }
 
   /**
-   * Dekodiraj JWT i postavi current user state.
+   * Decode the JWT and set the current user state.
    */
   private decodeAndSetUser(token: string): void {
     try {
@@ -233,7 +233,7 @@ export class AuthFacadeService {
   }
 
   /**
-   * Očisti user state + sve tokene iz storage-a.
+   * Clear the user state + all tokens from storage.
    */
   private clearUserState(): void {
     this._currentUser.set(null);
@@ -242,7 +242,7 @@ export class AuthFacadeService {
   }
 
   /**
-   * true ako je trenutak (ISO string ili ms) prošao; nepoznat istek (null) se ne smatra isteklim.
+   * true if the moment (ISO string or ms) is in the past; an unknown expiry (null) is not treated as expired.
    */
   private isInPast(value: string | number | null): boolean {
     if (value === null) {

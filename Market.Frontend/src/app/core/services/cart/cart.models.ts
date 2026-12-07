@@ -1,19 +1,19 @@
 /**
- * Stavka korpe (čuva se u localStorage).
+ * Cart item (stored in localStorage).
  *
- * name/price/imageUrl su kopija u trenutku dodavanja – samo za prikaz. Narudžba šalje samo
- * productId i quantity, a cijenu (i popuste) računa server po trenutnoj cijeni proizvoda.
+ * name/price/imageUrl are a copy from the moment it was added – for display only. The order sends only
+ * productId and quantity, and the server calculates the price (and discounts) from the product's current price.
  */
 export interface CartItem {
   productId: number;
   name: string;
-  /** cijena u KM u trenutku dodavanja */
+  /** price in KM at the time of adding */
   price: number;
   quantity: number;
   imageUrl: string | null;
 }
 
-/** Ono što je potrebno da se proizvod doda u korpu (odgovara DTO-ima proizvoda). */
+/** What is needed to add a product to the cart (matches the product DTOs). */
 export interface CartProduct {
   id: number;
   name: string;

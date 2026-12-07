@@ -27,7 +27,7 @@ public class CurrenciesIntegrationTests
 
         // Assert
         Assert.NotNull(currencies);
-        Assert.Equal(["BAM", "CHF", "EUR", "GBP", "RSD", "USD"], currencies.Select(c => c.Code));
+        Assert.Equal(["BAM", "EUR"], currencies.Select(c => c.Code));
         Assert.True(currencies[0].IsBase);
         Assert.Equal(1m, currencies[0].RateToBase);
         Assert.Equal(1.95583m, currencies.Single(c => c.Code == "EUR").RateToBase);

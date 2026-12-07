@@ -18,7 +18,7 @@
     <mat-card appearance="outlined">
       <mat-card-content>
         <mat-stepper linear labelPosition="bottom">
-          <!-- KORAK 1: korpa (nema forme – korak je završen kad korpa nije prazna) -->
+          <!-- STEP 1: cart (no form — the step is done when the cart is not empty) -->
           <mat-step [completed]="!cart.isEmpty()" [editable]="!isLoading">
             <ng-template matStepLabel>{{ 'CHECKOUT.STEP_CART' | translate }}</ng-template>
 
@@ -47,7 +47,7 @@
             </div>
           </mat-step>
 
-          <!-- KORAK 2: napomena + potvrda ([stepControl] = forma koja mora biti ispravna) -->
+          <!-- STEP 2: note + confirmation ([stepControl] = a form that must be valid) -->
           <mat-step [stepControl]="detailsForm" [editable]="!isLoading">
             <ng-template matStepLabel>{{ 'CHECKOUT.STEP_DETAILS' | translate }}</ng-template>
 
@@ -92,7 +92,7 @@
             </div>
           </mat-step>
 
-          <!-- KORAK 3: pregled i slanje narudžbe -->
+          <!-- STEP 3: review and submit the order -->
           <mat-step>
             <ng-template matStepLabel>{{ 'CHECKOUT.STEP_SUBMIT' | translate }}</ng-template>
 
@@ -110,7 +110,7 @@
               <dd>{{ cart.totalQuantity() }}</dd>
               <dt>{{ 'CHECKOUT.NOTE_LABEL' | translate }}</dt>
               <dd>{{ detailsForm.controls.note.value || '–' }}</dd>
-              <!-- adresa iz profila (GET /api/auth/me) – ovdje se samo prikazuje -->
+              <!-- address from the profile (GET /api/auth/me) — only displayed here -->
               <dt>{{ 'CHECKOUT.DELIVERY_ADDRESS' | translate }}</dt>
               <dd>
                 @if (profile) {

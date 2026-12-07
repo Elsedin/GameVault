@@ -1,7 +1,7 @@
-// Izgled je zajednički za sve /auth stranice (vidi modules/auth/_auth-page.scss)
+// The look is shared by all /auth pages (see modules/auth/_auth-page.scss)
 @use '../auth-page';
 
-// šira kartica: ime i prezime (adresa i grad) su u istom redu
+// wider card: first name and last name (address and city) are on the same row
 @include auth-page.page(560px);
 @include auth-page.links;
 

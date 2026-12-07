@@ -1,0 +1,422 @@
+Market.Backend\Market.API\Middleware\RequestResponseLoggingMiddleware.cs:43:// >>> Bugfix 27.10.2025: sigurno pisanje na disk (ne ruši response ako folder ne postoji)
+Market.Backend\Market.API\Program.cs:128:// EF Core tools abortiraju host nakon što uzmu DbContext.
+Market.Backend\Market.API\Program.cs:129:// Ovo nije runtime greška – samo tiho izađi.
+Market.Backend\Market.Application\Modules\Sales\Orders\Commands\Update\UpdateOrderCommandHandler.cs:39://.AsNoTracking() // ne smije biti AsNoTracking jer želimo update orderItema
+Market.Backend\Market.Application\Modules\Sales\Orders\Commands\Update\UpdateOrderCommandHandler.cs:57:// pokupiti sve id-ove proizvoda koji se naručuju
+Market.Backend\Market.Domain\Entities\Finance\ExchangeRateEntity.cs:38:/// Where the rate comes from, e.g. "Ručni unos", "Frankfurter (ECB)".
+Market.Backend\Market.Domain\Entities\Identity\MarketUserEntity.cs:14:/// Street and house number, e.g. "Maršala Tita 1". (optional)
+Market.Backend\Market.Infrastructure\Database\Seeders\DynamicDataSeeder.cs:11:/// Dynamic seeder koji se pokreće u runtime-u,
+Market.Backend\Market.Infrastructure\Database\Seeders\DynamicDataSeeder.cs:12:/// obično pri startu aplikacije (npr. u Program.cs).
+Market.Backend\Market.Infrastructure\Database\Seeders\DynamicDataSeeder.cs:18:/// Demo kupci kojima pripadaju seed narudžbe.
+Market.Backend\Market.Infrastructure\Database\Seeders\DynamicDataSeeder.cs:29:// Šema baze se ne kreira ovdje: DatabaseInitializer prije seed-a pokreće migracije
+Market.Backend\Market.Infrastructure\Database\Seeders\DynamicDataSeeder.cs:52:/// Kreira demo korisnike ako ih još nema u bazi.
+Market.Backend\Market.Infrastructure\Database\DatabaseConfiguration.cs:61:// učitaj sve konfiguracije iz Infrastructure.Database.Configurations
+Market.Frontend\src\app\api-services\auth\auth-api.model.ts:68:* Novi korisnik je kupac (bez uloga). Greške po polju: email ("Email je već registrovan."), password, ...
+Market.Frontend\src\app\api-services\auth\auth-api.model.ts:98:* Nevažeći/istekao/iskorišten token → 400 sa greškom na polju "token".
+Market.Frontend\src\app\api-services\auth\auth-api.model.ts:116:/** null = korisnik još nije unio adresu */
+Market.Frontend\src\app\api-services\auth\auth-api.model.ts:137:* Pogrešna trenutna lozinka → 400 na polju "currentPassword".
+Market.Frontend\src\app\api-services\auth\auth-api.service.ts:22:* Pozivi koji vraćaju tokene (login, refresh, register, change-password) iz komponenti idu
+Market.Frontend\src\app\api-services\auth\auth-api.service.ts:23:* preko AuthFacadeService – on tokene snimi i osvježi prijavljenog korisnika.
+Market.Frontend\src\app\api-services\auth\auth-api.service.ts:64:* POST /api/auth/forgot-password → uvijek 204 (šalje link za promjenu lozinke ako nalog postoji).
+Market.Frontend\src\app\api-services\catalog\catalog-api.model.ts:5:* Corresponds to: GetCatalogHomeQuery.cs (backend ograničava: kategorije 1..50, proizvodi 1..100)
+Market.Frontend\src\app\api-services\catalog\catalog-api.model.ts:13:* Response for GET /Catalog/home (javna početna stranica)
+Market.Frontend\src\app\api-services\catalog\catalog-api.model.ts:17:/** omogućene kategorije, po nazivu */
+Market.Frontend\src\app\api-services\catalog\catalog-api.model.ts:19:/** najnoviji omogućeni proizvodi u omogućenim kategorijama */
+Market.Frontend\src\app\api-services\catalog\catalog-api.model.ts:21:/** aktivne promocije unutar perioda važenja, po sortOrder */
+Market.Frontend\src\app\api-services\catalog\catalog-api.service.ts:17:* Podaci za javnu početnu stranicu: promocije, kategorije, najnoviji proizvodi, brojke.
+Market.Frontend\src\app\api-services\currencies\currencies-api.model.ts:9:* Response item for GET /Currencies (anonimno; samo omogućene valute, bazna prva)
+Market.Frontend\src\app\api-services\currencies\currencies-api.model.ts:18:/** na koliko decimala se zaokružuje iznos u ovoj valuti */
+Market.Frontend\src\app\api-services\currencies\currencies-api.model.ts:21:/** kurs koji važi sada (1 za baznu); null = valuta još nema kurs */
+Market.Frontend\src\app\api-services\currencies\currencies-api.model.ts:23:/** od kada važi trenutni kurs (ISO, UTC); null za baznu i za valutu bez kursa */
+Market.Frontend\src\app\api-services\currencies\currencies-api.model.ts:35:/** kursevi koji su važili u tom trenutku (ISO, UTC); bez njega → sada */
+Market.Frontend\src\app\api-services\currencies\currencies-api.model.ts:47:/** zaokruženo na decimale ciljne valute */
+Market.Frontend\src\app\api-services\currencies\currencies-api.model.ts:51:/** od kada važe primijenjeni kursevi (ISO, UTC) */
+Market.Frontend\src\app\api-services\currencies\currencies-api.model.ts:73:/** npr. "Ručni unos", "Frankfurter (ECB)" */
+Market.Frontend\src\app\api-services\currencies\currencies-api.model.ts:91:/** > 0, najviše 6 decimala */
+Market.Frontend\src\app\api-services\currencies\currencies-api.model.ts:106:/** omogućene valute koje izvor ne objavljuje (nisu ažurirane) */
+Market.Frontend\src\app\api-services\currencies\currencies-api.service.ts:18:* Valute i kursna lista. Cijene i narudžbe su u KM; konverzija je samo za prikaz.
+Market.Frontend\src\app\api-services\currencies\currencies-api.service.ts:29:* GET /Currencies (anonimno) – omogućene valute sa kursom koji važi sada
+Market.Frontend\src\app\api-services\currencies\currencies-api.service.ts:67:* 409 ako izvor nije uključen u konfiguraciji backenda (poruka kaže kako se uključuje).
+Market.Frontend\src\app\api-services\orders\orders-api.models.ts:32:* Filter po statusu. Šalje se kao broj (?status=3) – API serijalizuje enume kao brojeve.
+Market.Frontend\src\app\api-services\orders\orders-api.models.ts:33:* null/undefined → parametar se ne šalje (sve narudžbe).
+Market.Frontend\src\app\api-services\orders\orders-api.models.ts:214:/** 0 = nova stavka; > 0 = postojeća stavka ove narudžbe. Stavke koje se ne pošalju se brišu. */
+Market.Frontend\src\app\api-services\orders\orders-api.models.ts:227:/** bar jedna stavka, bez ponavljanja istog proizvoda; samo narudžba u statusu Draft */
+Market.Frontend\src\app\api-services\products\products-api.models.ts:10:* Anonimni korisnik i kupac dobijaju samo omogućene proizvode u omogućenim kategorijama;
+Market.Frontend\src\app\api-services\products\products-api.models.ts:64:/** kod izmjene: proizvod koji se ne računa (sam sebi nije duplikat) */
+Market.Frontend\src\app\api-services\products\products-api.service.ts:82:* Content-Type (sa "boundary") postavlja browser sam kad je tijelo FormData – ne zadaj ga ručno.
+Market.Frontend\src\app\api-services\products\products-api.service.ts:83:* Stara slika se na serveru briše.
+Market.Frontend\src\app\api-services\promotions\promotions-api.model.ts:27:/** ISO string (UTC) ili null = bez ograničenja */
+Market.Frontend\src\app\api-services\promotions\promotions-api.model.ts:29:/** ISO string (UTC) ili null = bez ograničenja */
+Market.Frontend\src\app\api-services\promotions\promotions-api.service.ts:15:* Promocije (baneri na početnoj stranici) – svi endpointi traže Admin ulogu.
+Market.Frontend\src\app\core\components\base-classes\base-form-component.ts:57:// pending = async validator (npr. provjera jedinstvenog naziva) još čeka odgovor servera
+Market.Frontend\src\app\core\components\base-classes\base-list-component.ts:14:* Helper koji možeš zvati iz ngOnInit dječije komponente.
+Market.Frontend\src\app\core\components\base-classes\base-list-paged-component.ts:31:// Tražena stranica više ne postoji (npr. obrisan je zadnji red na zadnjoj stranici)
+Market.Frontend\src\app\core\components\base-classes\base-list-paged-component.ts:32:// → učitaj zadnju postojeću stranicu umjesto prikaza prazne tabele.
+Market.Frontend\src\app\core\forms\server-errors.ts:7:* Prikazuje grešku sa backenda u reaktivnoj formi.
+Market.Frontend\src\app\core\forms\server-errors.ts:9:* 1) Za svaku stavku iz ErrorDto.errors postavlja grešku { server: poruka } na kontrolu
+Market.Frontend\src\app\core\forms\server-errors.ts:10:*    čija putanja odgovara polju (camelCase, npr. "name" ili "items[0].quantity").
+Market.Frontend\src\app\core\forms\server-errors.ts:11:*    Polja kojih nema u formi se preskaču – njihova poruka je ionako u ErrorDto.message.
+Market.Frontend\src\app\core\forms\server-errors.ts:12:* 2) Vraća opštu poruku (ErrorDto.message) koju komponenta prikaže u formi.
+Market.Frontend\src\app\core\forms\server-errors.ts:14:* Greška "server" nestaje čim korisnik promijeni vrijednost kontrole
+Market.Frontend\src\app\core\forms\server-errors.ts:15:* (Angular tada ponovo pokreće validatore).
+Market.Frontend\src\app\core\forms\server-errors.ts:29:// ako backend vrati više poruka za isto polje, prikazujemo ih zajedno
+Market.Frontend\src\app\core\forms\server-errors.ts:46:control.markAsTouched(); // da se mat-error odmah prikaže
+Market.Frontend\src\app\core\forms\utc-date.ts:2:* Kalendarski datum (bez vremena) između mat-datepickera i API-ja.
+Market.Frontend\src\app\core\forms\utc-date.ts:4:* mat-datepicker vraća Date u LOKALNOJ ponoći odabranog dana, a API radi sa UTC vremenom
+Market.Frontend\src\app\core\forms\utc-date.ts:5:* ("...Z"). Da isti dan ne "pobjegne" za jedan dan zbog vremenske zone, datum šaljemo kao
+Market.Frontend\src\app\core\forms\utc-date.ts:6:* UTC ponoć tog kalendarskog dana:
+Market.Frontend\src\app\core\forms\utc-date.ts:14:/** Date iz datepickera → ISO string (UTC ponoć istog kalendarskog dana). null ostaje null. */
+Market.Frontend\src\app\core\forms\utc-date.ts:22:/** ISO string sa servera → Date (lokalna ponoć istog UTC kalendarskog dana) za datepicker. */
+Market.Frontend\src\app\core\forms\validation-messages.ts:4:* Poruka za grešku validacije:
+Market.Frontend\src\app\core\forms\validation-messages.ts:5:*  - key/params → ključ prevoda (public/i18n/*.json) i parametri za TranslatePipe
+Market.Frontend\src\app\core\forms\validation-messages.ts:17:* Ključ greške (Angular / AppValidators / Material) → poruka.
+Market.Frontend\src\app\core\forms\validation-messages.ts:18:* Novi validator = nova linija ovdje + ključ u bs.json i en.json.
+Market.Frontend\src\app\core\forms\validation-messages.ts:41:* Vraća poruku za PRVU grešku kontrole (ili null ako grešaka nema).
+Market.Frontend\src\app\core\forms\validation-messages.ts:44:* @param custom   poruke specifične za formu: ključ greške → ključ prevoda,
+Market.Frontend\src\app\core\forms\validation-messages.ts:57:// greška sa backenda ima prednost: to je ono što je server odbio
+Market.Frontend\src\app\core\forms\validators.ts:4:/** Najmanja dužina lozinke – isto pravilo kao na backendu (registracija, nova lozinka). */
+Market.Frontend\src\app\core\forms\validators.ts:10:* Svaki validator vraća null kad je vrijednost ispravna ili PRAZNA – obaveznost se
+Market.Frontend\src\app\core\forms\validators.ts:12:* Poruke za ove greške su u core/forms/validation-messages.ts (ključevi VALIDATION.*).
+Market.Frontend\src\app\core\forms\validators.ts:19:/** Cijeli broj (bez decimala). Greška: { integer: true } */
+Market.Frontend\src\app\core\forms\validators.ts:28:/** Apsolutni http(s) URL, npr. "https://example.com/slika.jpg". Greška: { url: true } */
+Market.Frontend\src\app\core\forms\validators.ts:38:* Apsolutni http(s) URL ili ruta aplikacije koja počinje sa "/" (npr. "/search?categoryId=2").
+Market.Frontend\src\app\core\forms\validators.ts:39:* "//nesto" nije ruta nego adresa drugog servera. Greška: { urlOrPath: true }
+Market.Frontend\src\app\core\forms\validators.ts:51:/** Najviše `max` decimala (npr. kurs sa 6 decimala). Greška: { maxDecimals: { max } } */
+Market.Frontend\src\app\core\forms\validators.ts:70:* kraj (endKey) mora biti NAKON početka (startKey). Ako jedno polje nije popunjeno → ispravno.
+Market.Frontend\src\app\core\forms\validators.ts:71:* Greška je na grupi: { dateRange: true }. Da se prikaže ispod polja "kraj", polje koristi
+Market.Frontend\src\app\core\forms\validators.ts:91:* jedna cifra (\p{L} = bilo koje slovo, i č, ć, š...). Server provjerava isto pravilo –
+Market.Frontend\src\app\core\forms\validators.ts:92:* ovdje je samo da korisnik grešku vidi odmah. Greška: { password: { minLength } }
+Market.Frontend\src\app\core\forms\validators.ts:108:* Greška je na grupi: { passwordMismatch: true }; ispod polja potvrde je prikazuje
+Market.Frontend\src\app\core\forms\validators.ts:129:* Greška cross-field validatora je na roditeljskoj grupi, pa ovaj matcher kaže polju da je
+Market.Frontend\src\app\core\forms\validators.ts:130:* u grešci i kad grupa ima zadatu grešku (npr. 'dateRange' ili 'passwordMismatch').
+Market.Frontend\src\app\core\guards\my-auth-guard.ts:8:* Guard za rute koje traže prijavu i/ili ulogu.
+Market.Frontend\src\app\core\guards\my-auth-guard.ts:18:* Guard može stajati i na jednoj child ruti (vidi /checkout u public-routing-module.ts).
+Market.Frontend\src\app\core\guards\my-auth-guard.ts:20:* Neprijavljen korisnik ide na /auth/login?returnUrl=<tražena adresa>, a login ga poslije
+Market.Frontend\src\app\core\guards\my-auth-guard.ts:23:* Napomena: guard samo štiti UI (navigaciju). Pravu zaštitu podataka radi backend
+Market.Frontend\src\app\core\guards\my-auth-guard.ts:24:* ([Authorize] / policy) – frontend se uvijek može zaobići.
+Market.Frontend\src\app\core\guards\my-auth-guard.ts:34:// myAuthData() pakuje pravila pod ključ "auth"
+Market.Frontend\src\app\core\guards\my-auth-guard.ts:40:// traženje bilo koje uloge podrazumijeva i prijavu
+Market.Frontend\src\app\core\guards\my-auth-guard.ts:44:// Ako ne traži auth → pusti (javne rute)
+Market.Frontend\src\app\core\guards\my-auth-guard.ts:49:// 1) user nije logiran ili mu je sesija istekla → login, uz adresu na koju se vraća
+Market.Frontend\src\app\core\guards\my-auth-guard.ts:55:// 2) role check – ako user nema traženu ulogu → njegova početna ruta
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:18:* - login/refresh: 401 ovdje znači "pogrešni podaci / nevažeći refresh token",
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:21:*   u tijelu zahtjeva), a AuthFacadeService.logout() ionako prvo obriše tokene.
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:23:* /api/auth/me i /api/auth/change-password NISU ovdje – traže prijavu, pa idu sa tokenom.
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:49:// 1) Token se nikad ne šalje drugim domenima (npr. CDN, tuđi API, /i18n/*.json),
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:68:// U storage-u je već NOVIJI access token od onog s kojim je zahtjev poslan:
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:69:// token je u međuvremenu obnovio drugi zahtjev ili DRUGI TAB (svi tabovi dijele
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:71:// Važno: backend ponovno korištenje već rotiranog refresh tokena tretira kao krađu
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:72:// i gasi SVE sesije korisnika – zato refresh zovemo samo ako je u storage-u još
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:80:// refresh nije uspio → pozivalac dobija originalnu 401 grešku svog zahtjeva
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:83:// pa se ne može vrtiti u krug. Njegova greška (400, 404, 409...) se samo
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:84:// prosljeđuje komponenti – korisnik se zbog nje NE odjavljuje.
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:92:* Vraća novi access token. Ako je refresh već u toku, vraća isti (dijeljeni) poziv.
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:93:* Ako refresh ne uspije → odjava i redirect na /auth/login, a svi koji čekaju dobiju grešku.
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:113:// refresh je završen (uspješno ili ne) → sljedeći 401 smije pokrenuti novi
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:117:// jedan HTTP poziv za sve koji čekaju; ne prekida se ako neko od njih odustane
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:118:// (bitno: server je možda već rotirao refresh token)
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:126:* Sesija se ne može obnoviti → očisti tokene, idi na /auth/login i obavijesti korisnika.
+Market.Frontend\src\app\core\interceptors\auth-interceptor.service.ts:140:* ili null ako zahtjev ne ide na naš API.
+Market.Frontend\src\app\core\interceptors\error-logging-interceptor.service.ts:18:*   the login form shows its own 401 message ("Pogrešan email ili lozinka.")
+Market.Frontend\src\app\core\interceptors\error-logging-interceptor.service.ts:26:// TranslateService i sam koristi HttpClient (učitava /i18n/*.json), pa bi ga rani
+Market.Frontend\src\app\core\interceptors\error-logging-interceptor.service.ts:27:// inject() u interceptoru mogao uvesti u kružnu zavisnost (NG0200).
+Market.Frontend\src\app\core\locale\app-locale.ts:17:/** Učitava Angularove podatke za bosanski (nazivi mjeseci, decimalni zarez, "KM" za BAM). */
+Market.Frontend\src\app\core\locale\app-locale.ts:27:* čitači ekrana) radi Intl po lokalu bs-BA.
+Market.Frontend\src\app\core\locale\app-locale.ts:38:* za bs prikaže čak "2026-10-19"), a ručno upisan tekst parsira preko Date.parse(), koji ne
+Market.Frontend\src\app\core\locale\app-locale.ts:40:* i završne tačke); sve ostalo radi NativeDateAdapter.
+Market.Frontend\src\app\core\locale\app-locale.ts:70:/** Sedmica u kalendaru počinje ponedjeljkom (neki browseri ne znaju to za bs-BA). */
+Market.Frontend\src\app\core\models\build-http-params.ts:4:* Pretvara objekat u Angular HttpParams, sa podrškom za ugnježdene objekte.
+Market.Frontend\src\app\core\models\build-http-params.ts:9:*  { search: null }                       → (preskače se)
+Market.Frontend\src\app\core\models\build-http-params.ts:19:// Konstruiši puni ključ (npr. "paging.page")
+Market.Frontend\src\app\core\models\build-http-params.ts:22:// 1) null / undefined → preskoči
+Market.Frontend\src\app\core\models\build-http-params.ts:27:// 2) prazni stringovi → preskoči
+Market.Frontend\src\app\core\models\build-http-params.ts:42:// 4) objekti → rekurzivno spljošti
+Market.Frontend\src\app\core\models\created-response.ts:2:* Tijelo odgovora "201 Created" koje vraćaju POST endpointi za kreiranje
+Market.Frontend\src\app\core\models\error-dto.ts:2:* Standardni oblik greške koji vraća backend (Market.Shared/Dtos/ErrorDto.cs).
+Market.Frontend\src\app\core\models\error-dto.ts:7:*  - "auth.forbidden"    (403) – 403 koji vrati sama ASP.NET policy može imati PRAZNO tijelo
+Market.Frontend\src\app\core\models\error-dto.ts:16:/** stack trace – samo u Development okruženju backenda */
+Market.Frontend\src\app\core\models\error-dto.ts:22:* Greška jednog polja forme (Market.Shared/Dtos/FieldErrorDto.cs).
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:27:* - priča sa AuthApiService (HTTP)
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:28:* - priča sa AuthStorageService (localStorage)
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:29:* - dekodira JWT i drži CurrentUser kao signal
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:49:/** readonly signal za UI – čita se kao auth.currentUser() */
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:62:// pokušaj inicijalizacije iz postojećeg access tokena
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:85:* Registracija novog kupca. Backend vraća tokene (kao login), pa je korisnik odmah prijavljen.
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:99:* Server opoziva SVE sesije (ostali uređaji su odjavljeni) i vraća nove tokene za ovu –
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:114:* - lokalno očisti state i tokene
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:115:* - pokuša invalidirati refresh token na serveru (bez drame na error)
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:120:// 1) lokalno očisti (optimistic logout)
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:130:// 3) pokušaj server-side logout, ignoriši greške
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:148:* Utility za guardove/interceptore – očisti auth state i prebaci na /auth/login.
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:149:* Trenutna stranica ide kao returnUrl, pa se korisnik nakon ponovne prijave vraća na nju.
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:160:* Da li korisnik ima sesiju koju još može koristiti (koristi je guard):
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:162:* - ima refresh token koji nije istekao → da (interceptor će na 401 obnoviti access token)
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:163:* - nema (važećeg) refresh tokena → access token mora još važiti
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:201:* Na startu aplikacije (konstruktor) – pokušaj obnoviti stanje iz postojećeg tokena.
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:236:* Očisti user state + sve tokene iz storage-a.
+Market.Frontend\src\app\core\services\auth\auth-facade.service.ts:245:* true ako je trenutak (ISO string ili ms) prošao; nepoznat istek (null) se ne smatra isteklim.
+Market.Frontend\src\app\core\services\auth\auth-storage.service.ts:73:* Login i refresh vraćaju isti oblik odgovora (tokeni + oba isteka).
+Market.Frontend\src\app\core\services\auth\current-user.service.ts:9:/** Signal koji UI može čitati (readonly) */
+Market.Frontend\src\app\core\services\auth\return-url.ts:2:* returnUrl: stranica na koju se korisnik vraća nakon prijave (/auth/login?returnUrl=/checkout).
+Market.Frontend\src\app\core\services\auth\return-url.ts:4:* returnUrl dolazi iz adrese, a adresu može napisati bilo ko (link u mailu, poruci...).
+Market.Frontend\src\app\core\services\auth\return-url.ts:5:* Zato poslije prijave idemo SAMO na putanju unutar aplikacije – inače bi se neko mogao
+Market.Frontend\src\app\core\services\auth\return-url.ts:6:* "vratiti" na tuđi sajt koji izgleda kao naš (open redirect).
+Market.Frontend\src\app\core\services\auth\return-url.ts:18:// browser "\" tretira kao "/" → "/\evil.com" je isto što i "//evil.com"
+Market.Frontend\src\app\core\services\cart\cart.models.ts:2:* Stavka korpe (čuva se u localStorage).
+Market.Frontend\src\app\core\services\cart\cart.models.ts:4:* name/price/imageUrl su kopija u trenutku dodavanja – samo za prikaz. Narudžba šalje samo
+Market.Frontend\src\app\core\services\cart\cart.models.ts:5:* productId i quantity, a cijenu (i popuste) računa server po trenutnoj cijeni proizvoda.
+Market.Frontend\src\app\core\services\cart\cart.models.ts:16:/** Ono što je potrebno da se proizvod doda u korpu (odgovara DTO-ima proizvoda). */
+Market.Frontend\src\app\core\services\cart\cart.service.ts:7:* Komponente čitaju signale (items(), itemCount(), total()) i mijenjaju korpu samo kroz
+Market.Frontend\src\app\core\services\cart\cart.service.ts:9:* pa signal javi promjenu svima koji ga čitaju (badge u headeru, stranica korpe, checkout).
+Market.Frontend\src\app\core\services\cart\cart.service.ts:20:/** broj različitih proizvoda (badge u headeru) */
+Market.Frontend\src\app\core\services\cart\cart.service.ts:23:/** ukupna količina svih stavki */
+Market.Frontend\src\app\core\services\cart\cart.service.ts:28:/** ukupno u KM po cijenama iz korpe (informativno – konačni iznos računa server) */
+Market.Frontend\src\app\core\services\cart\cart.service.ts:35:/** Dodaje proizvod; ako je već u korpi, povećava količinu. */
+Market.Frontend\src\app\core\services\cart\cart.service.ts:56:/** Postavlja tačnu količinu (1..999). */
+Market.Frontend\src\app\core\services\cart\cart.service.ts:83:* localStorage može sadržavati bilo šta (stara verzija aplikacije, ručna izmjena),
+Market.Frontend\src\app\core\services\cart\cart.service.ts:84:* pa zadržavamo samo ispravne stavke.
+Market.Frontend\src\app\core\services\currency\currency.service.ts:5:/** Valuta u kojoj kupac želi VIDJETI cijene. */
+Market.Frontend\src\app\core\services\currency\currency.service.ts:16:/** Bazna valuta – koristi se dok se lista valuta ne učita (ili ako učitavanje ne uspije). */
+Market.Frontend\src\app\core\services\currency\currency.service.ts:27:* Odabrana valuta za PRIKAZ cijena (signal) + preračun iz KM.
+Market.Frontend\src\app\core\services\currency\currency.service.ts:29:* - Lista valuta (GET /Currencies) se učitava jednom, na prvu upotrebu (ensureLoaded).
+Market.Frontend\src\app\core\services\currency\currency.service.ts:31:* - fromBase() je SAMO za prikaz: cijene, korpa i narudžbe su u KM, a server računa iznose.
+Market.Frontend\src\app\core\services\currency\currency.service.ts:32:*   Tačna konverzija za određeni datum ide preko GET /Currencies/convert (stranica /converter).
+Market.Frontend\src\app\core\services\currency\currency.service.ts:49:/** Odabrana valuta; dok lista nije učitana (ili odabrana valuta više ne postoji) → KM. */
+Market.Frontend\src\app\core\services\currency\currency.service.ts:57:/** Učitava listu valuta ako još nije učitana. Može se zvati više puta. */
+Market.Frontend\src\app\core\services\currency\currency.service.ts:65:/** Ponovo učitava kurseve (npr. nakon što admin doda kurs ili osvježi kursnu listu). */
+Market.Frontend\src\app\core\services\currency\currency.service.ts:78:// localStorage nije dostupan (privatni mod, blokiran) → odabir važi samo do refresha
+Market.Frontend\src\app\core\services\currency\currency.service.ts:82:/** Iznos u KM → iznos u odabranoj valuti (nezaokruženo; zaokružuje pipe pri prikazu). */
+Market.Frontend\src\app\core\services\currency\currency.service.ts:99:// bez liste valuta cijene ostaju u KM; sljedeći ensureLoaded() pokušava ponovo
+Market.Frontend\src\app\core\services\toaster.service.ts:8:* Tekst dugmeta "Zatvori" dolazi iz prevoda (COMMON.CLOSE); poruku prosljeđuje pozivalac
+Market.Frontend\src\app\core\services\toaster.service.ts:9:* (već prevedenu, npr. translate.instant('...')).
+Market.Frontend\src\app\modules\account\my-profile\my-profile.component.html:138:<!-- greška polja (required) ima prednost; inače greška grupe -->
+Market.Frontend\src\app\modules\account\my-profile\my-profile.component.scss:29:// profil i lozinka jedno do drugog, na užem ekranu jedno ispod drugog
+Market.Frontend\src\app\modules\account\my-profile\my-profile.component.ts:19:/** Forma (a): lični podaci. Imena kontrola = imena polja API-ja (PUT /api/auth/me). */
+Market.Frontend\src\app\modules\account\my-profile\my-profile.component.ts:31:/** samo na frontendu – ne šalje se */
+Market.Frontend\src\app\modules\account\my-profile\my-profile.component.ts:41:*     (email se samo prikazuje; adresu i grad koristi narudžba)
+Market.Frontend\src\app\modules\account\my-profile\my-profile.component.ts:43:*     Server vraća NOVE tokene i odjavljuje ostale uređaje; tokene snima AuthFacadeService
+Market.Frontend\src\app\modules\account\my-profile\my-profile.component.ts:64:/** polje "Ponovite lozinku" je u grešci i kad je greška 'passwordMismatch' na grupi */
+Market.Frontend\src\app\modules\account\my-profile\my-profile.component.ts:105:// reset (a ne setValue): forma je poslije učitavanja "čista" (pristine)
+Market.Frontend\src\app\modules\account\my-profile\my-profile.component.ts:140:// snimljeno → forma je ponovo "čista", dugme "Sačuvaj" se gasi do sljedeće izmjene
+Market.Frontend\src\app\modules\account\my-profile\my-profile.component.ts:152:* formDirective.resetForm(), a ne samo passwordForm.reset(): resetForm() briše i "submitted",
+Market.Frontend\src\app\modules\account\my-profile\my-profile.component.ts:153:* pa prazna obavezna polja ne pocrvene odmah nakon uspješne promjene.
+Market.Frontend\src\app\modules\account\my-profile\my-profile.component.ts:175:// pogrešna trenutna lozinka → 400 na "currentPassword" → poruka ispod tog polja
+Market.Frontend\src\app\modules\account\account-module.ts:8:* Zašto mali modul, a ne SharedModule: SharedModule importuje i AppModule, pa sve u njemu ide u
+Market.Frontend\src\app\modules\account\account-module.ts:9:* početni bundle – zato su tamo samo sitni dijelovi (pipe, polje greške, header). Stranica profila
+Market.Frontend\src\app\modules\account\account-module.ts:11:* izdvoji u zajednički lazy chunk koji se učita tek kad zatreba.
+Market.Frontend\src\app\modules\account\user-constraints.ts:2:* Najveće dužine polja korisnika – isto kao MarketUserEntity.Constraints na backendu.
+Market.Frontend\src\app\modules\admin\admin-settings\admin-settings.component.ts:5:* Ovdje se dodaju postavke vaše aplikacije (npr. podaci o firmi, podrazumijevana valuta,
+Market.Frontend\src\app\modules\admin\admin-settings\admin-settings.component.ts:6:* pravila poslovanja). Lični podaci i lozinka su na stranici "Moj profil" (/admin/profile).
+Market.Frontend\src\app\modules\admin\catalogs\product-categories\product-category-upsert\product-category-upsert.component.html:6:<!-- Forma ostaje vidljiva i dok se snima i nakon greške (da korisnik vidi i ispravi podatke) -->
+Market.Frontend\src\app\modules\admin\catalogs\product-categories\product-category-upsert\product-category-upsert.component.ts:38:/** opšta poruka greške sa backenda (prikazuje se iznad polja) */
+Market.Frontend\src\app\modules\admin\catalogs\product-categories\product-category-upsert\product-category-upsert.component.ts:99:// greške polja idu u mat-error, opšta poruka iznad forme; dijalog ostaje otvoren
+Market.Frontend\src\app\modules\admin\catalogs\product-categories\product-category-upsert\product-category-upsert.component.ts:109:// obavezno u PUT-u; gašenje kategorije sa aktivnim proizvodima → 409 (poruka u banneru)
+Market.Frontend\src\app\modules\admin\catalogs\product-categories\services\product-category-form.service.ts:14:* Poruke grešaka prikazuje <app-fit-field-error> (core/forms/validation-messages.ts).
+Market.Frontend\src\app\modules\admin\catalogs\product-categories\services\product-category-form.service.ts:35:// nova kategorija je aktivna; backend vraća 409 ako se gasi kategorija sa aktivnim proizvodima
+Market.Frontend\src\app\modules\admin\catalogs\products\product-image\product-image.component.ts:19:* 1. <input type="file"> → provjera tipa i veličine NA KLIJENTU (brza poruka, bez slanja 5 MB na server)
+Market.Frontend\src\app\modules\admin\catalogs\products\product-image\product-image.component.ts:20:* 2. pregled odabrane slike prije slanja (URL.createObjectURL – oslobađa se poslije)
+Market.Frontend\src\app\modules\admin\catalogs\products\product-image\product-image.component.ts:21:* 3. POST /Products/{id}/image sa poljem "file" → server ponovo provjerava (i potpis fajla) i vraća { imageUrl }
+Market.Frontend\src\app\modules\admin\catalogs\products\product-image\product-image.component.ts:24:* Slika se ne šalje zajedno sa formom proizvoda: upload je odvojen poziv, pa radi samo za
+Market.Frontend\src\app\modules\admin\catalogs\products\product-image\product-image.component.ts:25:* postojeći proizvod (zato je na stranici za izmjenu, ne za dodavanje).
+Market.Frontend\src\app\modules\admin\catalogs\products\product-image\product-image.component.ts:49:/** greška provjere na klijentu ili sa servera (polje "file") */
+Market.Frontend\src\app\modules\admin\catalogs\products\product-image\product-image.component.ts:54:// object URL drži fajl u memoriji dok se ne oslobodi
+Market.Frontend\src\app\modules\admin\catalogs\products\product-image\product-image.component.ts:60:// isti fajl se može ponovo odabrati (change se inače ne bi okinuo)
+Market.Frontend\src\app\modules\admin\catalogs\products\product-image\product-image.component.ts:95:// greška validacije je na polju "file"; inače opšta poruka
+Market.Frontend\src\app\modules\admin\catalogs\products\product-image\product-image.component.ts:112:// "Ne" ili zatvoren dijalog → ništa
+Market.Frontend\src\app\modules\admin\catalogs\products\products-add\products-add.component.html:31:<!-- pending: async validator čeka odgovor servera -->
+Market.Frontend\src\app\modules\admin\catalogs\products\products-add\products-add.component.scss:453:// async validator naziva čeka odgovor servera
+Market.Frontend\src\app\modules\admin\catalogs\products\products-add\products-add.component.ts:70:// slika se dodaje na stranici za izmjenu (upload traži id proizvoda)
+Market.Frontend\src\app\modules\admin\catalogs\products\products-add\products-add.component.ts:75:// greške polja idu u mat-error, opšta poruka u error-banner; forma ostaje popunjena
+Market.Frontend\src\app\modules\admin\catalogs\products\products-edit\products-edit.component.html:26:<!-- pending: async validator čeka odgovor servera -->
+Market.Frontend\src\app\modules\admin\catalogs\products\products-edit\products-edit.component.scss:458:// async validator naziva čeka odgovor servera
+Market.Frontend\src\app\modules\admin\catalogs\products\products-edit\products-edit.component.ts:91:// PUT traži oba polja (bez njih 400)
+Market.Frontend\src\app\modules\admin\catalogs\products\products-edit\products-edit.component.ts:104:// greške polja idu u mat-error, opšta poruka u error-banner; forma ostaje popunjena
+Market.Frontend\src\app\modules\admin\catalogs\products\services\product-form.service.ts:21:* Poruke grešaka prikazuje <app-fit-field-error> (core/forms/validation-messages.ts).
+Market.Frontend\src\app\modules\admin\catalogs\products\validators\unique-product-name.validator.ts:14:* - Angular pokreće async validator tek kad SVI sinhroni validatori prođu (prazno polje ne ide na server).
+Market.Frontend\src\app\modules\admin\catalogs\products\validators\unique-product-name.validator.ts:15:* - Dok čeka odgovor, kontrola (i forma) su u stanju PENDING → template prikazuje "Provjera naziva…",
+Market.Frontend\src\app\modules\admin\catalogs\products\validators\unique-product-name.validator.ts:16:*   a dugme za snimanje je onemogućeno (form.pending).
+Market.Frontend\src\app\modules\admin\catalogs\products\validators\unique-product-name.validator.ts:17:* - Kad se vrijednost promijeni, Angular OTKAŽE prethodni poziv validatora. Zato timer(400)
+Market.Frontend\src\app\modules\admin\catalogs\products\validators\unique-product-name.validator.ts:18:*   prije HTTP poziva radi kao debounce: dok korisnik kuca, zahtjev se ni ne pošalje.
+Market.Frontend\src\app\modules\admin\catalogs\products\validators\unique-product-name.validator.ts:19:* - Greška: { nameTaken: true } → poruka PRODUCTS.FORM.NAME_TAKEN.
+Market.Frontend\src\app\modules\admin\catalogs\products\validators\unique-product-name.validator.ts:22:* jer neko drugi može zauzeti naziv između provjere i snimanja.
+Market.Frontend\src\app\modules\admin\catalogs\products\validators\unique-product-name.validator.ts:24:* @param excludeId kod izmjene: id proizvoda koji se uređuje (sam sebi nije duplikat)
+Market.Frontend\src\app\modules\admin\catalogs\products\validators\unique-product-name.validator.ts:41:// provjera nije uspjela (mreža, server) → ne blokiraj formu; server provjerava pri snimanju
+Market.Frontend\src\app\modules\admin\catalogs\promotions\promotion-upsert\promotion-upsert.component.html:73:<!-- greška polja (neispravan datum, server) ima prednost; inače greška grupe -->
+Market.Frontend\src\app\modules\admin\catalogs\promotions\promotion-upsert\promotion-upsert.component.ts:21:* pa applyServerErrors grešku servera na "endsAtUtc" prikaže ispod polja "Kraj".
+Market.Frontend\src\app\modules\admin\catalogs\promotions\promotion-upsert\promotion-upsert.component.ts:40:*   kraj mora biti nakon početka; greška se prikazuje ispod polja "Kraj"
+Market.Frontend\src\app\modules\admin\catalogs\promotions\promotion-upsert\promotion-upsert.component.ts:41:*   (CrossFieldErrorStateMatcher), a ista greška sa servera stiže na polje endsAtUtc.
+Market.Frontend\src\app\modules\admin\catalogs\promotions\promotion-upsert\promotion-upsert.component.ts:64:/** polje "Kraj" je u grešci i kad je greška 'dateRange' na grupi */
+Market.Frontend\src\app\modules\admin\catalogs\promotions\promotions.component.html:72:<!-- kalendarski datumi su UTC ponoć (core/forms/utc-date.ts) → prikaz u zoni UTC -->
+Market.Frontend\src\app\modules\admin\catalogs\promotions\promotions.component.ts:18:* Promocije – lista (/admin/promotions): pretraga, filter aktivne/neaktivne, straničenje, brisanje.
+Market.Frontend\src\app\modules\admin\finance\exchange-rates\exchange-rates.component.ts:26:/** koliko KM vrijedi 1 jedinica valute; > 0, najviše 6 decimala */
+Market.Frontend\src\app\modules\admin\finance\exchange-rates\exchange-rates.component.ts:32:* Kursna lista (/admin/exchange-rates): istorija kurseva, ručni unos, brisanje i
+Market.Frontend\src\app\modules\admin\finance\exchange-rates\exchange-rates.component.ts:35:* Kursevi se ne mijenjaju: novi kurs važi od svog datuma, a stari ostaje za konverzije u prošlosti.
+Market.Frontend\src\app\modules\admin\finance\exchange-rates\exchange-rates.component.ts:56:/** valute koje mogu imati kurs (sve osim bazne KM), i one koje još nemaju kurs */
+Market.Frontend\src\app\modules\admin\finance\exchange-rates\exchange-rates.component.ts:110:* FormGroupDirective (iz templatea) je potreban za resetForm(): reset() same forme ne briše
+Market.Frontend\src\app\modules\admin\finance\exchange-rates\exchange-rates.component.ts:123:// kalendarski dan kao UTC ponoć (core/forms/utc-date.ts)
+Market.Frontend\src\app\modules\admin\finance\exchange-rates\exchange-rates.component.ts:134:// ista valuta ostaje odabrana (često se unosi više kurseva iste valute)
+Market.Frontend\src\app\modules\admin\finance\exchange-rates\exchange-rates.component.ts:171:/** "Osvježi s ECB": backend preuzme kurseve; 409 = izvor kurseva nije uključen u konfiguraciji. */
+Market.Frontend\src\app\modules\admin\finance\exchange-rates\exchange-rates.component.ts:195:// poruka sa backenda kaže kako se izvor uključuje (appsettings)
+Market.Frontend\src\app\modules\admin\orders\admin-orders-details-dialog\order-details-dialog.component.html:114:<!-- discountPercent je udio (0.05), percent pipe ga prikaže kao "5 %" -->
+Market.Frontend\src\app\modules\admin\orders\order-edit\product-autocomplete\product-autocomplete.component.html:19:<!-- null = još nije bilo pretrage (postojeća stavka dok korisnik ne kuca) → lista se ne otvara -->
+Market.Frontend\src\app\modules\admin\orders\order-edit\product-autocomplete\product-autocomplete.component.html:22:<!-- onemogućen proizvod se ne može naručiti (backend ga odbija) -->
+Market.Frontend\src\app\modules\admin\orders\order-edit\product-autocomplete\product-autocomplete.component.ts:45:/** Koliko prijedloga tražimo od servera. */
+Market.Frontend\src\app\modules\admin\orders\order-edit\product-autocomplete\product-autocomplete.component.ts:51:* Umjesto da se svih 1000+ proizvoda učita u mat-select, server vraća 10 prijedloga za
+Market.Frontend\src\app\modules\admin\orders\order-edit\product-autocomplete\product-autocomplete.component.ts:55:* - switchMap: novi tekst otkazuje prethodni zahtjev (stari odgovor ne može pregaziti noviji)
+Market.Frontend\src\app\modules\admin\orders\order-edit\product-autocomplete\product-autocomplete.component.ts:58:* - dok korisnik kuca, vrijednost je tekst → productSelectedValidator javlja grešku dok se
+Market.Frontend\src\app\modules\admin\orders\order-edit\product-autocomplete\product-autocomplete.component.ts:60:* - postojeća stavka (već izabran proizvod) nema prijedloga dok korisnik ne počne kucati;
+Market.Frontend\src\app\modules\admin\orders\order-edit\product-autocomplete\product-autocomplete.component.ts:80:// prazan novi red odmah nudi prvih 10 proizvoda; postojeći red (već izabran proizvod) ne traži
+Market.Frontend\src\app\modules\admin\orders\order-edit\product-autocomplete\product-autocomplete.component.ts:82:// traži samo dok je vrijednost tekst (izbor iz liste postavlja objekat)
+Market.Frontend\src\app\modules\admin\orders\order-edit\product-autocomplete\product-autocomplete.component.ts:91:// greška pretrage → prazna lista prijedloga, polje i dalje radi
+Market.Frontend\src\app\modules\admin\orders\order-edit\product-autocomplete\product-autocomplete.component.ts:99:/** Šta se prikazuje u polju za izabranu vrijednost. */
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.html:95:<!-- izračunato, samo za čitanje -->
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.html:125:<!-- greške na cijelom nizu (validator na FormArray-u) -->
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.html:145:<!-- Ukupno: procjena u formi + iznos koji je izračunao server -->
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:35:/** Jedna stavka narudžbe u formi. */
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:37:/** 0 = nova stavka; > 0 = postojeća stavka (backend je ažurira) */
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:50:* (backend to isto odbija). Greška je na nizu: { duplicateProduct: true }.
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:61:* Izmjena narudžbe (/admin/orders/:id/edit) – samo za status Draft.
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:65:* - autocomplete sa pretragom na serveru (ProductAutocompleteComponent) – i u postojećim stavkama:
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:66:*   stavci se može promijeniti proizvod (backend joj tada daje trenutnu cijenu novog proizvoda)
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:67:* - zaštita nesačuvanih izmjena: CanDeactivate guard (unsavedChangesGuard u admin-routing-module.ts)
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:70:* Iznosi u formi su PROCJENA (cijena × količina). Popuste i konačne iznose računa server –
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:71:* nakon snimanja stranica ponovo učita narudžbu i prikaže iznose sa servera.
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:90:/** narudžba kako je na serveru (zadnje učitavanje / snimanje) */
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:93:/** greška pri snimanju (greška učitavanja je u errorMessage iz BaseComponent) */
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:137:// programske izmjene ne označavaju formu kao izmijenjenu – za guard to radimo ručno
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:146:/** Procjena za red: cijena × količina (null dok proizvod nije izabran). */
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:161:/** Procjena ukupnog iznosa BEZ popusta (popuste računa server). */
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:207:// ponovo učitaj: popuste, cijene i ukupan iznos je izračunao server
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:218:// izmjene SU snimljene, samo ponovno učitavanje nije uspjelo
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:222:// "items[0].quantity" → greška ispod količine u prvom redu; ostalo u banner
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:229:/** CanDeactivate guard pita samo kad ima nesačuvanih izmjena. */
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:234:/** Refresh ili zatvaranje taba – browser prikaže svoje (neprevodivo) upozorenje. */
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:247:// učitano stanje je "čisto" – guard ne pita dok korisnik nešto ne promijeni
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:253:// postojeća stavka: proizvod sa cijenom iz narudžbe. Kad korisnik izabere drugi proizvod,
+Market.Frontend\src\app\modules\admin\orders\order-edit\order-edit.component.ts:255:// njegovu trenutnu cijenu – istu koju će backend upisati u stavku.
+Market.Frontend\src\app\modules\admin\orders\admin-orders.component.html:166:<!-- uređivanje stavki: backend dozvoljava samo za narudžbe u statusu Draft -->
+Market.Frontend\src\app\modules\admin\orders\admin-orders.component.ts:111:// null → buildHttpParams preskače parametar, pa backend vraća sve statuse
+Market.Frontend\src\app\modules\admin\orders\admin-orders.component.ts:129:// spriječi da klik sa dugmeta ode na <tr> i ponovo otvori dialog
+Market.Frontend\src\app\modules\admin\admin-routing-module.ts:43:// PROMOTIONS (baneri na početnoj stranici)
+Market.Frontend\src\app\modules\admin\admin-routing-module.ts:63:// canDeactivate: pita prije napuštanja stranice sa nesačuvanim izmjenama
+Market.Frontend\src\app\modules\admin\admin-routing-module.ts:75:// POSTAVKE APLIKACIJE (prazna stranica – ovdje idu postavke vaše aplikacije)
+Market.Frontend\src\app\modules\admin\_admin-page.scss:1:// Zajednički izgled novih admin stranica (promocije, kursna lista, izmjena narudžbe).
+Market.Frontend\src\app\modules\admin\_admin-page.scss:2:// Isti stil kao postojeće stranice (proizvodi, narudžbe), ali na jednom mjestu:
+Market.Frontend\src\app\modules\admin\_admin-page.scss:4:// Mixini (a ne gotove klase) → u CSS komponente ulazi samo ono što komponenta koristi.
+Market.Frontend\src\app\modules\auth\auth-layout\auth-layout.component.html:1:<!-- auth-layout: zajednički okvir za /auth/* stranice.
+Market.Frontend\src\app\modules\auth\forgot-password\forgot-password.component.scss:1:// Izgled je zajednički za sve /auth stranice (vidi modules/auth/_auth-page.scss)
+Market.Frontend\src\app\modules\auth\forgot-password\forgot-password.component.ts:14:* Zaboravljena lozinka (/auth/forgot-password): korisnik upiše email, a backend pošalje link
+Market.Frontend\src\app\modules\auth\forgot-password\forgot-password.component.ts:17:* Backend UVIJEK odgovara 204 – i kad nalog ne postoji – pa i stranica uvijek prikaže istu
+Market.Frontend\src\app\modules\auth\forgot-password\forgot-password.component.ts:18:* poruku. Tako se preko ove forme ne može saznati koji emailovi su registrovani.
+Market.Frontend\src\app\modules\auth\forgot-password\forgot-password.component.ts:29:/** U razvoju (ng serve) backend ne šalje email nego ga ispiše u svoj log – to piše i na stranici. */
+Market.Frontend\src\app\modules\auth\login\login.component.scss:1:// Izgled je zajednički za sve /auth stranice (login, registracija, zaboravljena i nova lozinka)
+Market.Frontend\src\app\modules\auth\login\login.component.ts:28:// radi bržeg testiranja. U production/testing buildu polja su prazna.
+Market.Frontend\src\app\modules\auth\login\login.component.ts:49:// unutar aplikacije; inače korisnik ide na svoju početnu stranicu.
+Market.Frontend\src\app\modules\auth\login\login.component.ts:58:// 401 → poruka sa backenda ("Pogrešan email ili lozinka."),
+Market.Frontend\src\app\modules\auth\login\login.component.ts:59:// ostalo (npr. server nije dostupan) → opšta poruka po statusu
+Market.Frontend\src\app\modules\auth\register\register.component.html:72:<!-- greška polja (required) ima prednost; inače greška grupe -->
+Market.Frontend\src\app\modules\auth\register\register.component.scss:1:// Izgled je zajednički za sve /auth stranice (vidi modules/auth/_auth-page.scss)
+Market.Frontend\src\app\modules\auth\register\register.component.scss:4:// šira kartica: ime i prezime (adresa i grad) su u istom redu
+Market.Frontend\src\app\modules\auth\register\register.component.ts:23:/** samo na frontendu – ne šalje se */
+Market.Frontend\src\app\modules\auth\register\register.component.ts:34:*   greška se prikazuje ispod polja potvrde (CrossFieldErrorStateMatcher)
+Market.Frontend\src\app\modules\auth\register\register.component.ts:35:* - greške servera po polju (validator na backendu, 400) → applyServerErrors
+Market.Frontend\src\app\modules\auth\register\register.component.ts:37:*   "Email je već registrovan." u banneru iznad forme (applyServerErrors vraća ErrorDto.message)
+Market.Frontend\src\app\modules\auth\register\register.component.ts:38:* - backend odmah vraća tokene: snimaju se kao kod logina, pa i preusmjerenje radi kao login
+Market.Frontend\src\app\modules\auth\register\register.component.ts:39:*   (?returnUrl ako je siguran, inače početna stranica korisnika)
+Market.Frontend\src\app\modules\auth\register\register.component.ts:55:/** polje "Ponovite lozinku" je u grešci i kad je greška 'passwordMismatch' na grupi */
+Market.Frontend\src\app\modules\auth\register\register.component.ts:126:// "email" → greška ispod polja Email; opšta poruka ide u banner iznad forme
+Market.Frontend\src\app\modules\auth\reset-password\reset-password.component.html:66:<!-- greška polja (required) ima prednost; inače greška grupe -->
+Market.Frontend\src\app\modules\auth\reset-password\reset-password.component.scss:1:// Izgled je zajednički za sve /auth stranice (vidi modules/auth/_auth-page.scss)
+Market.Frontend\src\app\modules\auth\reset-password\reset-password.component.ts:17:/** Imena kontrola = imena polja API-ja (greška servera na "newPassword" ide ispod polja). */
+Market.Frontend\src\app\modules\auth\reset-password\reset-password.component.ts:20:/** samo na frontendu – ne šalje se */
+Market.Frontend\src\app\modules\auth\reset-password\reset-password.component.ts:28:* Link je nevažeći ako u adresi nema emaila ili tokena, ili ako server odbije token
+Market.Frontend\src\app\modules\auth\reset-password\reset-password.component.ts:29:* (400 sa greškom na polju "token": istekao, već iskorišten, pogrešan). U oba slučaja stranica
+Market.Frontend\src\app\modules\auth\reset-password\reset-password.component.ts:30:* umjesto forme prikaže isto stanje greške sa linkom za novi zahtjev.
+Market.Frontend\src\app\modules\auth\reset-password\reset-password.component.ts:46:/** polje "Ponovite lozinku" je u grešci i kad je greška 'passwordMismatch' na grupi */
+Market.Frontend\src\app\modules\auth\reset-password\reset-password.component.ts:69:// queryParamMap vraća već dekodirane vrijednosti (link u emailu je URL-enkodiran)
+Market.Frontend\src\app\modules\auth\reset-password\reset-password.component.ts:98:// forma tu ne pomaže – treba novi link
+Market.Frontend\src\app\modules\auth\reset-password\reset-password.component.ts:103:// npr. greška na "newPassword" → ispod polja; ostalo u banner
+Market.Frontend\src\app\modules\auth\reset-password\reset-password.component.ts:110:/** 400 sa greškom na polju "token" = link je istekao, iskorišten ili pogrešan. */
+Market.Frontend\src\app\modules\auth\_auth-page.scss:1:// Zajednički izgled stranica za prijavu: login, registracija, zaboravljena i nova lozinka.
+Market.Frontend\src\app\modules\auth\_auth-page.scss:6://   @include auth-page.page(560px);   // šira kartica (registracija: dva polja u redu)
+Market.Frontend\src\app\modules\auth\_auth-page.scss:11:// (.auth-container, .auth-card, ...): auth stranice dijele cijeli okvir, a ne pojedinačne dijelove.
+Market.Frontend\src\app\modules\client\client-home\client-home.component.ts:5:* Početna stranica za prijavljene korisnike koji nisu admin (ruta /client).
+Market.Frontend\src\app\modules\client\client-order-details\client-order-details.component.ts:12:* Detalji narudžbe kupca (/client/orders/:id). Backend vraća 404 za tuđu narudžbu.
+Market.Frontend\src\app\modules\client\client-orders\client-orders.component.ts:11:* Moje narudžbe (/client/orders). Backend kupcu vraća samo njegove narudžbe.
+Market.Frontend\src\app\modules\client\_client-page.scss:1:// Zajednički stilovi stranica klijentskog dijela (narudžbe, detalji narudžbe).
+Market.Frontend\src\app\modules\public\cart-page\cart-page.component.ts:6:* Korpa (/cart, anonimno). Narudžba se pravi na /checkout, koji traži prijavu:
+Market.Frontend\src\app\modules\public\cart-page\cart-page.component.ts:7:* neprijavljen korisnik ide na login i vraća se na checkout (myAuthGuard + returnUrl).
+Market.Frontend\src\app\modules\public\checkout\checkout.component.html:21:<!-- KORAK 1: korpa (nema forme – korak je završen kad korpa nije prazna) -->
+Market.Frontend\src\app\modules\public\checkout\checkout.component.html:95:<!-- KORAK 3: pregled i slanje narudžbe -->
+Market.Frontend\src\app\modules\public\checkout\checkout.component.ts:24:* PRIMJER: Material stepper (mat-stepper) – narudžba u tri koraka.
+Market.Frontend\src\app\modules\public\checkout\checkout.component.ts:26:*   1. Korpa      – pregled i izmjena količina (CartItemsComponent); korak je završen kad korpa nije prazna
+Market.Frontend\src\app\modules\public\checkout\checkout.component.ts:27:*   2. Napomena   – forma detailsForm; [stepControl] ne pušta dalje dok forma nije ispravna
+Market.Frontend\src\app\modules\public\checkout\checkout.component.ts:31:* Stepper je "linear": korak se ne može preskočiti dok prethodni nije završen.
+Market.Frontend\src\app\modules\public\checkout\checkout.component.ts:32:* Ruta /checkout traži prijavu (myAuthGuard u public-routing-module.ts) – neprijavljen kupac
+Market.Frontend\src\app\modules\public\checkout\checkout.component.ts:33:* ide na login i nakon prijave se vraća ovdje (returnUrl).
+Market.Frontend\src\app\modules\public\checkout\checkout.component.ts:35:* Narudžba nema svoju adresu: backend uz narudžbu vraća adresu i grad iz profila kupca. Zato
+Market.Frontend\src\app\modules\public\checkout\checkout.component.ts:61:// checkbox "Potvrđujem narudžbu" – requiredTrue: mora biti označen
+Market.Frontend\src\app\modules\public\checkout\checkout.component.ts:65:/** profil kupca (adresa za dostavu); null dok se učitava ili ako učitavanje nije uspjelo */
+Market.Frontend\src\app\modules\public\checkout\checkout.component.ts:80:// adresa je samo informacija – narudžba se može poslati i bez nje
+Market.Frontend\src\app\modules\public\checkout\checkout.component.ts:98:// šaljemo samo proizvod i količinu – cijene i popuste računa server
+Market.Frontend\src\app\modules\public\checkout\checkout.component.ts:105:// Namjerno bez takeUntilDestroyed: i ako korisnik ode sa stranice, narudžba je na serveru
+Market.Frontend\src\app\modules\public\checkout\checkout.component.ts:109:// isLoading ostaje true do odlaska na detalje (inače bi se na trenutak vidjela prazna korpa)
+Market.Frontend\src\app\modules\public\checkout\checkout.component.ts:115:// greška polja "note" ide ispod polja; ostalo (npr. nema dovoljno zaliha) u banner
+Market.Frontend\src\app\modules\public\components\cart-items\cart-items.component.ts:6:* Lista stavki korpe sa izmjenom količine i uklanjanjem.
+Market.Frontend\src\app\modules\public\components\cart-items\cart-items.component.ts:28:/** Upisana količina; servis je ograniči na 1..999. */
+Market.Frontend\src\app\modules\public\components\cart-items\cart-items.component.ts:34:// nevažeći unos (prazno, 0, 5000) → polje prikazuje stvarnu količinu iz korpe.
+Market.Frontend\src\app\modules\public\components\cart-items\cart-items.component.ts:35:// Ručno, jer [value] se ne osvježi kad je količina u korpi ostala ista kao prije.
+Market.Frontend\src\app\modules\public\components\product-card\product-card.component.scss:69:// najviše dva reda opisa
+Market.Frontend\src\app\modules\public\components\product-card\product-card.component.ts:17:/** nepoznato (undefined) → dugme "Dodaj u korpu" je uvijek omogućeno */
+Market.Frontend\src\app\modules\public\components\product-card\product-card.component.ts:22:* Kartica proizvoda (početna stranica, pretraga): slika, naziv, cijena u odabranoj valuti,
+Market.Frontend\src\app\modules\public\components\promotions-carousel\promotions-carousel.component.ts:16:* Promocije sa početne stranice: jedan baner u isto vrijeme, strelice i tačkice za izbor.
+Market.Frontend\src\app\modules\public\converter\converter.component.ts:11:/** Imena kontrola = imena parametara API-ja, pa applyServerErrors greške mapira automatski. */
+Market.Frontend\src\app\modules\public\converter\converter.component.ts:16:/** opcioni datum kursa; prazno = kurs koji važi sada */
+Market.Frontend\src\app\modules\public\converter\converter.component.ts:23:* Za razliku od pipe-a "money" (koji preračunava lokalno, samo za prikaz cijena), ovdje
+Market.Frontend\src\app\modules\public\converter\converter.component.ts:24:* računa SERVER (GET /Currencies/convert): vraća iznos, efektivni kurs i datum kursa.
+Market.Frontend\src\app\modules\public\converter\converter.component.ts:76:// odabrani kalendarski dan kao UTC ponoć (vidi core/forms/utc-date.ts)
+Market.Frontend\src\app\modules\public\landing\landing.component.html:1:<!-- Početna (landing) stranica – prikazuje se u <router-outlet> javnog layouta -->
+Market.Frontend\src\app\modules\public\landing\landing.component.scss:1:// Početna (landing) stranica
+Market.Frontend\src\app\modules\public\landing\landing.component.scss:127:// vlastiti line-height: naslijeđeni (20px iz Material teme) odsijeca gradient tekst
+Market.Frontend\src\app\modules\public\landing\landing.component.scss:323:// učitavanje / greška
+Market.Frontend\src\app\modules\public\landing\landing.component.ts:10:* Početna (landing) stranica javnog dijela aplikacije.
+Market.Frontend\src\app\modules\public\landing\landing.component.ts:37:// korisnik napusti stranicu prije odgovora → odgovor se više ne obrađuje
+Market.Frontend\src\app\modules\public\public-layout\public-layout.component.scss:2:// Header je u shared/components/store-header, stilovi početne stranice u landing/landing.component.scss
+Market.Frontend\src\app\modules\public\public-layout\public-layout.component.ts:4:* Layout javnog dijela: zaglavlje + stranica (router-outlet) + podnožje.
+Market.Frontend\src\app\modules\public\search-products\search-products.component.html:57:<!-- dok se učitava sljedeća stranica, prethodni rezultati ostaju vidljivi (bez "skakanja") -->
+Market.Frontend\src\app\modules\public\search-products\search-products.component.ts:21:* link sa početne stranice, refresh i back/forward daju isti rezultat. Polja forme samo
+Market.Frontend\src\app\modules\public\search-products\search-products.component.ts:22:* mijenjaju adresu, a promjena adrese učitava podatke.
+Market.Frontend\src\app\modules\public\search-products\search-products.component.ts:56:// 1) adresa → filteri → učitavanje
+Market.Frontend\src\app\modules\public\search-products\search-products.component.ts:63:// emitEvent: false → ne pokreće valueChanges ispod (nema petlje adresa ↔ forma)
+Market.Frontend\src\app\modules\public\public-routing-module.ts:28:// Query parametri ostaju (nepoznate pretraga ignoriše); nepoznate rute hvata '**' ispod.
+Market.Frontend\src\app\modules\public\public-routing-module.ts:37:// jedina javna stranica koja traži prijavu: guard samo na ovoj ruti
+Market.Frontend\src\app\modules\public\public-routing-module.ts:48:// kasnije može i ovako:
+Market.Frontend\src\app\modules\public\_shop-page.scss:1:// Zajednički stilovi stranica prodavnice (korpa, checkout, konvertor).
+Market.Frontend\src\app\modules\public\_shop-page.scss:3:// Mixini (a ne gotove klase) → u CSS komponente ulazi samo ono što komponenta koristi.
+Market.Frontend\src\app\modules\public\_shop-page.scss:56:// napomena "Narudžba se obračunava u KM ..."
+Market.Frontend\src\app\modules\shared\components\fit-confirm-dialog\fit-confirm-dialog.component.ts:99:// Inače koristi default translation
+Market.Frontend\src\app\modules\shared\components\fit-field-error\fit-field-error.component.ts:9:* Prevedena poruka za PRVU grešku kontrole forme (required, maxlength, min, server, ...).
+Market.Frontend\src\app\modules\shared\components\fit-field-error\fit-field-error.component.ts:11:* Unutar mat-form-field (mat-error se sam prikaže kad je polje neispravno i dodirnuto):
+Market.Frontend\src\app\modules\shared\components\fit-field-error\fit-field-error.component.ts:14:* Poruka specifična za formu (ključ greške → ključ prevoda):
+Market.Frontend\src\app\modules\shared\components\fit-field-error\fit-field-error.component.ts:18:* Poruke i ključevi prevoda su u core/forms/validation-messages.ts.
+Market.Frontend\src\app\modules\shared\components\fit-paginator-bar\fit-paginator-bar.component.ts:11:// ViewModel je bilo koja komponenta koja nasljeđuje BaseListPagedComponent
+Market.Frontend\src\app\modules\shared\guards\unsaved-changes.guard.ts:8:* Komponenta koja zna da li ima nesačuvane izmjene (najčešće: form.dirty && !saving).
+Market.Frontend\src\app\modules\shared\guards\unsaved-changes.guard.ts:15:* CanDeactivate guard: prije napuštanja stranice sa nesačuvanim izmjenama pita korisnika
+Market.Frontend\src\app\modules\shared\guards\unsaved-changes.guard.ts:16:* (fit-confirm-dialog preko DialogHelperService). "Da" → napušta stranicu, "Ne" → ostaje.
+Market.Frontend\src\app\modules\shared\pipes\api-url.pipe.ts:13:* Backend vraća npr. "/uploads/products/{guid}.webp", a slike servira sa svoje adrese
+Market.Frontend\src\app\modules\shared\pipes\api-url.pipe.ts:15:* Apsolutni URL (http/https) se vraća nepromijenjen; null/prazno → null.
+Market.Frontend\src\app\modules\shared\pipes\money.pipe.ts:13:* Zašto je pipe "impure" (pure: false):
+Market.Frontend\src\app\modules\shared\pipes\money.pipe.ts:15:* (signal u CurrencyService). Pure pipe se ponovo izvršava samo kad se promijeni ulaz, pa bi
+Market.Frontend\src\app\modules\shared\pipes\money.pipe.ts:16:* nakon promjene valute u headeru i dalje pokazivao staru valutu. Impure pipe se izvršava pri
+Market.Frontend\src\app\modules\shared\pipes\money.pipe.ts:22:* Napomena: ovo je SAMO prikaz. Narudžba se obračunava u KM, a tačan iznos računa server.
+Market.Frontend\src\app\modules\shared\pipes\money.pipe.ts:37:// lista valuta se učitava jednom za cijelu aplikaciju (idempotentno)
+Market.Frontend\src\app\modules\shared\pipes\money.pipe.ts:46:// čitanje signala → Angular zna da ovaj template zavisi od odabrane valute
+Market.Frontend\src\app\modules\shared\styles\order-status.scss:4:// Zajedničko za admin i klijentski dio (klase vraća OrderStatusHelper.getColorClass).
+Market.Frontend\src\app\app-module.ts:45:// Aplikacija koristi zone.js (učitan preko "polyfills" u angular.json)
+Market.Frontend\src\app\app-module.ts:49:// a odgovor/greška obrnutim (errorLogging prvi vidi grešku sa servera).
+Market.Frontend\src\app\app.component.ts:20:// Učitaj jezik iz localStorage ili koristi default
+Market.Frontend\src\environments\environment.development.ts:6:// Market.API lokalno; ako backend pokrećeš samo na http-u: http://localhost:5100
+Market.Frontend\src\environments\environment.testing.ts:1:// TESTING – lokalno okruženje koje se ponaša kao produkcija (optimizovan build, bez razvojnih
+Market.Frontend\src\environments\environment.testing.ts:2:// pomagala, npr. bez popunjenih podataka za prijavu), a radi na vašem računaru:
+Market.Frontend\src\environments\environment.testing.ts:4:// Backend se tada pokreće profilom "https-testing" (okruženje Testing, baza Market2026_Testing).
+Market.Frontend\src\environments\environment.ts:7:// Produkcija se ne pokreće lokalno: prije objave postavite apiUrl ispod.

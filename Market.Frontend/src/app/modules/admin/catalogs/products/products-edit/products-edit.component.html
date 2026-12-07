@@ -23,7 +23,7 @@
             [placeholder]="'PRODUCTS.FORM.NAME_PLACEHOLDER' | translate"
             [maxlength]="formService.nameMaxLength"
           />
-          <!-- pending: async validator čeka odgovor servera -->
+          <!-- pending: the async validator is waiting for the server response -->
           @if (form.controls.name.pending) {
             <mat-spinner matSuffix diameter="20" class="pending-spinner"></mat-spinner>
           } @else {

@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 
 /**
- * Postavke aplikacije (ruta /admin/settings) – namjerno prazna stranica.
- * Ovdje se dodaju postavke vaše aplikacije (npr. podaci o firmi, podrazumijevana valuta,
- * pravila poslovanja). Lični podaci i lozinka su na stranici "Moj profil" (/admin/profile).
+ * Application settings (route /admin/settings) — intentionally an empty page.
+ * Your application's settings go here (e.g. company details, default currency,
+ * business rules). Personal details and the password are on the "Moj profil" page (/admin/profile).
  */
 @Component({
   selector: 'app-admin-settings',

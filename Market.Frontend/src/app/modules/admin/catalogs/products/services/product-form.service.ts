@@ -5,7 +5,7 @@ import {ProductsApiService} from '../../../../../api-services/products/products-
 import {AppValidators} from '../../../../../core/forms/validators';
 import {uniqueProductNameValidator} from '../validators/unique-product-name.validator';
 
-/** Tipizirana forma proizvoda (isti oblik za dodavanje i izmjenu). */
+/** Typed product form (the same shape for add and edit). */
 export interface ProductForm {
   name: FormControl<string>;
   description: FormControl<string>;
@@ -18,13 +18,13 @@ export interface ProductForm {
 /**
  * Service for creating and managing product forms.
  * Provides reusable form creation with validation for Add and Edit components.
- * Poruke grešaka prikazuje <app-fit-field-error> (core/forms/validation-messages.ts).
+ * Error messages are shown by <app-fit-field-error> (core/forms/validation-messages.ts).
  */
 @Injectable()
 export class ProductFormService {
   private api = inject(ProductsApiService);
 
-  /** isto kao ProductEntity.Constraints na backendu */
+  /** the same as ProductEntity.Constraints on the backend */
   readonly nameMaxLength = 150;
   readonly descriptionMaxLength = 1000;
 
@@ -41,7 +41,7 @@ export class ProductFormService {
           Validators.minLength(3),
           Validators.maxLength(this.nameMaxLength)
         ],
-        // naziv mora biti jedinstven – provjera na serveru dok korisnik kuca (vidi validator)
+        // the name must be unique — checked on the server while the user types (see the validator)
         asyncValidators: [uniqueProductNameValidator(this.api, product?.id)]
       }),
       description: new FormControl(product?.description ?? '', {

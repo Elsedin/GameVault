@@ -1,5 +1,3 @@
-using Market.Application.Common;
-using Market.Application.Modules.Catalog.ProductCategories.Queries.List;
 using Market.Application.Modules.Sales.Orders.Queries.GetById;
 using System.Net;
 using System.Net.Http.Json;
@@ -21,15 +19,11 @@ public class OrderIntegrationTests
     /// </summary>
     private static async Task<int> CreateProductAsync(HttpClient adminClient, decimal price, bool isEnabled = true)
     {
-        var categories = await adminClient.GetFromJsonAsync<PageResult<ListProductCategoriesQueryDto>>("/ProductCategories?onlyEnabled=true");
-
         var response = await adminClient.PostAsJsonAsync("/Products", new
         {
             Name = $"Order test {Guid.NewGuid():N}",
-            Price = price,
-            StockQuantity = 10,
-            CategoryId = categories!.Items[0].Id,
-            IsEnabled = isEnabled
+            PriceBam = price,
+            IsPublished = isEnabled
         });
         response.EnsureSuccessStatusCode();
 
@@ -44,7 +38,7 @@ public class OrderIntegrationTests
     {
         var response = await client.PostAsJsonAsync("/Orders", new
         {
-            Items = new[] { new { ProductId = productId, Quantity = 2m } }
+            Items = new[] { new { ProductId = productId, Quantity = 2 } }
         });
         response.EnsureSuccessStatusCode();
 
@@ -65,19 +59,18 @@ public class OrderIntegrationTests
         // Act: the same item (Id), another product
         var response = await admin.PutAsJsonAsync($"/Orders/{orderId}", new
         {
-            Items = new[] { new { Id = itemId, ProductId = secondProductId, Quantity = 2m } }
+            Items = new[] { new { Id = itemId, ProductId = secondProductId, Quantity = 2 } }
         });
         var order = await admin.GetFromJsonAsync<GetOrderByIdQueryDto>($"/Orders/{orderId}");
 
-        // Assert: 2 × 25 = 50, minus the 5% demo discount
+        // Assert: 2 × 25 = 50
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
         var item = Assert.Single(order!.Items);
         Assert.Equal(itemId, item.Id);
         Assert.Equal(secondProductId, item.Product.ProductId);
         Assert.Equal(25m, item.UnitPrice);
-        Assert.Equal(50m, item.Subtotal);
-        Assert.Equal(47.50m, item.Total);
-        Assert.Equal(47.50m, order.TotalAmount);
+        Assert.Equal(50m, item.LineTotal);
+        Assert.Equal(50m, order.TotalAmount);
 
         // Ticket 126: address and city of the user who placed the order (seeded admin)
         Assert.Equal("Maršala Tita 1", order.User.UserAddress);
@@ -96,7 +89,7 @@ public class OrderIntegrationTests
         // Act
         var response = await admin.PutAsJsonAsync($"/Orders/{orderId}", new
         {
-            Items = new[] { new { Id = itemId, ProductId = disabledProductId, Quantity = 1m } }
+            Items = new[] { new { Id = itemId, ProductId = disabledProductId, Quantity = 1 } }
         });
 
         // Assert

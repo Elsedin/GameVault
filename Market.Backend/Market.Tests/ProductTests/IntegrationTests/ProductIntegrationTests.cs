@@ -1,5 +1,4 @@
 using Market.Application.Common;
-using Market.Application.Modules.Catalog.ProductCategories.Queries.List;
 using Market.Application.Modules.Catalog.Products.Commands.Image.Upload;
 using Market.Application.Modules.Catalog.Products.Queries.List;
 using Market.Application.Modules.Catalog.Products.Queries.NameAvailability;
@@ -29,15 +28,11 @@ public class ProductIntegrationTests
     /// </summary>
     private static async Task<int> CreateProductAsync(HttpClient adminClient, string name, bool isEnabled)
     {
-        var categories = await adminClient.GetFromJsonAsync<PageResult<ListProductCategoriesQueryDto>>("/ProductCategories?onlyEnabled=true");
-
         var response = await adminClient.PostAsJsonAsync("/Products", new
         {
             Name = name,
-            Price = 10m,
-            StockQuantity = 5,
-            CategoryId = categories!.Items[0].Id,
-            IsEnabled = isEnabled
+            PriceBam = 10m,
+            IsPublished = isEnabled
         });
         response.EnsureSuccessStatusCode();
 
@@ -76,7 +71,7 @@ public class ProductIntegrationTests
         // Act
         var available = await admin.GetFromJsonAsync<CheckProductNameAvailabilityQueryDto>(
             $"/Products/name-available?name={name.ToUpperInvariant()}");
-        var response = await admin.PostAsJsonAsync("/Products", new { Name = name.ToUpperInvariant(), Price = 1m, CategoryId = 1 });
+        var response = await admin.PostAsJsonAsync("/Products", new { Name = name.ToUpperInvariant(), PriceBam = 1m, IsPublished = true });
 
         // Assert
         // (the unique name needs the database, so the handler checks it: 409, not a field error from the validator)
@@ -96,8 +91,7 @@ public class ProductIntegrationTests
         var second = $"Drugi {Guid.NewGuid():N}";
         await CreateProductAsync(admin, first, isEnabled: true);
         var secondId = await CreateProductAsync(admin, second, isEnabled: true);
-        var categories = await admin.GetFromJsonAsync<PageResult<ListProductCategoriesQueryDto>>("/ProductCategories?onlyEnabled=true");
-        object Body(string name) => new { Name = name, Price = 10m, StockQuantity = 5, CategoryId = categories!.Items[0].Id, IsEnabled = true };
+        object Body(string name) => new { Name = name, PriceBam = 10m, IsPublished = true };
 
         // Act
         var duplicate = await admin.PutAsJsonAsync($"/Products/{secondId}", Body(first.ToUpperInvariant()));

@@ -6,15 +6,15 @@ interface PromotionSlide {
   id: number;
   title: string;
   imageUrl: string;
-  /** ruta aplikacije ("/search?categoryId=2") → routerLink */
+  /** app route ("/search?categoryId=2") → routerLink */
   internalLink: UrlTree | null;
-  /** apsolutni http(s) URL → otvara se u novom tabu */
+  /** absolute http(s) URL → opens in a new tab */
   externalLink: string | null;
 }
 
 /**
- * Promocije sa početne stranice: jedan baner u isto vrijeme, strelice i tačkice za izbor.
- * targetUrl promocije je ili ruta aplikacije ili apsolutna adresa (backend to validira).
+ * Promotions from the home page: one banner at a time, arrows and dots for selection.
+ * A promotion's targetUrl is either an app route or an absolute address (the backend validates that).
  */
 @Component({
   selector: 'app-promotions-carousel',
@@ -59,7 +59,7 @@ export class PromotionsCarouselComponent {
       id: p.id,
       title: p.title,
       imageUrl: p.imageUrl,
-      // parseUrl: routerLink sa stringom bi "?" iz adrese pretvorio u dio putanje
+      // parseUrl: a routerLink with a string would turn "?" from the address into part of the path
       internalLink: isAppPath ? this.router.parseUrl(target) : null,
       externalLink: isExternal ? target : null
     };

@@ -53,7 +53,7 @@
       </button>
     </div>
   } @else if (order && !isDraft) {
-    <!-- backend dozvoljava izmjenu samo u statusu Draft -->
+    <!-- the backend allows editing only in Draft status -->
     <div class="state">
       <span class="status-badge" [ngClass]="statusHelper.getColorClass(order.status)">
         <mat-icon>{{ statusHelper.getIcon(order.status) }}</mat-icon>
@@ -71,7 +71,7 @@
     }
 
     <form [formGroup]="form" id="order-edit-form" (ngSubmit)="save()">
-      <!-- Stavke (FormArray) -->
+      <!-- Line items (FormArray) -->
       <section class="section-card">
         <div class="section-header">
           <h2>{{ 'ORDERS.DETAILS.ORDER_ITEMS' | translate }}</h2>
@@ -92,7 +92,7 @@
                 <mat-error><app-fit-field-error [control]="item.controls.quantity" /></mat-error>
               </mat-form-field>
 
-              <!-- izračunato, samo za čitanje -->
+              <!-- calculated, read-only -->
               <div class="amount-cell">
                 <span class="amount-label">{{ 'ORDERS.DETAILS.UNIT_PRICE' | translate }}</span>
                 <span>{{ (unitPrice(item) | currency) ?? '–' }}</span>
@@ -122,7 +122,7 @@
           }
         </div>
 
-        <!-- greške na cijelom nizu (validator na FormArray-u) -->
+        <!-- errors on the whole array (validator on the FormArray) -->
         @if (items.hasError('duplicateProduct')) {
           <p class="array-error">{{ 'VALIDATION.DUPLICATE_PRODUCT' | translate }}</p>
         }
@@ -131,7 +131,7 @@
         }
       </section>
 
-      <!-- Napomena -->
+      <!-- Note -->
       <section class="section-card">
         <h2>{{ 'ORDERS.DETAILS.NOTE' | translate }}</h2>
         <mat-form-field appearance="outline" class="full-width">
@@ -142,7 +142,7 @@
         </mat-form-field>
       </section>
 
-      <!-- Ukupno: procjena u formi + iznos koji je izračunao server -->
+      <!-- Total: estimate in the form + the amount the server calculated -->
       <section class="section-card summary">
         <div class="summary-row">
           <span>{{ 'ORDERS.EDIT.PREVIEW_SUBTOTAL' | translate }}</span>

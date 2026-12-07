@@ -2,7 +2,7 @@
 
 /**
  * Query parameters for GET /Catalog/home
- * Corresponds to: GetCatalogHomeQuery.cs (backend ograničava: kategorije 1..50, proizvodi 1..100)
+ * Corresponds to: GetCatalogHomeQuery.cs (backend limits: categories 1..50, products 1..100)
  */
 export interface GetCatalogHomeRequest {
   categoryLimit?: number | null;
@@ -10,15 +10,15 @@ export interface GetCatalogHomeRequest {
 }
 
 /**
- * Response for GET /Catalog/home (javna početna stranica)
+ * Response for GET /Catalog/home (public home page)
  * Corresponds to: GetCatalogHomeQueryDto.cs
  */
 export interface GetCatalogHomeQueryDto {
-  /** omogućene kategorije, po nazivu */
+  /** enabled categories, by name */
   categories: GetCatalogHomeQueryDtoCategory[];
-  /** najnoviji omogućeni proizvodi u omogućenim kategorijama */
+  /** newest enabled products in enabled categories */
   newestProducts: GetCatalogHomeQueryDtoProduct[];
-  /** aktivne promocije unutar perioda važenja, po sortOrder */
+  /** active promotions within the validity period, by sortOrder */
   promotions: GetCatalogHomeQueryDtoPromotion[];
   stats: GetCatalogHomeQueryDtoStats;
 }
@@ -32,20 +32,20 @@ export interface GetCatalogHomeQueryDtoProduct {
   id: number;
   name: string;
   description: string | null;
-  /** cijena u KM (bazna valuta) */
+  /** price in KM (base currency) */
   price: number;
   categoryId: number;
   categoryName: string;
-  /** relativna putanja, npr. "/uploads/products/{guid}.webp" (prikaz: pipe apiUrl) ili null */
+  /** relative path, e.g. "/uploads/products/{guid}.webp" (display: apiUrl pipe) or null */
   imageUrl: string | null;
 }
 
 export interface GetCatalogHomeQueryDtoPromotion {
   id: number;
   title: string;
-  /** apsolutni http(s) URL slike */
+  /** absolute http(s) image URL */
   imageUrl: string;
-  /** apsolutni http(s) URL ili ruta aplikacije ("/search?...") ili null */
+  /** absolute http(s) URL or application route ("/search?...") or null */
   targetUrl: string | null;
   sortOrder: number;
 }

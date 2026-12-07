@@ -19,7 +19,7 @@ import {AccountModule} from '../account/account-module';
   imports: [
     SharedModule,
     ClientRoutingModule,
-    // "Moj profil" (/client/profile) – ista stranica kao /admin/profile
+    // "Moj profil" (/client/profile) — the same page as /admin/profile
     AccountModule
   ]
 })

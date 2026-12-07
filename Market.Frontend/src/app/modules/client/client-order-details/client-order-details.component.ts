@@ -9,7 +9,7 @@ import { CurrencyService } from '../../../core/services/currency/currency.servic
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
 
 /**
- * Detalji narudžbe kupca (/client/orders/:id). Backend vraća 404 za tuđu narudžbu.
+ * Customer order details (/client/orders/:id). The backend returns 404 for someone else's order.
  */
 @Component({
   selector: 'app-client-order-details',
@@ -28,7 +28,7 @@ export class ClientOrderDetailsComponent extends BaseComponent implements OnInit
   order: GetOrderByIdQueryDto | null = null;
 
   ngOnInit(): void {
-    // paramMap (a ne snapshot): ista komponenta se ponovo koristi ako se promijeni samo :id
+    // paramMap (rather than snapshot): the same component is reused if only :id changes
     this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       this.loadOrder(Number(params.get('id')));
     });

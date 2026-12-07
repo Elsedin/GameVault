@@ -35,7 +35,7 @@ export class ProductCategoryUpsertComponent implements OnInit {
 
   form?: FormGroup<ProductCategoryForm>;
   isLoading = false;
-  /** opšta poruka greške sa backenda (prikazuje se iznad polja) */
+  /** general error message from the backend (shown above the fields) */
   errorMessage: string | null = null;
   isEditMode = false;
 
@@ -92,11 +92,11 @@ export class ProductCategoryUpsertComponent implements OnInit {
 
     this.api.create(command).subscribe({
       next: () => {
-        this.dialogRef.close(true); // Signal success (lista prikazuje poruku)
+        this.dialogRef.close(true); // Signal success (the list shows the message)
       },
       error: (err) => {
         this.isLoading = false;
-        // greške polja idu u mat-error, opšta poruka iznad forme; dijalog ostaje otvoren
+        // field errors go into mat-error, the general message above the form; the dialog stays open
         this.errorMessage = applyServerErrors(form, err);
         console.error('Create category error:', err);
       }
@@ -106,13 +106,13 @@ export class ProductCategoryUpsertComponent implements OnInit {
   private updateCategory(form: FormGroup<ProductCategoryForm>): void {
     const command: UpdateProductCategoryCommand = {
       name: form.controls.name.value.trim(),
-      // obavezno u PUT-u; gašenje kategorije sa aktivnim proizvodima → 409 (poruka u banneru)
+      // required in the PUT; turning off a category with active products → 409 (message in the banner)
       isEnabled: form.controls.isEnabled.value
     };
 
     this.api.update(this.data.categoryId!, command).subscribe({
       next: () => {
-        this.dialogRef.close(true); // Signal success (lista prikazuje poruku)
+        this.dialogRef.close(true); // Signal success (the list shows the message)
       },
       error: (err) => {
         this.isLoading = false;

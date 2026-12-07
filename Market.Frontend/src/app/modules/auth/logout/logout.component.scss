@@ -8,7 +8,7 @@
   position: relative;
   overflow: hidden;
 
-  // Dekorativni elementi u pozadini
+  // Decorative elements in the background
   &::before {
     content: '';
     position: absolute;
@@ -63,7 +63,7 @@
     position: relative;
     overflow: hidden;
 
-    // Dekorativni pattern
+    // Decorative pattern
     &::before {
       content: '';
       position: absolute;
@@ -182,7 +182,7 @@
   }
 }
 
-// Animacije
+// Animations
 @keyframes scaleIn {
   from {
     transform: scale(0);
@@ -194,7 +194,7 @@
   }
 }
 
-// Responzivnost
+// Responsiveness
 @media (max-width: 600px) {
   .logout-wrapper {
     padding: 16px;

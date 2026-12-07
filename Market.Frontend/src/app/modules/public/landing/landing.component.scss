@@ -1,6 +1,6 @@
-// Početna (landing) stranica
+// Home (landing) page
 
-// === VARIJABLE ===
+// === VARIABLES ===
 $primary-blue: #4a90e2;
 $light-blue: #e8f4fd;
 $lighter-blue: #f5faff;
@@ -124,7 +124,7 @@ $white: #ffffff;
 .brand-name {
   font-size: 48px;
   font-weight: 700;
-  // vlastiti line-height: naslijeđeni (20px iz Material teme) odsijeca gradient tekst
+  // own line-height: the inherited one (20px from the Material theme) clips the gradient text
   line-height: 1.2;
   color: $dark-blue;
   margin: 0;
@@ -258,12 +258,12 @@ $white: #ffffff;
   }
 }
 
-// === KATALOG (promocije, kategorije, proizvodi sa /Catalog/home) ===
+// === CATALOG (promotions, categories, products from /Catalog/home) ===
 .catalog-section {
   @include container;
   padding: 48px 20px 0;
 
-  // prijavljen korisnik nema CTA sekciju ispod
+  // a signed-in user has no CTA section below
   &:last-child {
     padding-bottom: 64px;
   }
@@ -320,7 +320,7 @@ $white: #ffffff;
   color: $text-light;
 }
 
-// učitavanje / greška
+// loading / error
 .state-section {
   display: flex;
   flex-direction: column;

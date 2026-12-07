@@ -3,8 +3,8 @@ import { CurrentUserService } from '../../../../core/services/auth/current-user.
 import { CartService } from '../../../../core/services/cart/cart.service';
 
 /**
- * Zaglavlje prodavnice: logo, pretraga, konvertor, korpa (badge), valuta, nalog.
- * Koriste ga PublicLayoutComponent (/, /search, /cart, ...) i ClientLayoutComponent (/client/...).
+ * Store header: logo, search, converter, cart (badge), currency, account.
+ * Used by PublicLayoutComponent (/, /search, /cart, ...) and ClientLayoutComponent (/client/...).
  */
 @Component({
   selector: 'app-store-header',

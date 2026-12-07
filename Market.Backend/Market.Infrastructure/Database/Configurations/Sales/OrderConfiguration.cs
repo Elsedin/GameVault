@@ -1,5 +1,4 @@
 ﻿using Market.Domain.Entities.Sales;
-using Microsoft.EntityFrameworkCore;
 
 namespace Market.Infrastructure.Database.Configurations.Sales;
 
@@ -7,20 +6,29 @@ public class OrderConfiguration : IEntityTypeConfiguration<OrderEntity>
 {
     public void Configure(EntityTypeBuilder<OrderEntity> builder)
     {
-        builder
-            .ToTable("Orders");
+        builder.ToTable("Orders");
 
-        builder
-            .Property(x => x.ReferenceNumber)
-            .HasMaxLength(OrderEntity.Constraints.ReferenceMaxLength);
+        builder.Property(x => x.OrderNumber)
+            .IsRequired()
+            .HasMaxLength(OrderEntity.Constraints.OrderNumberMaxLength);
 
-        builder
-          .HasOne(x => x.MarketUser)
-          .WithMany() // ako nemamo navigaciju, onda stavimo samo WithMany()
-          .HasForeignKey(x => x.MarketUserId)
-          // Restrict — the database rejects a hard DELETE of a user that has orders.
-          // Soft delete (IsDeleted = true) is an UPDATE and never reaches this FK rule.
-          .OnDelete(DeleteBehavior.Restrict);
+        builder.Property(x => x.CurrencyCode)
+            .IsRequired()
+            .HasMaxLength(OrderEntity.Constraints.CurrencyCodeLength);
 
+        builder.Property(x => x.ExchangeRateUsed)
+            .HasPrecision(OrderEntity.Constraints.RatePrecision, OrderEntity.Constraints.RateScale);
+
+        builder.Property(x => x.Note)
+            .HasMaxLength(OrderEntity.Constraints.NoteMaxLength);
+
+        builder.HasIndex(x => x.OrderNumber)
+            .IsUnique()
+            .HasFilter("[IsDeleted] = 0");
+
+        builder.HasOne(x => x.User)
+            .WithMany()
+            .HasForeignKey(x => x.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

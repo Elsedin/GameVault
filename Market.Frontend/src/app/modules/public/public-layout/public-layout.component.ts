@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 
 /**
- * Layout javnog dijela: zaglavlje + stranica (router-outlet) + podnožje.
- * Nove javne stranice dodaj kao children u public-routing-module.ts.
+ * Public-area layout: header + page (router-outlet) + footer.
+ * Add new public pages as children in public-routing-module.ts.
  */
 @Component({
   selector: 'app-public-layout',

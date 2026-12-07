@@ -8,11 +8,9 @@ public sealed class ListProductsQueryHandler(IAppDbContext ctx, IAppCurrentUser 
     {
         var q = ctx.Products.AsNoTracking();
 
-        // Visitors and customers see only what can be ordered: enabled products in enabled categories.
-        // The administrator sees everything (the admin product list also shows disabled products).
         if (!currentUser.IsAdmin)
         {
-            q = q.Where(x => x.IsEnabled && x.Category!.IsEnabled);
+            q = q.Where(x => x.IsPublished);
         }
 
         if (!string.IsNullOrWhiteSpace(request.Search))
@@ -21,24 +19,22 @@ public sealed class ListProductsQueryHandler(IAppDbContext ctx, IAppCurrentUser 
             q = q.Where(x => x.Name.ToLower().Contains(searchTerm));
         }
 
-        if (request.CategoryId is not null)
+        if (request.GenreId is not null)
         {
-            q = q.Where(x => x.CategoryId == request.CategoryId);
+            q = q.Where(x => x.ProductGenres.Any(g => g.GenreId == request.GenreId));
         }
 
-        // ThenBy(Id) makes the order stable (Name is not unique), so paging never skips or repeats rows.
         var projectedQuery = q.OrderBy(x => x.Name)
             .ThenBy(x => x.Id)
             .Select(x => new ListProductsQueryDto
             {
                 Id = x.Id,
                 Name = x.Name,
-                IsEnabled = x.IsEnabled,
+                IsPublished = x.IsPublished,
+                Status = x.Status,
                 Description = x.Description,
-                Price = x.Price,
-                StockQuantity = x.StockQuantity,
-                CategoryName = x.Category!.Name,
-                ImageUrl = x.ImageUrl
+                PriceBam = x.PriceBam,
+                CoverImagePath = x.CoverImagePath
             });
 
         return await PageResult<ListProductsQueryDto>.FromQueryableAsync(projectedQuery, request.Paging, ct);

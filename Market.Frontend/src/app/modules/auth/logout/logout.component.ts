@@ -24,7 +24,7 @@ export class LogoutComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    // korisnik je napustio stranicu prije isteka odbrojavanja → ugasi interval
+    // the user left the page before the countdown finished → stop the interval
     this.stopCountdown();
   }
 

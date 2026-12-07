@@ -15,11 +15,11 @@ import { allItemsPaging } from '../../../core/models/paging/paging-utils';
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
 
 /**
- * Javna pretraga proizvoda (/search, anonimno).
+ * Public product search (/search, anonymous).
  *
- * Filteri su u adresi: /search?search=mlijeko&categoryId=2. Adresa je izvor istine –
- * link sa početne stranice, refresh i back/forward daju isti rezultat. Polja forme samo
- * mijenjaju adresu, a promjena adrese učitava podatke.
+ * Filters live in the address: /search?search=mlijeko&categoryId=2. The address is the source of truth —
+ * a link from the home page, refresh, and back/forward give the same result. Form fields only
+ * change the address, and a change of address loads the data.
  */
 @Component({
   selector: 'app-search-products',
@@ -42,7 +42,7 @@ export class SearchProductsComponent
 
   categories: ListProductCategoriesQueryDto[] = [];
 
-  /** zahtjev koji je u toku – novi zahtjev ga otkazuje (stariji odgovor ne smije pregaziti noviji) */
+  /** request in progress — a new request cancels it (an older response must not overwrite a newer one) */
   private loadSubscription?: Subscription;
 
   constructor() {
@@ -53,14 +53,14 @@ export class SearchProductsComponent
   ngOnInit(): void {
     this.loadCategories();
 
-    // 1) adresa → filteri → učitavanje
+    // 1) address → filters → load
     this.route.queryParamMap
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((params) => {
         const search = params.get('search') ?? '';
         const categoryId = toPositiveInt(params.get('categoryId'));
 
-        // emitEvent: false → ne pokreće valueChanges ispod (nema petlje adresa ↔ forma)
+        // emitEvent: false → does not fire valueChanges below (no address ↔ form loop)
         this.searchControl.setValue(search, { emitEvent: false });
         this.categoryControl.setValue(categoryId, { emitEvent: false });
 
@@ -70,7 +70,7 @@ export class SearchProductsComponent
         this.loadPagedData();
       });
 
-    // 2) kucanje u pretrazi → adresa (tek kad korisnik zastane 400 ms)
+    // 2) typing in search → address (only after the user pauses for 400 ms)
     this.searchControl.valueChanges
       .pipe(
         map((value) => value.trim()),
@@ -80,7 +80,7 @@ export class SearchProductsComponent
       )
       .subscribe((search) => this.updateUrl({ search: search || null }));
 
-    // 3) izbor kategorije → adresa
+    // 3) category choice → address
     this.categoryControl.valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((categoryId) => this.updateUrl({ categoryId }));
@@ -107,18 +107,18 @@ export class SearchProductsComponent
   }
 
   private loadCategories(): void {
-    // dropdown treba SVE kategorije → allItemsPaging
+    // the dropdown needs ALL categories → allItemsPaging
     this.categoriesApi
       .list({ onlyEnabled: true, paging: allItemsPaging })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (response) => (this.categories = response.items),
-        // bez kategorija pretraga i dalje radi – filter samo ostaje prazan
+        // without categories, search still works — the filter just stays empty
         error: (err) => console.error('Load categories error:', err)
       });
   }
 
-  /** null u queryParams uklanja parametar iz adrese. replaceUrl: kucanje ne puni historiju. */
+  /** null in queryParams removes the parameter from the address. replaceUrl: typing does not fill history. */
   private updateUrl(queryParams: Params): void {
     this.router.navigate([], {
       relativeTo: this.route,

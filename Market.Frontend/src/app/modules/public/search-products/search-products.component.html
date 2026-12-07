@@ -54,7 +54,7 @@
       <p>{{ 'SEARCH.NO_RESULTS' | translate }}</p>
     </div>
   } @else {
-    <!-- dok se učitava sljedeća stranica, prethodni rezultati ostaju vidljivi (bez "skakanja") -->
+    <!-- while the next page loads, the previous results stay visible (without a jump) -->
     <div class="products-grid" [class.loading]="isLoading">
       @for (product of items; track product.id) {
         <app-product-card [product]="product" />

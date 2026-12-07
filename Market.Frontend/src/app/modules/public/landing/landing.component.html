@@ -1,4 +1,4 @@
-<!-- Početna (landing) stranica – prikazuje se u <router-outlet> javnog layouta -->
+<!-- Home (landing) page — rendered in the public layout's <router-outlet> -->
 <div class="landing-page">
   <!-- Hero Section -->
   <section class="hero-section">
@@ -60,14 +60,14 @@
       </button>
     </section>
   } @else if (home) {
-    <!-- Promocije (baneri) -->
+    <!-- Promotions (banners) -->
     @if (home.promotions.length > 0) {
       <section class="catalog-section">
         <app-promotions-carousel [promotions]="home.promotions" />
       </section>
     }
 
-    <!-- Kategorije → pretraga filtrirana po kategoriji -->
+    <!-- Categories → search filtered by category -->
     @if (home.categories.length > 0) {
       <section class="catalog-section">
         <div class="section-header">
@@ -89,7 +89,7 @@
       </section>
     }
 
-    <!-- Najnoviji proizvodi -->
+    <!-- Newest products -->
     <section class="catalog-section">
       <div class="section-header">
         <h2 class="section-title">{{ 'LANDING.NEWEST_TITLE' | translate }}</h2>
@@ -114,7 +114,7 @@
     </section>
   }
 
-  <!-- CTA Section (samo za neprijavljene) -->
+  <!-- CTA Section (signed-out users only) -->
   @if (!currentUser.isAuthenticated()) {
     <section class="cta-section">
       <div class="cta-content">

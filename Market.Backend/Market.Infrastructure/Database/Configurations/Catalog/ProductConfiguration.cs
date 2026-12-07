@@ -17,34 +17,28 @@ public class ProductConfiguration : IEntityTypeConfiguration<ProductEntity>
             .HasMaxLength(ProductEntity.Constraints.DescriptionMaxLength);
 
         builder
-            .Property(x => x.Price)
+            .Property(x => x.PriceBam)
             .HasPrecision(18, 2);
 
         builder
-            .Property(x => x.StockQuantity)
-            .IsRequired();
+            .Property(x => x.CoverImagePath)
+            .HasMaxLength(ProductEntity.Constraints.CoverImagePathMaxLength);
 
-        builder
-            .Property(x => x.ImageUrl)
-            .HasMaxLength(ProductEntity.Constraints.ImageUrlMaxLength);
-
-        // Product names are unique (the create/update handlers check it first and return 409;
-        // this index is the last guard for two simultaneous requests).
-        // Unique only among non-deleted products: a soft-deleted product keeps its row,
-        // and without the filter its name could never be used again.
-        // The default SQL Server collation is case-insensitive, like the check in the handlers.
         builder
             .HasIndex(x => x.Name)
             .IsUnique()
             .HasFilter("[IsDeleted] = 0");
 
         builder
-            .HasOne(x => x.Category)
+            .HasOne(x => x.Publisher)
             .WithMany(x => x.Products)
-            .HasForeignKey(x => x.CategoryId)
-            // Restrict — the database rejects a hard DELETE of a category that still has products.
-            // Soft delete (IsDeleted = true) is an UPDATE and never reaches this FK rule,
-            // so the same rule is also checked in DeleteProductCategoryCommandHandler.
+            .HasForeignKey(x => x.PublisherId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder
+            .HasOne(x => x.DeveloperStudio)
+            .WithMany(x => x.Products)
+            .HasForeignKey(x => x.DeveloperStudioId)
             .OnDelete(DeleteBehavior.Restrict);
     }
 }

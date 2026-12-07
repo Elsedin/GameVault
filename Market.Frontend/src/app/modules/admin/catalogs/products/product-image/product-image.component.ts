@@ -9,20 +9,20 @@ import { ToasterService } from '../../../../../core/services/toaster.service';
 import { DialogHelperService } from '../../../../shared/services/dialog-helper.service';
 import { DialogButton } from '../../../../shared/models/dialog-config.model';
 
-/** Ista pravila kao na backendu (UploadProductImageCommandValidator). */
+/** The same rules as on the backend (UploadProductImageCommandValidator). */
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_SIZE_BYTES = 2 * 1024 * 1024;
 
 /**
- * PRIMJER: UPLOAD SLIKE (multipart/form-data).
+ * EXAMPLE: IMAGE UPLOAD (multipart/form-data).
  *
- * 1. <input type="file"> → provjera tipa i veličine NA KLIJENTU (brza poruka, bez slanja 5 MB na server)
- * 2. pregled odabrane slike prije slanja (URL.createObjectURL – oslobađa se poslije)
- * 3. POST /Products/{id}/image sa poljem "file" → server ponovo provjerava (i potpis fajla) i vraća { imageUrl }
- * 4. DELETE /Products/{id}/image uklanja sliku
+ * 1. <input type="file"> → type and size check ON THE CLIENT (a fast message, without sending 5 MB to the server)
+ * 2. preview of the selected image before sending (URL.createObjectURL — released afterwards)
+ * 3. POST /Products/{id}/image with the "file" field → the server checks again (and the file signature) and returns { imageUrl }
+ * 4. DELETE /Products/{id}/image removes the image
  *
- * Slika se ne šalje zajedno sa formom proizvoda: upload je odvojen poziv, pa radi samo za
- * postojeći proizvod (zato je na stranici za izmjenu, ne za dodavanje).
+ * The image is not sent together with the product form: upload is a separate call, so it works only for
+ * an existing product (that is why it is on the edit page, not the add page).
  */
 @Component({
   selector: 'app-product-image',
@@ -32,7 +32,7 @@ const MAX_SIZE_BYTES = 2 * 1024 * 1024;
 })
 export class ProductImageComponent {
   @Input({ required: true }) productId!: number;
-  /** trenutna slika sa servera (relativna putanja) ili null */
+  /** current image from the server (relative path) or null */
   @Input() imageUrl: string | null = null;
   @Output() imageUrlChange = new EventEmitter<string | null>();
 
@@ -46,18 +46,18 @@ export class ProductImageComponent {
 
   selectedFile: File | null = null;
   previewUrl: string | null = null;
-  /** greška provjere na klijentu ili sa servera (polje "file") */
+  /** validation error on the client or from the server (the "file" field) */
   fileError: string | null = null;
   isBusy = false;
 
   constructor() {
-    // object URL drži fajl u memoriji dok se ne oslobodi
+    // an object URL keeps the file in memory until it is released
     inject(DestroyRef).onDestroy(() => this.clearSelection());
   }
 
   onFileSelected(input: HTMLInputElement): void {
     const file = input.files?.[0] ?? null;
-    // isti fajl se može ponovo odabrati (change se inače ne bi okinuo)
+    // the same file can be selected again (otherwise change would not fire)
     input.value = '';
     this.clearSelection();
 
@@ -92,7 +92,7 @@ export class ProductImageComponent {
       },
       error: (err: HttpErrorResponse) => {
         this.isBusy = false;
-        // greška validacije je na polju "file"; inače opšta poruka
+        // a validation error is on the "file" field; otherwise a general message
         const fileFieldError = (err.error as Partial<ErrorDto> | null)?.errors?.find(
           (e) => e.field?.toLowerCase() === 'file'
         );
@@ -109,10 +109,10 @@ export class ProductImageComponent {
     this.dialogHelper
       .confirm('PRODUCTS.IMAGE.DELETE_TITLE', 'PRODUCTS.IMAGE.DELETE_MESSAGE')
       .pipe(
-        // "Ne" ili zatvoren dijalog → ništa
+        // "Ne" or a closed dialog → do nothing
         filter((result) => result?.button === DialogButton.YES),
         tap(() => (this.isBusy = true)),
-        // jedan lanac umjesto subscribe unutar subscribe
+        // one chain instead of subscribe inside subscribe
         switchMap(() => this.api.deleteImage(this.productId))
       )
       .subscribe({

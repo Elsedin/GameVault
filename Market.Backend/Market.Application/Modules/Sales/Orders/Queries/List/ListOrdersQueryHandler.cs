@@ -10,13 +10,13 @@ public sealed class ListOrdersQueryHandler(IAppDbContext ctx, IAppCurrentUser cu
 
         if (!currentUser.IsAdmin)
         {
-            q = q.Where(x => x.MarketUserId == currentUser.UserId);
+            q = q.Where(x => x.UserId == currentUser.UserId);
         }
         var searchTerm = request.Search?.Trim().ToLower() ?? string.Empty;
 
         if (!string.IsNullOrWhiteSpace(request.Search))
         {
-            q = q.Where(x => x.ReferenceNumber.ToLower().Contains(searchTerm));
+            q = q.Where(x => x.OrderNumber.ToLower().Contains(searchTerm));
         }
 
         if (request.Status is not null)
@@ -31,13 +31,13 @@ public sealed class ListOrdersQueryHandler(IAppDbContext ctx, IAppCurrentUser cu
             .Select(x => new ListOrdersQueryDto
             {
                 Id = x.Id,
-                ReferenceNumber = x.ReferenceNumber,
+                ReferenceNumber = x.OrderNumber,
                 User = new ListOrdersQueryDtoUser
                 {
-                    UserFirstname = x.MarketUser!.Firstname,
-                    UserLastname = x.MarketUser!.Lastname,
-                    UserAddress = x.MarketUser!.Address,
-                    UserCity = x.MarketUser!.City,
+                    UserFirstname = x.User!.Firstname,
+                    UserLastname = x.User!.Lastname,
+                    UserAddress = x.User!.Address,
+                    UserCity = x.User!.City,
                 },
                 OrderedAtUtc = x.OrderedAtUtc,
                 PaidAtUtc = x.PaidAtUtc,

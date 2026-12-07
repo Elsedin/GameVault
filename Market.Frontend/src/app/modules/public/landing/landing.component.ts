@@ -7,10 +7,10 @@ import { CurrentUserService } from '../../../core/services/auth/current-user.ser
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
 
 /**
- * Početna (landing) stranica javnog dijela aplikacije.
- * Ruta: '' unutar PublicLayoutComponent (vidi public-routing-module.ts).
+ * Home (landing) page of the public area of the app.
+ * Route: '' inside PublicLayoutComponent (see public-routing-module.ts).
  *
- * Podaci dolaze sa GET /Catalog/home (anonimno): promocije, kategorije, najnoviji proizvodi, brojke.
+ * Data comes from GET /Catalog/home (anonymous): promotions, categories, newest products, counts.
  */
 @Component({
   selector: 'app-landing',
@@ -34,7 +34,7 @@ export class LandingComponent extends BaseComponent implements OnInit {
 
     this.catalogApi
       .getHome({ categoryLimit: 8, productLimit: 8 })
-      // korisnik napusti stranicu prije odgovora → odgovor se više ne obrađuje
+      // the user leaves the page before the response → the response is no longer handled
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (home) => {

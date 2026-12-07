@@ -41,7 +41,7 @@ export class ProductsEditComponent
 
   productId!: number;
   categories: ListProductCategoriesQueryDto[] = [];
-  /** slika se mijenja odvojeno od forme (ProductImageComponent) */
+  /** the image is changed separately from the form (ProductImageComponent) */
   imageUrl: string | null = null;
 
   ngOnInit(): void {
@@ -55,7 +55,7 @@ export class ProductsEditComponent
     // Load product and categories in parallel
     forkJoin({
       product: this.api.getById(this.productId),
-      // dropdown treba SVE kategorije → allItemsPaging (default paging je 10 po stranici)
+      // the dropdown needs ALL categories → allItemsPaging (the default paging is 10 per page)
       categories: this.categoriesApi.list({ onlyEnabled: true, paging: allItemsPaging })
     })
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -88,7 +88,7 @@ export class ProductsEditComponent
       name: value.name.trim(),
       description: value.description.trim() || null,
       price: value.price ?? 0,
-      // PUT traži oba polja (bez njih 400)
+      // the PUT requires both fields (without them, 400)
       stockQuantity: value.stockQuantity ?? 0,
       categoryId: value.categoryId ?? 0,
       isEnabled: value.isEnabled
@@ -101,7 +101,7 @@ export class ProductsEditComponent
         this.router.navigate(['/admin/products']);
       },
       error: (err) => {
-        // greške polja idu u mat-error, opšta poruka u error-banner; forma ostaje popunjena
+        // field errors go into mat-error, the general message into the error-banner; the form stays filled in
         this.stopLoading(applyServerErrors(this.form, err));
         console.error('Update product error:', err);
       }

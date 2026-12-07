@@ -4,23 +4,23 @@ import { CartService } from '../../../../core/services/cart/cart.service';
 import { ToasterService } from '../../../../core/services/toaster.service';
 
 /**
- * Podaci za karticu proizvoda – odgovaraju i proizvodu sa /Catalog/home i sa /Products.
+ * Data for a product card — matches both a product from /Catalog/home and from /Products.
  */
 export interface ProductCardItem {
   id: number;
   name: string;
   description?: string | null;
-  /** cijena u KM */
+  /** price in KM */
   price: number;
   categoryName: string;
   imageUrl: string | null;
-  /** nepoznato (undefined) → dugme "Dodaj u korpu" je uvijek omogućeno */
+  /** unknown (undefined) → the "Dodaj u korpu" button is always enabled */
   stockQuantity?: number;
 }
 
 /**
- * Kartica proizvoda (početna stranica, pretraga): slika, naziv, cijena u odabranoj valuti,
- * dodavanje u korpu.
+ * Product card (home page, search): image, name, price in the selected currency,
+ * add to cart.
  */
 @Component({
   selector: 'app-product-card',

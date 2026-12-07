@@ -8,14 +8,14 @@ import { PageResult } from '../../core/models/paging/page-result';
  * Corresponds to: ListPromotionsQuery.cs
  */
 export class ListPromotionsRequest extends BasePagedQuery {
-  /** pretraga po naslovu */
+  /** search by title */
   search?: string | null;
-  /** true = samo aktivne, false = samo neaktivne, null = sve */
+  /** true = active only, false = inactive only, null = all */
   isActive?: boolean | null;
 }
 
 /**
- * Response item for GET /Promotions (sortirano po sortOrder, pa id)
+ * Response item for GET /Promotions (sorted by sortOrder, then id)
  * Corresponds to: ListPromotionsQueryDto.cs
  */
 export interface ListPromotionsQueryDto {
@@ -24,15 +24,15 @@ export interface ListPromotionsQueryDto {
   imageUrl: string;
   targetUrl: string | null;
   isActive: boolean;
-  /** ISO string (UTC) ili null = bez ograničenja */
+  /** ISO string (UTC) or null = no limit */
   startsAtUtc: string | null;
-  /** ISO string (UTC) ili null = bez ograničenja */
+  /** ISO string (UTC) or null = no limit */
   endsAtUtc: string | null;
   sortOrder: number;
 }
 
 /**
- * Response for GET /Promotions/{id} (isti oblik kao stavka liste)
+ * Response for GET /Promotions/{id} (same shape as a list item)
  * Corresponds to: GetPromotionByIdQueryDto.cs
  */
 export type GetPromotionByIdQueryDto = ListPromotionsQueryDto;
@@ -53,9 +53,9 @@ export interface UpsertPromotionCommand {
   imageUrl: string;
   targetUrl?: string | null;
   isActive: boolean;
-  /** ISO string (UTC) ili null */
+  /** ISO string (UTC) or null */
   startsAtUtc?: string | null;
-  /** ISO string (UTC) ili null; ako su oba datuma zadana, mora biti nakon startsAtUtc */
+  /** ISO string (UTC) or null; if both dates are set, it must be after startsAtUtc */
   endsAtUtc?: string | null;
   sortOrder: number;
 }

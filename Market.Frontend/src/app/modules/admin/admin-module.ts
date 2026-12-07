@@ -45,7 +45,7 @@ import { AdminSettingsComponent } from './admin-settings/admin-settings.componen
   imports: [
     AdminRoutingModule,
     SharedModule,
-    // "Moj profil" (/admin/profile) – ista stranica kao /client/profile
+    // "Moj profil" (/admin/profile) — the same page as /client/profile
     AccountModule,
   ]
 })

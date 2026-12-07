@@ -14,26 +14,26 @@ import { CartService } from '../../../core/services/cart/cart.service';
 import { CurrencyService } from '../../../core/services/currency/currency.service';
 import { ToasterService } from '../../../core/services/toaster.service';
 
-/** Forma drugog koraka (tipizirana: form.controls.note.value je string). */
+/** Second-step form (typed: form.controls.note.value is a string). */
 interface CheckoutDetailsForm {
   note: FormControl<string>;
   confirmed: FormControl<boolean>;
 }
 
 /**
- * PRIMJER: Material stepper (mat-stepper) – narudžba u tri koraka.
+ * EXAMPLE: Material stepper (mat-stepper) — an order in three steps.
  *
- *   1. Korpa      – pregled i izmjena količina (CartItemsComponent); korak je završen kad korpa nije prazna
- *   2. Napomena   – forma detailsForm; [stepControl] ne pušta dalje dok forma nije ispravna
- *   3. Potvrda    – adresa za dostavu iz profila (GET /api/auth/me, samo prikaz),
+ *   1. Cart       — review and change quantities (CartItemsComponent); the step is done when the cart is not empty
+ *   2. Note       — detailsForm; [stepControl] does not allow going on until the form is valid
+ *   3. Confirm    — delivery address from the profile (GET /api/auth/me, display only),
  *                   POST /Orders → /client/orders/{id}
  *
- * Stepper je "linear": korak se ne može preskočiti dok prethodni nije završen.
- * Ruta /checkout traži prijavu (myAuthGuard u public-routing-module.ts) – neprijavljen kupac
- * ide na login i nakon prijave se vraća ovdje (returnUrl).
+ * The stepper is "linear": a step cannot be skipped until the previous one is finished.
+ * The /checkout route requires sign-in (myAuthGuard in public-routing-module.ts) — a signed-out customer
+ * goes to login and returns here after signing in (returnUrl).
  *
- * Narudžba nema svoju adresu: backend uz narudžbu vraća adresu i grad iz profila kupca. Zato
- * se ovdje adresa samo prikazuje, a mijenja se na stranici "Moj profil" (/client/profile).
+ * An order has no address of its own: with the order, the backend returns the address and city from the customer profile. That is why
+ * the address is only displayed here, and it is changed on the "Moj profil" page (/client/profile).
  */
 @Component({
   selector: 'app-checkout',
@@ -58,15 +58,15 @@ export class CheckoutComponent extends BaseComponent implements OnInit {
       nonNullable: true,
       validators: [Validators.maxLength(this.noteMaxLength)]
     }),
-    // checkbox "Potvrđujem narudžbu" – requiredTrue: mora biti označen
+    // checkbox "Potvrđujem narudžbu" — requiredTrue: it must be checked
     confirmed: new FormControl(false, { nonNullable: true, validators: [Validators.requiredTrue] })
   });
 
-  /** profil kupca (adresa za dostavu); null dok se učitava ili ako učitavanje nije uspjelo */
+  /** customer profile (delivery address); null while it loads or if loading failed */
   profile: GetMeQueryDto | null = null;
   profileError: string | null = null;
 
-  /** adresa je potpuna kad su unesena oba polja */
+  /** the address is complete when both fields are filled in */
   get hasDeliveryAddress(): boolean {
     return !!this.profile?.address && !!this.profile?.city;
   }
@@ -77,7 +77,7 @@ export class CheckoutComponent extends BaseComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (profile) => (this.profile = profile),
-        // adresa je samo informacija – narudžba se može poslati i bez nje
+        // the address is only information — the order can be sent without it
         error: (err) => (this.profileError = getErrorMessage(err))
       });
   }
@@ -95,24 +95,24 @@ export class CheckoutComponent extends BaseComponent implements OnInit {
 
     const payload: CreateOrderCommand = {
       note: this.detailsForm.controls.note.value.trim() || null,
-      // šaljemo samo proizvod i količinu – cijene i popuste računa server
+      // we send only the product and the quantity — the server calculates prices and discounts
       items: this.cart.items().map((item) => ({
         productId: item.productId,
         quantity: item.quantity
       }))
     };
 
-    // Namjerno bez takeUntilDestroyed: i ako korisnik ode sa stranice, narudžba je na serveru
-    // kreirana, pa korpu treba isprazniti.
+    // Deliberately without takeUntilDestroyed: even if the user leaves the page, the order is
+    // created on the server, so the cart still needs to be cleared.
     this.ordersApi.create(payload).subscribe({
       next: ({ id }) => {
-        // isLoading ostaje true do odlaska na detalje (inače bi se na trenutak vidjela prazna korpa)
+        // isLoading stays true until we leave for the details (otherwise an empty cart would flash)
         this.cart.clear();
         this.toaster.success(this.translate.instant('CHECKOUT.SUCCESS'));
         this.router.navigate(['/client/orders', id]);
       },
       error: (err) => {
-        // greška polja "note" ide ispod polja; ostalo (npr. nema dovoljno zaliha) u banner
+        // a "note" field error goes under the field; the rest (e.g. not enough stock) goes in the banner
         this.stopLoading(applyServerErrors(this.detailsForm, err));
       }
     });

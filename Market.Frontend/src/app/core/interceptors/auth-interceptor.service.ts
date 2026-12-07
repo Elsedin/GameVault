@@ -14,13 +14,13 @@ import { AuthFacadeService } from '../services/auth/auth-facade.service';
 import { ToasterService } from '../services/toaster.service';
 
 /**
- * Auth endpointi koje interceptor ne dira (bez tokena, bez refresh logike):
- * - login/refresh: 401 ovdje znači "pogrešni podaci / nevažeći refresh token",
- *   a ne "istekao access token" – ne smije pokrenuti refresh.
- * - logout: backend ga dozvoljava anonimno (sesiju prepoznaje po refresh tokenu
- *   u tijelu zahtjeva), a AuthFacadeService.logout() ionako prvo obriše tokene.
- * - register, forgot-password, reset-password: anonimni, kao login (token im ne treba).
- * /api/auth/me i /api/auth/change-password NISU ovdje – traže prijavu, pa idu sa tokenom.
+ * Auth endpoints the interceptor does not touch (no token, no refresh logic):
+ * - login/refresh: a 401 here means "wrong credentials / invalid refresh token",
+ *   not "expired access token" – it must not start a refresh.
+ * - logout: the backend allows it anonymously (it recognizes the session by the refresh token
+ *   in the request body), and AuthFacadeService.logout() clears the tokens first anyway.
+ * - register, forgot-password, reset-password: anonymous, like login (they do not need a token).
+ * /api/auth/me and /api/auth/change-password are NOT here – they require sign-in, so they go with a token.
  */
 const SKIPPED_AUTH_PATHS = [
   '/api/auth/login',
@@ -32,8 +32,8 @@ const SKIPPED_AUTH_PATHS = [
 ];
 
 /**
- * Refresh koji je trenutno u toku – dijele ga svi zahtjevi koji dobiju 401 u isto vrijeme
- * (single-flight). null = nema refresh-a u toku.
+ * Refresh currently in progress – shared by all requests that get a 401 at the same time
+ * (single-flight). null = no refresh is in progress.
  */
 let refreshInFlight$: Observable<string> | null = null;
 
@@ -46,8 +46,8 @@ let refreshInFlight$: Observable<string> | null = null;
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const path = getApiPath(req.url);
 
-  // 1) Token se nikad ne šalje drugim domenima (npr. CDN, tuđi API, /i18n/*.json),
-  //    a auth endpointi idu bez tokena.
+  // 1) The token is never sent to other domains (e.g. a CDN, someone else's API, /i18n/*.json),
+  //    and auth endpoints go without a token.
   if (path === null || SKIPPED_AUTH_PATHS.includes(path)) {
     return next(req);
   }
@@ -58,30 +58,30 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   // 2) Add Authorization header if token exists
   const usedToken = auth.getAccessToken();
 
-  // 3) Handle 401 → refresh → retry (samo jednom)
+  // 3) Handle 401 → refresh → retry (only once)
   return next(withToken(req, usedToken)).pipe(
     catchError((err: unknown) => {
       if (!(err instanceof HttpErrorResponse) || err.status !== 401) {
         return throwError(() => err);
       }
 
-      // U storage-u je već NOVIJI access token od onog s kojim je zahtjev poslan:
-      // token je u međuvremenu obnovio drugi zahtjev ili DRUGI TAB (svi tabovi dijele
-      // localStorage) → samo ponovi zahtjev jednom sa tim tokenom, bez novog refresh-a.
-      // Važno: backend ponovno korištenje već rotiranog refresh tokena tretira kao krađu
-      // i gasi SVE sesije korisnika – zato refresh zovemo samo ako je u storage-u još
-      // uvijek isti token koji je dobio 401.
+      // Storage already has a NEWER access token than the one the request was sent with:
+      // another request, or ANOTHER TAB, refreshed the token in the meantime (all tabs share
+      // localStorage) → just retry the request once with that token, without a new refresh.
+      // Important: the backend treats reuse of an already rotated refresh token as theft
+      // and ends ALL of the user's sessions – so we call refresh only if storage still has
+      // the same token that received the 401.
       const currentToken = auth.getAccessToken();
       if (currentToken && currentToken !== usedToken) {
         return next(withToken(req, currentToken));
       }
 
       return refreshAccessToken(auth, injector).pipe(
-        // refresh nije uspio → pozivalac dobija originalnu 401 grešku svog zahtjeva
+        // refresh failed → the caller gets the original 401 error of their request
         catchError(() => throwError(() => err)),
-        // Ponovljeni zahtjev ide direktno dalje (next), ne kroz ovaj interceptor,
-        // pa se ne može vrtiti u krug. Njegova greška (400, 404, 409...) se samo
-        // prosljeđuje komponenti – korisnik se zbog nje NE odjavljuje.
+        // The retried request goes straight on (next), not through this interceptor,
+        // so it cannot loop. Its error (400, 404, 409...) is only
+        // forwarded to the component – the user is NOT signed out because of it.
         switchMap((newToken) => next(withToken(req, newToken)))
       );
     })
@@ -89,8 +89,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 };
 
 /**
- * Vraća novi access token. Ako je refresh već u toku, vraća isti (dijeljeni) poziv.
- * Ako refresh ne uspije → odjava i redirect na /auth/login, a svi koji čekaju dobiju grešku.
+ * Returns a new access token. If a refresh is already in progress, returns that same (shared) call.
+ * If the refresh fails → sign out and redirect to /auth/login, and everyone waiting gets an error.
  */
 function refreshAccessToken(auth: AuthFacadeService, injector: Injector): Observable<string> {
   if (refreshInFlight$) {
@@ -105,17 +105,17 @@ function refreshAccessToken(auth: AuthFacadeService, injector: Injector): Observ
 
   refreshInFlight$ = auth.refresh({ refreshToken, fingerprint: null }).pipe(
     map((res) => res.accessToken),
-    // catchError je SAMO na refresh pozivu: ne valja refresh token → odjava
+    // catchError is ONLY on the refresh call: a bad refresh token → sign out
     catchError((error: unknown) => {
       sessionExpired(auth, injector);
       return throwError(() => error);
     }),
-    // refresh je završen (uspješno ili ne) → sljedeći 401 smije pokrenuti novi
+    // the refresh has finished (success or not) → the next 401 may start a new one
     finalize(() => {
       refreshInFlight$ = null;
     }),
-    // jedan HTTP poziv za sve koji čekaju; ne prekida se ako neko od njih odustane
-    // (bitno: server je možda već rotirao refresh token)
+    // one HTTP call for everyone waiting; it is not cancelled if one of them unsubscribes
+    // (important: the server may already have rotated the refresh token)
     shareReplay({ bufferSize: 1, refCount: false })
   );
 
@@ -123,7 +123,7 @@ function refreshAccessToken(auth: AuthFacadeService, injector: Injector): Observ
 }
 
 /**
- * Sesija se ne može obnoviti → očisti tokene, idi na /auth/login i obavijesti korisnika.
+ * The session cannot be renewed → clear the tokens, go to /auth/login, and tell the user.
  */
 function sessionExpired(auth: AuthFacadeService, injector: Injector): void {
   auth.redirectToLogin();
@@ -136,8 +136,8 @@ function withToken(req: HttpRequest<unknown>, token: string | null): HttpRequest
 }
 
 /**
- * Putanja zahtjeva relativno na environment.apiUrl (npr. "/api/auth/login"),
- * ili null ako zahtjev ne ide na naš API.
+ * Request path relative to environment.apiUrl (e.g. "/api/auth/login"),
+ * or null if the request is not going to our API.
  */
 function getApiPath(url: string): string | null {
   const apiUrl = environment.apiUrl.replace(/\/+$/, '');

@@ -1,16 +1,16 @@
-// Zajednički izgled stranica za prijavu: login, registracija, zaboravljena i nova lozinka.
-// Sve imaju isti HTML okvir (pozadina, logo, kartica, footer) – kopiraj ga iz login.component.html.
+// Shared look of the sign-in pages: login, registration, forgot password, and new password.
+// They all share the same HTML frame (background, logo, card, footer) — copy it from login.component.html.
 //
 //   @use '../auth-page';
-//   @include auth-page.page;          // okvir + polja forme + dugme (svaka auth stranica)
-//   @include auth-page.page(560px);   // šira kartica (registracija: dva polja u redu)
-//   @include auth-page.links;         // link ispod polja, "ili", "Nemate nalog? Registrujte se"
-//   @include auth-page.notice;        // poruka o uspjehu i napomena za razvoj
+//   @include auth-page.page;          // frame + form fields + button (every auth page)
+//   @include auth-page.page(560px);   // wider card (registration: two fields in a row)
+//   @include auth-page.links;         // link under the fields, "ili", "Nemate nalog? Registrujte se"
+//   @include auth-page.notice;        // success message and a note for development
 //
-// Za razliku od _admin-page.scss, ovi mixini ispisuju GOTOVA PRAVILA za klase iz templatea
-// (.auth-container, .auth-card, ...): auth stranice dijele cijeli okvir, a ne pojedinačne dijelove.
+// Unlike _admin-page.scss, these mixins emit FINISHED RULES for classes from the template
+// (.auth-container, .auth-card, ...): auth pages share the whole frame, not individual pieces.
 
-// === VARIJABLE (iste kao landing page) ===
+// === VARIABLES (same as the landing page) ===
 $primary-blue: #4a90e2;
 $light-blue: #e8f4fd;
 $lighter-blue: #f5faff;
@@ -295,7 +295,7 @@ $success-green: #4caf50;
     }
   }
 
-  // === TEKSTUALNI LINKOVI (ispod polja, ispod forme, uz poruku) ===
+  // === TEXT LINKS (under the fields, under the form, next to the message) ===
   .form-row a,
   .auth-prompt a,
   .notice-actions a {
@@ -403,8 +403,8 @@ $success-green: #4caf50;
   }
 }
 
-// Linkovi oko forme: red ispod polja ("Zaboravili ste lozinku?"), razdjelnik "ili"
-// i poziv ispod forme ("Nemate nalog? Registrujte se").
+// Links around the form: a row under the fields ("Zaboravili ste lozinku?"), the "ili" divider,
+// and the prompt under the form ("Nemate nalog? Registrujte se").
 @mixin links {
   .form-row {
     display: flex;
@@ -454,7 +454,7 @@ $success-green: #4caf50;
   }
 }
 
-// Poruka o uspjehu (npr. "poslali smo link") i napomena koja se vidi samo u razvoju.
+// Success message (e.g. "poslali smo link") and a note that is visible only in development.
 @mixin notice {
   .success-message {
     background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);

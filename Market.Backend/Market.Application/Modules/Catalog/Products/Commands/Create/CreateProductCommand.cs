@@ -4,12 +4,10 @@ public class CreateProductCommand : IRequest<int>
 {
     public required string Name { get; set; }
     public string? Description { get; set; }
-    public decimal Price { get; set; }
-    public int StockQuantity { get; set; }
-    public int CategoryId { get; set; }
+    public decimal PriceBam { get; set; }
 
     /// <summary>
-    /// New products are enabled unless the client sends <c>false</c>.
+    /// New products are published unless the client sends <c>false</c>.
     /// </summary>
-    public bool IsEnabled { get; set; } = true;
+    public bool IsPublished { get; set; } = true;
 }

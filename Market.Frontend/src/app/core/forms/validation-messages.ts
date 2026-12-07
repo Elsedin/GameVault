@@ -1,9 +1,9 @@
 import { ValidationErrors } from '@angular/forms';
 
 /**
- * Poruka za grešku validacije:
- *  - key/params → ključ prevoda (public/i18n/*.json) i parametri za TranslatePipe
- *  - text       → gotov tekst (poruka sa backenda, vidi core/forms/server-errors.ts)
+ * Validation error message:
+ *  - key/params → translation key (public/i18n/*.json) and parameters for TranslatePipe
+ *  - text       → ready-made text (message from the backend, see core/forms/server-errors.ts)
  */
 export interface ValidationMessage {
   key?: string;
@@ -14,8 +14,8 @@ export interface ValidationMessage {
 type MessageFactory = (error: any) => ValidationMessage;
 
 /**
- * Ključ greške (Angular / AppValidators / Material) → poruka.
- * Novi validator = nova linija ovdje + ključ u bs.json i en.json.
+ * Error key (Angular / AppValidators / Material) → message.
+ * A new validator = a new line here + a key in bs.json and en.json.
  */
 const DEFAULT_MESSAGES: Record<string, MessageFactory> = {
   required: () => ({ key: 'VALIDATION.REQUIRED' }),
@@ -33,18 +33,18 @@ const DEFAULT_MESSAGES: Record<string, MessageFactory> = {
   dateRange: () => ({ key: 'VALIDATION.DATE_RANGE' }),
   password: (e) => ({ key: 'VALIDATION.PASSWORD', params: { min: e.minLength } }),
   passwordMismatch: () => ({ key: 'VALIDATION.PASSWORD_MATCH' }),
-  // mat-datepicker: tekst u polju nije datum
+  // mat-datepicker: the text in the field is not a date
   matDatepickerParse: () => ({ key: 'VALIDATION.DATE' }),
 };
 
 /**
- * Vraća poruku za PRVU grešku kontrole (ili null ako grešaka nema).
+ * Returns the message for the FIRST error on the control (or null if there are no errors).
  *
  * @param errors   control.errors
- * @param custom   poruke specifične za formu: ključ greške → ključ prevoda,
- *                 npr. { nameTaken: 'PRODUCTS.FORM.NAME_TAKEN' } (imaju prednost nad default-ima)
+ * @param custom   form-specific messages: error key → translation key,
+ *                 e.g. { nameTaken: 'PRODUCTS.FORM.NAME_TAKEN' } (they take priority over the defaults)
  *
- * U templateu se ne poziva direktno – koristi <app-fit-field-error [control]="...">.
+ * Not called directly in the template – use <app-fit-field-error [control]="...">.
  */
 export function getValidationMessage(
   errors: ValidationErrors | null | undefined,
@@ -54,7 +54,7 @@ export function getValidationMessage(
     return null;
   }
 
-  // greška sa backenda ima prednost: to je ono što je server odbio
+  // an error from the backend takes priority: that is what the server rejected
   if (typeof errors['server'] === 'string') {
     return { text: errors['server'] };
   }

@@ -354,7 +354,7 @@ $hover-bg: rgba(73, 118, 181, 0.04);
   }
 }
 
-// Responzivnost
+// Responsiveness
 @media (max-width: 768px) {
   .container {
     padding: 16px;
@@ -450,7 +450,7 @@ $hover-bg: rgba(73, 118, 181, 0.04);
   min-height: 56px;
 }
 
-// async validator naziva čeka odgovor servera
+// the name async validator is waiting for the server response
 .pending-spinner {
   margin-right: 12px;
 }

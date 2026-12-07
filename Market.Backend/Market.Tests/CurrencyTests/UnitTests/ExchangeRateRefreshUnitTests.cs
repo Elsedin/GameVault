@@ -52,14 +52,10 @@ public class ExchangeRateRefreshUnitTests
         // Act
         var result = await handler.Handle(new RefreshExchangeRatesCommand(), CancellationToken.None);
 
-        // Assert: CHF, EUR, GBP, USD stored; RSD skipped
-        Assert.Equal(4, result.Updated);
-        Assert.Equal(["RSD"], result.Skipped);
+        // Only EUR is an enabled non-base currency in the GameVault seed.
+        Assert.Equal(1, result.Updated);
+        Assert.Empty(result.Skipped);
         Assert.Equal("Frankfurter (ECB)", result.Source);
-
-        var usd = await context.ExchangeRates.SingleAsync(r => r.Currency!.Code == "USD");
-        Assert.Equal(1.671650m, usd.RateToBase); // 1.95583 / 1.17
-        Assert.Equal(EcbDateUtc, usd.ValidFromUtc);
 
         var eur = await context.ExchangeRates.SingleAsync(r => r.Currency!.Code == "EUR" && r.ValidFromUtc == EcbDateUtc);
         Assert.Equal(1.95583m, eur.RateToBase);
@@ -78,7 +74,7 @@ public class ExchangeRateRefreshUnitTests
 
         // Assert
         Assert.Equal(0, second.Updated);
-        Assert.Equal(1, await context.ExchangeRates.CountAsync(r => r.Currency!.Code == "USD"));
+        Assert.Equal(1, await context.ExchangeRates.CountAsync(r => r.Currency!.Code == "EUR" && r.ValidFromUtc == EcbDateUtc));
     }
 
     [Fact]

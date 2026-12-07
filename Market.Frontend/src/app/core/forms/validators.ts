@@ -1,22 +1,22 @@
 import { AbstractControl, FormGroupDirective, NgForm, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
 
-/** Najmanja dužina lozinke – isto pravilo kao na backendu (registracija, nova lozinka). */
+/** Minimum password length – the same rule as on the backend (registration, new password). */
 export const PASSWORD_MIN_LENGTH = 8;
 
 /**
- * Validatori koje Angular nema (dopuna za Validators.required, Validators.min, ...).
+ * Validators that Angular does not provide (additions to Validators.required, Validators.min, ...).
  *
- * Svaki validator vraća null kad je vrijednost ispravna ili PRAZNA – obaveznost se
- * zadaje posebno sa Validators.required (isto kao Angularovi validatori).
- * Poruke za ove greške su u core/forms/validation-messages.ts (ključevi VALIDATION.*).
+ * Each validator returns null when the value is valid or EMPTY – required-ness is
+ * set separately with Validators.required (the same as Angular's own validators).
+ * Messages for these errors are in core/forms/validation-messages.ts (VALIDATION.* keys).
  *
- * Primjer:
+ * Example:
  *   sortOrder: new FormControl(0, { nonNullable: true,
  *     validators: [Validators.required, Validators.min(0), AppValidators.integer] })
  */
 export class AppValidators {
-  /** Cijeli broj (bez decimala). Greška: { integer: true } */
+  /** Whole number (no decimals). Error: { integer: true } */
   static integer(control: AbstractControl): ValidationErrors | null {
     const value = control.value;
     if (isEmpty(value)) {
@@ -25,7 +25,7 @@ export class AppValidators {
     return Number.isInteger(Number(value)) ? null : { integer: true };
   }
 
-  /** Apsolutni http(s) URL, npr. "https://example.com/slika.jpg". Greška: { url: true } */
+  /** Absolute http(s) URL, e.g. "https://example.com/image.jpg". Error: { url: true } */
   static absoluteHttpUrl(control: AbstractControl): ValidationErrors | null {
     const value = control.value;
     if (isEmpty(value)) {
@@ -35,8 +35,8 @@ export class AppValidators {
   }
 
   /**
-   * Apsolutni http(s) URL ili ruta aplikacije koja počinje sa "/" (npr. "/search?categoryId=2").
-   * "//nesto" nije ruta nego adresa drugog servera. Greška: { urlOrPath: true }
+   * Absolute http(s) URL or an application route that starts with "/" (e.g. "/search?categoryId=2").
+   * "//something" is not a route but another server's address. Error: { urlOrPath: true }
    */
   static httpUrlOrAppPath(control: AbstractControl): ValidationErrors | null {
     const value = control.value;
@@ -48,14 +48,14 @@ export class AppValidators {
     return isAppPath || isAbsoluteHttpUrl(text) ? null : { urlOrPath: true };
   }
 
-  /** Najviše `max` decimala (npr. kurs sa 6 decimala). Greška: { maxDecimals: { max } } */
+  /** At most `max` decimal places (e.g. a rate with 6 decimal places). Error: { maxDecimals: { max } } */
   static maxDecimals(max: number): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       const value = control.value;
       if (isEmpty(value) || Number.isNaN(Number(value))) {
         return null;
       }
-      // decimale brojimo iz tekstualnog zapisa ("1.955830" → 6); eksponent (1e-7) nije dozvoljen
+      // decimals are counted from the text form ("1.955830" → 6); an exponent (1e-7) is not allowed
       const text = String(value);
       if (/e/i.test(text)) {
         return { maxDecimals: { max } };
@@ -66,12 +66,12 @@ export class AppValidators {
   }
 
   /**
-   * CROSS-FIELD validator – ide na FormGroup, ne na jedno polje, jer poredi DVA polja:
-   * kraj (endKey) mora biti NAKON početka (startKey). Ako jedno polje nije popunjeno → ispravno.
-   * Greška je na grupi: { dateRange: true }. Da se prikaže ispod polja "kraj", polje koristi
-   * CrossFieldErrorStateMatcher (ispod).
+   * CROSS-FIELD validator – goes on the FormGroup, not on a single field, because it compares TWO fields:
+   * the end (endKey) must be AFTER the start (startKey). If either field is empty → valid.
+   * The error is on the group: { dateRange: true }. To show it under the "end" field, the field uses
+   * CrossFieldErrorStateMatcher (below).
    *
-   * Primjer:
+   * Example:
    *   this.form = new FormGroup({ startsAtUtc: ..., endsAtUtc: ... },
    *     { validators: AppValidators.dateRange('startsAtUtc', 'endsAtUtc') });
    */
@@ -87,13 +87,13 @@ export class AppValidators {
   }
 
   /**
-   * Lozinka po pravilu backenda: najmanje PASSWORD_MIN_LENGTH znakova, bar jedno slovo i bar
-   * jedna cifra (\p{L} = bilo koje slovo, i č, ć, š...). Server provjerava isto pravilo –
-   * ovdje je samo da korisnik grešku vidi odmah. Greška: { password: { minLength } }
+   * Password by the backend rule: at least PASSWORD_MIN_LENGTH characters, at least one letter and at least
+   * one digit (\p{L} = any letter, including č, ć, š...). The server checks the same rule –
+   * this is only so the user sees the error immediately. Error: { password: { minLength } }
    */
   static password(control: AbstractControl): ValidationErrors | null {
     const value = control.value;
-    // bez trim-a: razmaci su dio lozinke
+    // no trim: spaces are part of the password
     if (value === null || value === undefined || value === '') {
       return null;
     }
@@ -103,12 +103,12 @@ export class AppValidators {
   }
 
   /**
-   * CROSS-FIELD validator (na grupi, kao dateRange): polje "ponovite lozinku" (confirmKey) mora
-   * biti isto kao lozinka (passwordKey). Dok potvrda nije upisana → ispravno (to hvata required).
-   * Greška je na grupi: { passwordMismatch: true }; ispod polja potvrde je prikazuje
+   * CROSS-FIELD validator (on the group, like dateRange): the "repeat password" field (confirmKey) must
+   * match the password (passwordKey). While the confirmation is empty → valid (required catches that).
+   * The error is on the group: { passwordMismatch: true }; under the confirmation field it is shown by
    * CrossFieldErrorStateMatcher('passwordMismatch').
    *
-   * Primjer:
+   * Example:
    *   new FormGroup({ newPassword: ..., confirmPassword: ... },
    *     { validators: AppValidators.passwordsMatch('newPassword', 'confirmPassword') });
    */
@@ -125,11 +125,11 @@ export class AppValidators {
 }
 
 /**
- * Material polje (mat-form-field) prikazuje mat-error samo kad je SAMA kontrola neispravna.
- * Greška cross-field validatora je na roditeljskoj grupi, pa ovaj matcher kaže polju da je
- * u grešci i kad grupa ima zadatu grešku (npr. 'dateRange' ili 'passwordMismatch').
+ * A Material field (mat-form-field) shows mat-error only when the control ITSELF is invalid.
+ * A cross-field validator's error is on the parent group, so this matcher tells the field that it is
+ * in error when the group has the given error as well (e.g. 'dateRange' or 'passwordMismatch').
  *
- * Primjer (template):
+ * Example (template):
  *   <input matInput [matDatepicker]="endPicker" formControlName="endsAtUtc"
  *          [errorStateMatcher]="dateRangeMatcher" />
  */

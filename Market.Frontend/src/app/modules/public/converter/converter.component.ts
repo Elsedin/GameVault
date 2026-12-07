@@ -8,20 +8,20 @@ import { applyServerErrors } from '../../../core/forms/server-errors';
 import { toUtcDateIso } from '../../../core/forms/utc-date';
 import { CurrencyService } from '../../../core/services/currency/currency.service';
 
-/** Imena kontrola = imena parametara API-ja, pa applyServerErrors greške mapira automatski. */
+/** Control names match the API parameter names, so applyServerErrors maps errors automatically. */
 interface ConverterForm {
   amount: FormControl<number | null>;
   from: FormControl<string>;
   to: FormControl<string>;
-  /** opcioni datum kursa; prazno = kurs koji važi sada */
+  /** optional rate date; empty = the rate that applies now */
   atUtc: FormControl<Date | null>;
 }
 
 /**
- * Konvertor valuta (/converter, anonimno).
+ * Currency converter (/converter, anonymous).
  *
- * Za razliku od pipe-a "money" (koji preračunava lokalno, samo za prikaz cijena), ovdje
- * računa SERVER (GET /Currencies/convert): vraća iznos, efektivni kurs i datum kursa.
+ * Unlike the "money" pipe (which converts locally, for displaying prices only), here
+ * the SERVER calculates (GET /Currencies/convert): it returns the amount, the effective rate, and the rate date.
  */
 @Component({
   selector: 'app-converter',
@@ -73,7 +73,7 @@ export class ConverterComponent extends BaseComponent implements OnInit {
         amount: value.amount ?? 0,
         from: value.from,
         to: value.to,
-        // odabrani kalendarski dan kao UTC ponoć (vidi core/forms/utc-date.ts)
+        // the selected calendar day as UTC midnight (see core/forms/utc-date.ts)
         atUtc: toUtcDateIso(value.atUtc)
       })
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -89,7 +89,7 @@ export class ConverterComponent extends BaseComponent implements OnInit {
       });
   }
 
-  /** DecimalPipe format za iznos u valuti (broj decimala valute sa servera; default 2). */
+  /** DecimalPipe format for an amount in a currency (decimal places of the currency from the server; default 2). */
   digitsOf(code: string): string {
     const decimals = this.currency.currencies().find((c) => c.code === code)?.decimalPlaces ?? 2;
     return `1.${decimals}-${decimals}`;

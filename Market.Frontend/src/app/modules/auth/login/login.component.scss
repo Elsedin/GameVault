@@ -1,4 +1,4 @@
-// Izgled je zajednički za sve /auth stranice (login, registracija, zaboravljena i nova lozinka)
+// The look is shared by all /auth pages (login, registration, forgot password, and new password)
 @use '../auth-page';
 
 @include auth-page.page;

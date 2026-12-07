@@ -1,5 +1,5 @@
-// Zajednički stilovi stranica klijentskog dijela (narudžbe, detalji narudžbe).
-// Koristi se kao: @use '../client-page';  pa  .orders-page { @include client-page.page; }
+// Shared styles for client-area pages (orders, order details).
+// Used as: @use '../client-page';  then  .orders-page { @include client-page.page; }
 
 $primary-blue: #4a90e2;
 $light-blue: #e8f4fd;

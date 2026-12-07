@@ -2,8 +2,8 @@ import { Component, inject, OnInit } from '@angular/core';
 import { CurrencyService } from '../../../../core/services/currency/currency.service';
 
 /**
- * Izbor valute za prikaz cijena (header javnog dijela i klijentskog dijela).
- * Odabir se pamti u CurrencyService (signal + localStorage); cijene prati pipe "money".
+ * Currency choice for displaying prices (header of the public area and the client area).
+ * The choice is stored in CurrencyService (signal + localStorage); the "money" pipe follows the prices.
  */
 @Component({
   selector: 'app-currency-selector',

@@ -13,11 +13,11 @@ export class AppComponent {
   protected readonly title = 'Market';
 
   constructor() {
-    // Inicijalizacija translate servisa
+    // Initialize the translate service
     this.translate.addLangs(['en', 'bs']);
     this.translate.setFallbackLang('bs');
 
-    // Učitaj jezik iz localStorage ili koristi default
+    // Load the language from localStorage or use the default
     const savedLang = localStorage.getItem('language') || 'bs';
 
     this.translate.use(savedLang).subscribe({

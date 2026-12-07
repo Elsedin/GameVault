@@ -7,11 +7,11 @@ import { BasePagedQuery } from '../../core/models/paging/base-paged-query';
  * Query parameters for GET /Products
  * Corresponds to: ListProductsQuery.cs
  *
- * Anonimni korisnik i kupac dobijaju samo omogućene proizvode u omogućenim kategorijama;
- * admin vidi sve.
+ * Anonymous users and customers receive only enabled products in enabled categories;
+ * the admin sees everything.
  */
 export class ListProductsRequest extends BasePagedQuery {
-  /** pretraga po nazivu */
+  /** search by name */
   search?: string | null;
   categoryId?: number | null;
 }
@@ -24,12 +24,12 @@ export interface ListProductsQueryDto {
   id: number;
   name: string;
   description?: string | null;
-  /** cijena u KM (bazna valuta) */
+  /** price in KM (base currency) */
   price: number;
   stockQuantity: number;
   categoryName: string;
   isEnabled: boolean;
-  /** relativna putanja, npr. "/uploads/products/{guid}.webp" (prikaz: pipe apiUrl) ili null */
+  /** relative path, e.g. "/uploads/products/{guid}.webp" (display: apiUrl pipe) or null */
   imageUrl: string | null;
 }
 
@@ -46,7 +46,7 @@ export interface GetProductByIdQueryDto {
   categoryName: string;
   categoryId: number;
   isEnabled: boolean;
-  /** relativna putanja ili null */
+  /** relative path or null */
   imageUrl: string | null;
 }
 
@@ -61,7 +61,7 @@ export type ListProductsResponse = PageResult<ListProductsQueryDto>;
  */
 export interface CheckProductNameRequest {
   name: string;
-  /** kod izmjene: proizvod koji se ne računa (sam sebi nije duplikat) */
+  /** on update: the product that is excluded (it is not a duplicate of itself) */
   excludeId?: number | null;
 }
 
@@ -77,7 +77,7 @@ export interface CheckProductNameResponse {
  * Corresponds to: UploadProductImageCommandDto.cs
  */
 export interface UploadProductImageResponse {
-  /** nova relativna putanja slike */
+  /** new relative image path */
   imageUrl: string;
 }
 
@@ -91,7 +91,7 @@ export interface CreateProductCommand {
   name: string;
   description?: string | null;
   price: number;
-  /** cijeli broj ≥ 0 */
+  /** integer ≥ 0 */
   stockQuantity: number;
   categoryId: number;
   isEnabled: boolean;
@@ -105,7 +105,7 @@ export interface UpdateProductCommand {
   name: string;
   description?: string | null;
   price: number;
-  /** cijeli broj ≥ 0 */
+  /** integer ≥ 0 */
   stockQuantity: number;
   categoryId: number;
   isEnabled: boolean;

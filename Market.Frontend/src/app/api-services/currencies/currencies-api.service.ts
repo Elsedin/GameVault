@@ -15,8 +15,8 @@ import {
 } from './currencies-api.model';
 
 /**
- * Valute i kursna lista. Cijene i narudžbe su u KM; konverzija je samo za prikaz.
- * Za prikaz cijena u odabranoj valuti koristi CurrencyService + pipe "money", ne ovaj servis direktno.
+ * Currencies and the exchange-rate list. Prices and orders are in KM; conversion is for display only.
+ * To show prices in the selected currency, use CurrencyService + the "money" pipe, not this service directly.
  */
 @Injectable({
   providedIn: 'root'
@@ -26,14 +26,14 @@ export class CurrenciesApiService {
   private http = inject(HttpClient);
 
   /**
-   * GET /Currencies (anonimno) – omogućene valute sa kursom koji važi sada
+   * GET /Currencies (anonymous) – enabled currencies with the rate that applies now
    */
   list(): Observable<ListCurrenciesQueryDto[]> {
     return this.http.get<ListCurrenciesQueryDto[]>(this.baseUrl);
   }
 
   /**
-   * GET /Currencies/convert?amount=&from=&to=&atUtc= (anonimno)
+   * GET /Currencies/convert?amount=&from=&to=&atUtc= (anonymous)
    */
   convert(request: ConvertCurrencyRequest): Observable<ConvertCurrencyQueryDto> {
     const params = buildHttpParams(request);
@@ -63,8 +63,8 @@ export class CurrenciesApiService {
   }
 
   /**
-   * POST /Currencies/rates/refresh (Admin) – preuzima kurseve od vanjskog izvora (ECB).
-   * 409 ako izvor nije uključen u konfiguraciji backenda (poruka kaže kako se uključuje).
+   * POST /Currencies/rates/refresh (Admin) – fetches rates from an external source (ECB).
+   * 409 if the source is not enabled in the backend configuration (the message says how to enable it).
    */
   refreshRates(): Observable<RefreshExchangeRatesCommandDto> {
     return this.http.post<RefreshExchangeRatesCommandDto>(`${this.baseUrl}/rates/refresh`, {});

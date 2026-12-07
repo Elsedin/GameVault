@@ -49,7 +49,7 @@ $primary-blue: #4a90e2;
     color: $primary-blue;
   }
 
-  // na uskom ekranu ostaju samo ikone
+  // on a narrow screen only the icons remain
   @media (max-width: 840px) {
     .nav-label {
       display: none;

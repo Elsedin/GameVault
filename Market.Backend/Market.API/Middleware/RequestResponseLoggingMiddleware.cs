@@ -40,7 +40,7 @@ public sealed class RequestResponseLoggingMiddleware(
             {
                 logger.LogWarning("[SLOW REQUEST] {Method} {Path} took {Elapsed} ms", request.Method, request.Path, elapsed);
 
-                // >>> Bugfix 27.10.2025: sigurno pisanje na disk (ne ruši response ako folder ne postoji)
+                // >>> Bugfix 27.10.2025: write to disk safely (do not fail the response if the folder is missing)
                 try
                 {
                     var logDir = Path.Combine(AppContext.BaseDirectory, "Logs");

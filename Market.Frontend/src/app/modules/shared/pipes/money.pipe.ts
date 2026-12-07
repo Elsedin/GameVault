@@ -3,23 +3,23 @@ import { inject, LOCALE_ID, Pipe, PipeTransform } from '@angular/core';
 import { CurrencyService } from '../../../core/services/currency/currency.service';
 
 /**
- * Iznos u KM → tekst u valuti koju je kupac odabrao u headeru (npr. "51,13 €").
+ * Amount in KM → text in the currency the customer chose in the header (e.g. "51,13 €").
  *
  *   {{ product.price | money }}
  *
- * Format (decimalni zarez, simbol iza iznosa) je po bs-BA lokalu (vidi core/locale/app-locale.ts),
- * a broj decimala i simbol dolaze iz liste valuta sa servera.
+ * The format (decimal comma, symbol after the amount) follows the bs-BA locale (see core/locale/app-locale.ts),
+ * and the number of decimals and the symbol come from the currency list on the server.
  *
- * Zašto je pipe "impure" (pure: false):
- * rezultat ne zavisi samo od ulaza (iznosa) nego i od odabrane valute, koja je GLOBALNO stanje
- * (signal u CurrencyService). Pure pipe se ponovo izvršava samo kad se promijeni ulaz, pa bi
- * nakon promjene valute u headeru i dalje pokazivao staru valutu. Impure pipe se izvršava pri
- * svakoj provjeri promjena (isto rade AsyncPipe i TranslatePipe) – zato ispod pamtimo zadnji
- * rezultat i formatiramo ponovo samo kad se promijene iznos ili valuta.
- * Alternativa bez impure pipe-a: {{ product.price | money: currency.selected() }} u SVAKOM
- * templateu (pure pipe sa valutom kao argumentom) – ispravno, ali lako se zaboravi argument.
+ * Why the pipe is "impure" (pure: false):
+ * the result depends not only on the input (the amount) but also on the selected currency, which is GLOBAL state
+ * (a signal in CurrencyService). A pure pipe runs again only when its input changes, so after a currency
+ * change in the header it would still show the old currency. An impure pipe runs on every change detection
+ * (AsyncPipe and TranslatePipe do the same) — that is why we remember the last result below and format
+ * again only when the amount or the currency changes.
+ * Alternative without an impure pipe: {{ product.price | money: currency.selected() }} in EVERY
+ * template (a pure pipe with the currency as an argument) — correct, but the argument is easy to forget.
  *
- * Napomena: ovo je SAMO prikaz. Narudžba se obračunava u KM, a tačan iznos računa server.
+ * Note: this is DISPLAY ONLY. The order is settled in KM, and the server calculates the exact amount.
  */
 @Pipe({
   name: 'money',
@@ -34,7 +34,7 @@ export class MoneyPipe implements PipeTransform {
   private lastResult = '';
 
   constructor() {
-    // lista valuta se učitava jednom za cijelu aplikaciju (idempotentno)
+    // the currency list is loaded once for the whole app (idempotent)
     this.currency.ensureLoaded();
   }
 
@@ -43,7 +43,7 @@ export class MoneyPipe implements PipeTransform {
       return '';
     }
 
-    // čitanje signala → Angular zna da ovaj template zavisi od odabrane valute
+    // reading the signal → Angular knows this template depends on the selected currency
     const selected = this.currency.selected();
 
     const key = `${amountInBase}|${selected.code}|${selected.rateToBase}`;

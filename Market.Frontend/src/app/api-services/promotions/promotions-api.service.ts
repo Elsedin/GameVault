@@ -12,7 +12,7 @@ import {
 } from './promotions-api.model';
 
 /**
- * Promocije (baneri na početnoj stranici) – svi endpointi traže Admin ulogu.
+ * Promotions (banners on the home page) – all endpoints require the Admin role.
  */
 @Injectable({
   providedIn: 'root'

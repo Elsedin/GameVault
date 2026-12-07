@@ -29,8 +29,8 @@ export enum OrderStatusType {
 export class ListOrdersRequest extends BasePagedQuery {
   search?: string | null;
   /**
-   * Filter po statusu. Šalje se kao broj (?status=3) – API serijalizuje enume kao brojeve.
-   * null/undefined → parametar se ne šalje (sve narudžbe).
+   * Filter by status. Sent as a number (?status=3) – the API serializes enums as numbers.
+   * null/undefined → the parameter is not sent (all orders).
    */
   status?: OrderStatusType | null;
   // Future filters: dateFrom?, dateTo?, userId?
@@ -53,9 +53,9 @@ export class ListOrdersWithItemsRequest extends BasePagedQuery {
 export interface ListOrdersQueryDtoUser {
   userFirstname: string | null;
   userLastname: string | null;
-  /** adresa iz profila kupca (registracija / "Moj profil"); null = kupac je nije unio */
+  /** address from the customer profile (registration / "Moj profil"); null = the customer has not entered it */
   userAddress: string | null;
-  /** grad iz profila kupca; null = kupac ga nije unio */
+  /** city from the customer profile; null = the customer has not entered it */
   userCity: string | null;
 }
 
@@ -103,9 +103,9 @@ export interface ListOrdersWithItemsQueryDtoItem {
 export interface ListOrdersWithItemsQueryDtoUser {
   userFirstname: string | null;
   userLastname: string | null;
-  /** adresa iz profila kupca (registracija / "Moj profil"); null = kupac je nije unio */
+  /** address from the customer profile (registration / "Moj profil"); null = the customer has not entered it */
   userAddress: string | null;
-  /** grad iz profila kupca; null = kupac ga nije unio */
+  /** city from the customer profile; null = the customer has not entered it */
   userCity: string | null;
 }
 
@@ -131,9 +131,9 @@ export interface ListOrdersWithItemsQueryDto {
 export interface GetByIdOrderQueryDtoUser {
   userFirstname: string | null;
   userLastname: string | null;
-  /** adresa iz profila kupca (registracija / "Moj profil"); null = kupac je nije unio */
+  /** address from the customer profile (registration / "Moj profil"); null = the customer has not entered it */
   userAddress: string | null;
-  /** grad iz profila kupca; null = kupac ga nije unio */
+  /** city from the customer profile; null = the customer has not entered it */
   userCity: string | null;
 }
 
@@ -154,7 +154,7 @@ export interface GetByIdOrderQueryDtoItem {
   product: GetByIdOrderQueryDtoItemProduct;
   quantity: number;
   unitPrice: number;
-  /** udio, ne procenat: 0.05 = 5 % (prikaz: {{ x | percent }}); null = bez popusta */
+  /** a fraction, not a percent: 0.05 = 5% (display: {{ x | percent }}); null = no discount */
   discountPercent: number | null;
   discountAmount: number | null;
   subtotal: number;
@@ -203,7 +203,7 @@ export interface CreateOrderCommandItem {
  */
 export interface CreateOrderCommand {
   note?: string | null;
-  /** bar jedna stavka, bez ponavljanja istog proizvoda */
+  /** at least one item, without repeating the same product */
   items: CreateOrderCommandItem[];
 }
 
@@ -211,10 +211,10 @@ export interface CreateOrderCommand {
  * Order item for update command
  */
 export interface UpdateOrderCommandItem {
-  /** 0 = nova stavka; > 0 = postojeća stavka ove narudžbe. Stavke koje se ne pošalju se brišu. */
+  /** 0 = new item; > 0 = existing item of this order. Items that are not sent are deleted. */
   id: number;
   productId: number;
-  /** cijeli broj > 0 */
+  /** integer > 0 */
   quantity: number;
 }
 
@@ -224,6 +224,6 @@ export interface UpdateOrderCommandItem {
  */
 export interface UpdateOrderCommand {
   note?: string | null;
-  /** bar jedna stavka, bez ponavljanja istog proizvoda; samo narudžba u statusu Draft */
+  /** at least one item, without repeating the same product; only an order in Draft status */
   items: UpdateOrderCommandItem[];
 }
