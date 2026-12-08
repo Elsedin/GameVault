@@ -52,8 +52,6 @@ export class AuthFacadeService {
   /** computed signals over the current user */
   isAuthenticated = computed(() => !!this._currentUser());
   isAdmin = computed(() => this._currentUser()?.isAdmin ?? false);
-  isManager = computed(() => this._currentUser()?.isManager ?? false);
-  isEmployee = computed(() => this._currentUser()?.isEmployee ?? false);
 
   /** Access token expiry (ms since the epoch), from the JWT "exp" claim. */
   private accessTokenExpiresAtMs: number | null = null;
@@ -218,8 +216,6 @@ export class AuthFacadeService {
         userId: Number(payload.sub),
         email: payload.email,
         isAdmin: payload.is_admin === 'true',
-        isManager: payload.is_manager === 'true',
-        isEmployee: payload.is_employee === 'true',
         tokenVersion: Number(payload.ver),
       };
 

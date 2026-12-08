@@ -10,19 +10,17 @@ import { TranslateService } from '@ngx-translate/core';
 export class AppComponent {
   private translate = inject(TranslateService);
 
-  protected readonly title = 'Market';
+  protected readonly title = 'GameVault';
 
   constructor() {
-    // Initialize the translate service
-    this.translate.addLangs(['en', 'bs']);
-    this.translate.setFallbackLang('bs');
+    // GameVault UI is English-only.
+    this.translate.addLangs(['en']);
+    this.translate.setFallbackLang('en');
+    localStorage.setItem('language', 'en');
 
-    // Load the language from localStorage or use the default
-    const savedLang = localStorage.getItem('language') || 'bs';
-
-    this.translate.use(savedLang).subscribe({
+    this.translate.use('en').subscribe({
       error: (error) => {
-        console.error(`Error loading translations (/i18n/${savedLang}.json):`, error);
+        console.error('Error loading translations (/i18n/en.json):', error);
       }
     });
   }

@@ -1,14 +1,17 @@
 // Shared styles for client-area pages (orders, order details).
-// Used as: @use '../client-page';  then  .orders-page { @include client-page.page; }
 
-$primary-blue: #4a90e2;
-$light-blue: #e8f4fd;
-$text-light: #666666;
+$accent: #7b3fe4;
+$primary-blue: #7b3fe4;
+$text-muted: #9aa3b5;
+$text-light: #9aa3b5;
+$bg-soft: #0d1120;
+$light-blue: #0d1120;
 
 @mixin page {
   max-width: 1000px;
   margin: 0 auto;
   padding: 32px 20px 64px;
+  color: #fff;
 }
 
 @mixin page-title {
@@ -18,12 +21,13 @@ $text-light: #666666;
   margin: 0;
   font-size: 28px;
   font-weight: 700;
+  color: #fff;
 
   mat-icon {
     font-size: 32px;
     width: 32px;
     height: 32px;
-    color: $primary-blue;
+    color: $accent;
   }
 }
 
@@ -34,16 +38,16 @@ $text-light: #666666;
   gap: 8px;
   padding: 48px 24px;
   text-align: center;
-  color: $text-light;
+  color: $text-muted;
 
   .state-icon {
     font-size: 56px;
     width: 56px;
     height: 56px;
-    color: $primary-blue;
+    color: $accent;
 
     &.error {
-      color: #c62828;
+      color: #ff6b6b;
     }
   }
 }
@@ -55,14 +59,16 @@ $text-light: #666666;
   margin: 16px;
   padding: 12px;
   border-radius: 8px;
-  background: $light-blue;
+  background: $bg-soft;
+  border: 1px solid rgba(123, 63, 228, 0.25);
   font-size: 13px;
+  color: $text-muted;
 
   mat-icon {
     flex-shrink: 0;
     font-size: 18px;
     width: 18px;
     height: 18px;
-    color: $primary-blue;
+    color: $accent;
   }
 }

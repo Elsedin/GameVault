@@ -94,9 +94,15 @@
   },
   "PUBLIC": {
     "NAV": {
+      "HOME": "Home",
+      "GAMES": "Games",
+      "DEALS": "Deals",
+      "ABOUT": "About",
       "SEARCH_PRODUCTS": "Search products",
+      "SEARCH_PLACEHOLDER": "Search for games...",
       "MY_ACCOUNT": "My account",
-      "LOGIN": "Log in",
+      "LOGIN": "Sign In",
+      "REGISTER": "Register",
       "CONVERTER": "Currency converter",
       "CART": "Cart",
       "MY_ORDERS": "My orders",
@@ -106,21 +112,25 @@
     }
   },
   "LANDING": {
-    "HERO_TITLE": "Your online market",
-    "HERO_DESCRIPTION": "Browse our products, add them to your cart and order in a few steps. Prices can also be shown in other currencies.",
-    "BROWSE_PRODUCTS": "Browse products",
+    "HERO_TITLE": "Your Gaming Destination",
+    "HERO_TITLE_BEFORE": "Your",
+    "HERO_TITLE_ACCENT": "Gaming",
+    "HERO_TITLE_AFTER": "Destination",
+    "HERO_DESCRIPTION": "Discover. Play. Enjoy.",
+    "BROWSE_PRODUCTS": "Browse Games",
     "STATS_PRODUCTS": "{{count}} products",
     "STATS_CATEGORIES": "{{count}} categories",
     "STATS_CURRENCIES": "Prices in several currencies",
-    "LOADING": "Loading products...",
+    "LOADING": "Loading games...",
     "ERROR": "The catalog is currently unavailable.",
     "PROMOTIONS_TITLE": "Special offers",
     "PROMOTION_MORE": "Learn more",
-    "CATEGORIES_TITLE": "Categories",
-    "NEWEST_TITLE": "Newest products",
+    "CATEGORIES_TITLE": "Browse by Category",
+    "VIEW_ALL_CATEGORIES": "View All",
+    "NEWEST_TITLE": "Popular Games",
     "NEWEST_SUBTITLE": "See what is new in our store",
-    "ALL_PRODUCTS": "All products",
-    "NO_PRODUCTS": "There are no products at the moment.",
+    "ALL_PRODUCTS": "View All",
+    "NO_PRODUCTS": "There are no games at the moment.",
     "CTA_TITLE": "Ready to shop?",
     "CTA_TEXT": "Log in to place orders and track them.",
     "CTA_BUTTON": "Log in"
@@ -219,8 +229,7 @@
     "TITLE": "Admin Panel",
     "ROLES": {
       "ADMIN": "Administrator",
-      "MANAGER": "Manager",
-      "EMPLOYEE": "Employee"
+      "CUSTOMER": "Customer"
     },
     "MENU": {
       "CATALOG": "CATALOG",

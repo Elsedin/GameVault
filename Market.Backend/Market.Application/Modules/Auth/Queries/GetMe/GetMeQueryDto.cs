@@ -9,6 +9,4 @@ public sealed class GetMeQueryDto
     public required string? Address { get; init; }
     public required string? City { get; init; }
     public required bool IsAdmin { get; init; }
-    public required bool IsManager { get; init; }
-    public required bool IsEmployee { get; init; }
 }

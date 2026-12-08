@@ -1,12 +1,19 @@
 import { Component, inject, Input } from '@angular/core';
 import { Router, UrlTree } from '@angular/router';
-import { GetCatalogHomeQueryDtoPromotion } from '../../../../api-services/catalog/catalog-api.model';
+
+/** Legacy promotion slide input (starter carousel; not used by GameVault home). */
+export interface PromotionBanner {
+  id: number;
+  title: string;
+  imageUrl: string;
+  targetUrl: string | null;
+}
 
 interface PromotionSlide {
   id: number;
   title: string;
   imageUrl: string;
-  /** app route ("/search?categoryId=2") → routerLink */
+  /** app route ("/search?genreId=2") → routerLink */
   internalLink: UrlTree | null;
   /** absolute http(s) URL → opens in a new tab */
   externalLink: string | null;
@@ -29,7 +36,7 @@ export class PromotionsCarouselComponent {
   index = 0;
 
   @Input({ required: true })
-  set promotions(value: GetCatalogHomeQueryDtoPromotion[]) {
+  set promotions(value: PromotionBanner[]) {
     this.slides = value.map((p) => this.toSlide(p));
     this.index = 0;
   }
@@ -50,7 +57,7 @@ export class PromotionsCarouselComponent {
     this.index = index;
   }
 
-  private toSlide(p: GetCatalogHomeQueryDtoPromotion): PromotionSlide {
+  private toSlide(p: PromotionBanner): PromotionSlide {
     const target = p.targetUrl?.trim() ?? '';
     const isAppPath = target.startsWith('/') && !target.startsWith('//');
     const isExternal = /^https?:\/\//i.test(target);

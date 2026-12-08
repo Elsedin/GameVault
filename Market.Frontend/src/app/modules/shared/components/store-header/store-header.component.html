@@ -1,24 +1,41 @@
 <header class="store-header">
   <a routerLink="/" class="brand">
-    <mat-icon>storefront</mat-icon>
-    <span>FIT Market</span>
+    <mat-icon>sports_esports</mat-icon>
+    <span class="brand-text"><span class="brand-game">Game</span><span class="brand-vault">Vault</span></span>
   </a>
 
-  <nav class="store-nav">
-    <a mat-button class="nav-button" routerLink="/search" routerLinkActive="active">
-      <mat-icon>search</mat-icon>
-      <span class="nav-label">{{ 'PUBLIC.NAV.SEARCH_PRODUCTS' | translate }}</span>
+  <nav class="nav-links" aria-label="Main">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      {{ 'PUBLIC.NAV.HOME' | translate }}
     </a>
-
-    <a mat-button class="nav-button" routerLink="/converter" routerLinkActive="active">
-      <mat-icon>currency_exchange</mat-icon>
-      <span class="nav-label">{{ 'PUBLIC.NAV.CONVERTER' | translate }}</span>
+    <a routerLink="/search" [class.active]="isGamesActive()">
+      {{ 'PUBLIC.NAV.GAMES' | translate }}
     </a>
+    <a routerLink="/search" [queryParams]="{ deals: 1 }" [class.active]="isDealsActive()">
+      {{ 'PUBLIC.NAV.DEALS' | translate }}
+    </a>
+    <a routerLink="/" fragment="about" class="nav-about">
+      {{ 'PUBLIC.NAV.ABOUT' | translate }}
+    </a>
+  </nav>
 
+  <form class="search-form" (ngSubmit)="submitSearch()">
+    <mat-icon class="search-icon" aria-hidden="true">search</mat-icon>
+    <input
+      type="search"
+      name="q"
+      [(ngModel)]="searchTerm"
+      [placeholder]="'PUBLIC.NAV.SEARCH_PLACEHOLDER' | translate"
+      [attr.aria-label]="'PUBLIC.NAV.SEARCH_PLACEHOLDER' | translate"
+    />
+  </form>
+
+  <div class="store-actions">
     <app-currency-selector />
 
     <a
       mat-icon-button
+      class="cart-btn"
       routerLink="/cart"
       routerLinkActive="active"
       [matTooltip]="'PUBLIC.NAV.CART' | translate"
@@ -27,14 +44,14 @@
       <mat-icon
         [matBadge]="cart.itemCount()"
         [matBadgeHidden]="cart.itemCount() === 0"
-        matBadgeColor="warn"
+        matBadgeColor="accent"
         aria-hidden="false"
         >shopping_cart</mat-icon
       >
     </a>
 
     @if (currentUser.isAuthenticated()) {
-      <button mat-flat-button class="nav-button" type="button" [matMenuTriggerFor]="accountMenu">
+      <button mat-button class="account-btn" type="button" [matMenuTriggerFor]="accountMenu">
         <mat-icon>account_circle</mat-icon>
         <span class="nav-label">{{ 'PUBLIC.NAV.MY_ACCOUNT' | translate }}</span>
       </button>
@@ -62,10 +79,12 @@
         </a>
       </mat-menu>
     } @else {
-      <a mat-flat-button class="nav-button" routerLink="/auth/login">
-        <mat-icon>login</mat-icon>
-        <span class="nav-label">{{ 'PUBLIC.NAV.LOGIN' | translate }}</span>
+      <a mat-stroked-button class="sign-in-btn" routerLink="/auth/login">
+        {{ 'PUBLIC.NAV.LOGIN' | translate }}
+      </a>
+      <a mat-flat-button class="register-btn" routerLink="/auth/register">
+        {{ 'PUBLIC.NAV.REGISTER' | translate }}
       </a>
     }
-  </nav>
+  </div>
 </header>

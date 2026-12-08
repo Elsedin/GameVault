@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Market.Domain.Entities.Catalog;
 using Market.Domain.Entities.Sales;
@@ -8,7 +8,7 @@ namespace Market.Infrastructure.Database.Seeders;
 
 /// <summary>
 /// Runtime demo data for Development and Testing (not part of migrations).
-/// Seeds only GameVault catalog/sales basics — no payments, refunds, acquisitions, or licenses.
+/// Seeds only GameVault catalog/sales basics � no payments, refunds, acquisitions, or licenses.
 /// </summary>
 public static class DynamicDataSeeder
 {
@@ -45,11 +45,9 @@ public static class DynamicDataSeeder
             Lastname = "GameVault",
             Email = "admin@market.local",
             PasswordHash = hasher.HashPassword(null!, "Admin123!"),
-            Address = "Maršala Tita 1",
+            Address = "Mar�ala Tita 1",
             City = "Sarajevo",
             IsAdmin = true,
-            IsManager = false,
-            IsEmployee = false,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow
         };
@@ -63,8 +61,6 @@ public static class DynamicDataSeeder
             Address = "Zmaja od Bosne 8",
             City = "Sarajevo",
             IsAdmin = true,
-            IsManager = false,
-            IsEmployee = false,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow
         };
@@ -78,8 +74,6 @@ public static class DynamicDataSeeder
             Address = "Titova 3",
             City = "Tuzla",
             IsAdmin = false,
-            IsManager = false,
-            IsEmployee = false,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow
         };
@@ -87,14 +81,12 @@ public static class DynamicDataSeeder
         var customer1 = new MarketUserEntity
         {
             Firstname = "Nina",
-            Lastname = "Bijedić",
+            Lastname = "Bijedi�",
             Email = "nina.bijedic@email.com",
             PasswordHash = hasher.HashPassword(null!, "Customer123!"),
-            Address = "Bulevar Meše Selimovića 15",
+            Address = "Bulevar Me�e Selimovi�a 15",
             City = "Sarajevo",
             IsAdmin = false,
-            IsManager = false,
-            IsEmployee = false,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow.AddDays(-30)
         };
@@ -102,14 +94,12 @@ public static class DynamicDataSeeder
         var customer2 = new MarketUserEntity
         {
             Firstname = "Iris",
-            Lastname = "Memić",
+            Lastname = "Memi�",
             Email = "iris.memic@email.com",
             PasswordHash = hasher.HashPassword(null!, "Customer123!"),
             Address = "Kneza Domagoja 22",
             City = "Mostar",
             IsAdmin = false,
-            IsManager = false,
-            IsEmployee = false,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow.AddDays(-25)
         };
@@ -117,14 +107,12 @@ public static class DynamicDataSeeder
         var customer3 = new MarketUserEntity
         {
             Firstname = "Azra",
-            Lastname = "Smajić",
+            Lastname = "Smaji�",
             Email = "azra.smajic@email.com",
             PasswordHash = hasher.HashPassword(null!, "Customer123!"),
             Address = "Trg slobode 4",
             City = "Tuzla",
             IsAdmin = false,
-            IsManager = false,
-            IsEmployee = false,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow.AddDays(-20)
         };
@@ -138,7 +126,7 @@ public static class DynamicDataSeeder
             customer3);
 
         await context.SaveChangesAsync();
-        Console.WriteLine("✅ Dynamic seed: demo users added.");
+        Console.WriteLine("? Dynamic seed: demo users added.");
     }
 
     private static async Task SeedPublishersAndStudiosAsync(DatabaseContext context)
@@ -195,7 +183,7 @@ public static class DynamicDataSeeder
             });
 
         await context.SaveChangesAsync();
-        Console.WriteLine("✅ Dynamic seed: publishers and studios added.");
+        Console.WriteLine("? Dynamic seed: publishers and studios added.");
     }
 
     /// <summary>
@@ -215,7 +203,7 @@ public static class DynamicDataSeeder
             new GenreEntity { Name = "Indie", CreatedAtUtc = DateTime.UtcNow });
 
         await context.SaveChangesAsync();
-        Console.WriteLine("✅ Dynamic seed: genres added.");
+        Console.WriteLine("? Dynamic seed: genres added.");
     }
 
     /// <summary>
@@ -232,7 +220,7 @@ public static class DynamicDataSeeder
 
         if (publishers.Count < 3 || studios.Count < 3 || genres.Count < 6)
         {
-            Console.WriteLine("⚠️  Publishers, studios, or genres missing. Skipping products seed.");
+            Console.WriteLine("??  Publishers, studios, or genres missing. Skipping products seed.");
             return;
         }
 
@@ -311,7 +299,7 @@ public static class DynamicDataSeeder
         var draft = new ProductEntity
         {
             Name = "Unpublished Draft",
-            Description = "Not available for sale — Adel lifecycle demo.",
+            Description = "Not available for sale � Adel lifecycle demo.",
             PriceBam = 19.90m,
             Status = ProductStatus.Draft,
             IsPublished = false,
@@ -337,7 +325,7 @@ public static class DynamicDataSeeder
             new ProductGenreEntity { ProductId = draft.Id, GenreId = genres["Strategy"] });
 
         await context.SaveChangesAsync();
-        Console.WriteLine("✅ Dynamic seed: 5 published products, 1 draft, genre links added.");
+        Console.WriteLine("? Dynamic seed: 5 published products, 1 draft, genre links added.");
     }
 
     /// <summary>
@@ -359,7 +347,7 @@ public static class DynamicDataSeeder
 
         if (customers.Count < 2 || products.Count < 3)
         {
-            Console.WriteLine("⚠️  Demo customers or products not found. Skipping orders seed.");
+            Console.WriteLine("??  Demo customers or products not found. Skipping orders seed.");
             return;
         }
 
@@ -418,7 +406,7 @@ public static class DynamicDataSeeder
 
         context.Orders.AddRange(paidOrder, pendingOrder);
         await context.SaveChangesAsync();
-        Console.WriteLine("✅ Dynamic seed: 2 orders added (Paid + PendingPayment).");
+        Console.WriteLine("? Dynamic seed: 2 orders added (Paid + PendingPayment).");
     }
 
     private static OrderItemEntity CreateOrderItem(ProductEntity product, int quantity)

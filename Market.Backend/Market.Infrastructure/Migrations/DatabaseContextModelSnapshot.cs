@@ -721,16 +721,8 @@ namespace Market.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<bool>("IsEmployee")
-                        .HasColumnType("bit");
-
                     b.Property<bool>("IsEnabled")
                         .HasColumnType("bit");
-
-                    b.Property<bool>("IsManager")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bit")
-                        .HasDefaultValue(false);
 
                     b.Property<string>("Lastname")
                         .IsRequired()

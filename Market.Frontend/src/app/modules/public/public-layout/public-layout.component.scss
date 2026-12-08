@@ -1,24 +1,19 @@
-// Public layout: header + page (router-outlet) + footer
-// The header is in shared/components/store-header; home-page styles are in landing/landing.component.scss
-
-$text-light: #666666;
-
 .public-shell {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  background: #05060a;
+  color: #fff;
 }
 
-// === CONTENT ===
 .public-content {
   flex: 1;
 }
 
-// === FOOTER ===
 .public-footer {
   padding: 24px;
   text-align: center;
   font-size: 14px;
-  color: $text-light;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  color: #9aa3b5;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }

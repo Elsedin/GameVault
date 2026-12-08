@@ -4,7 +4,7 @@ import { CartService } from '../../../../core/services/cart/cart.service';
 import { ToasterService } from '../../../../core/services/toaster.service';
 
 /**
- * Data for a product card — matches both a product from /Catalog/home and from /Products.
+ * Data for a product card — matches a product from /Catalog/home (mapped) or /Products.
  */
 export interface ProductCardItem {
   id: number;
@@ -12,10 +12,13 @@ export interface ProductCardItem {
   description?: string | null;
   /** price in KM */
   price: number;
-  categoryName: string;
+  /** optional genre / tag line under the title */
+  categoryName?: string;
   imageUrl: string | null;
-  /** unknown (undefined) → the "Dodaj u korpu" button is always enabled */
+  /** unknown (undefined) → the "Add to cart" button is always enabled */
   stockQuantity?: number;
+  /** optional display-only discount percent for store styling (e.g. 20) */
+  discountPercent?: number;
 }
 
 /**
@@ -39,8 +42,23 @@ export class ProductCardComponent {
     return this.product.stockQuantity !== undefined && this.product.stockQuantity <= 0;
   }
 
+  get salePrice(): number {
+    const pct = this.product.discountPercent;
+    if (!pct || pct <= 0) {
+      return this.product.price;
+    }
+    return Math.round(this.product.price * (1 - pct / 100) * 100) / 100;
+  }
+
+  get hasDiscount(): boolean {
+    return !!this.product.discountPercent && this.product.discountPercent > 0;
+  }
+
   addToCart(): void {
-    this.cart.add(this.product);
+    this.cart.add({
+      ...this.product,
+      price: this.salePrice
+    });
     this.toaster.success(
       this.translate.instant('CART.ADDED', { name: this.product.name }),
       2000

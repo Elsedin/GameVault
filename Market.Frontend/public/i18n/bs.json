@@ -94,9 +94,15 @@
   },
   "PUBLIC": {
     "NAV": {
+      "HOME": "Početna",
+      "GAMES": "Igre",
+      "DEALS": "Ponude",
+      "ABOUT": "O nama",
       "SEARCH_PRODUCTS": "Pretraga proizvoda",
+      "SEARCH_PLACEHOLDER": "Pretraži igre...",
       "MY_ACCOUNT": "Moj nalog",
       "LOGIN": "Prijava",
+      "REGISTER": "Registracija",
       "CONVERTER": "Konvertor valuta",
       "CART": "Korpa",
       "MY_ORDERS": "Moje narudžbe",
@@ -106,21 +112,25 @@
     }
   },
   "LANDING": {
-    "HERO_TITLE": "Vaš online market",
-    "HERO_DESCRIPTION": "Pregledajte ponudu, dodajte proizvode u korpu i naručite u nekoliko koraka. Cijene možete vidjeti i u drugim valutama.",
-    "BROWSE_PRODUCTS": "Pregledaj proizvode",
+    "HERO_TITLE": "Vaša gaming destinacija",
+    "HERO_TITLE_BEFORE": "Vaša",
+    "HERO_TITLE_ACCENT": "gaming",
+    "HERO_TITLE_AFTER": "destinacija",
+    "HERO_DESCRIPTION": "Otkrij. Igraj. Uživaj.",
+    "BROWSE_PRODUCTS": "Pregledaj igre",
     "STATS_PRODUCTS": "{{count}} proizvoda",
     "STATS_CATEGORIES": "{{count}} kategorija",
     "STATS_CURRENCIES": "Cijene u više valuta",
-    "LOADING": "Učitavanje ponude...",
-    "ERROR": "Ponuda trenutno nije dostupna.",
+    "LOADING": "Učitavanje igara...",
+    "ERROR": "Katalog trenutno nije dostupan.",
     "PROMOTIONS_TITLE": "Akcijske ponude",
     "PROMOTION_MORE": "Saznaj više",
-    "CATEGORIES_TITLE": "Kategorije",
-    "NEWEST_TITLE": "Najnoviji proizvodi",
+    "CATEGORIES_TITLE": "Pregled po kategorijama",
+    "VIEW_ALL_CATEGORIES": "Prikaži sve",
+    "NEWEST_TITLE": "Popularne igre",
     "NEWEST_SUBTITLE": "Pogledajte šta je novo u ponudi",
-    "ALL_PRODUCTS": "Svi proizvodi",
-    "NO_PRODUCTS": "Trenutno nema proizvoda u ponudi.",
+    "ALL_PRODUCTS": "Prikaži sve",
+    "NO_PRODUCTS": "Trenutno nema igara u ponudi.",
     "CTA_TITLE": "Spremni za kupovinu?",
     "CTA_TEXT": "Prijavite se da biste naručili i pratili svoje narudžbe.",
     "CTA_BUTTON": "Prijavite se"
@@ -219,8 +229,7 @@
     "TITLE": "Admin Panel",
     "ROLES": {
       "ADMIN": "Administrator",
-      "MANAGER": "Menadžer",
-      "EMPLOYEE": "Zaposlenik"
+      "CUSTOMER": "Kupac"
     },
     "MENU": {
       "CATALOG": "KATALOG",

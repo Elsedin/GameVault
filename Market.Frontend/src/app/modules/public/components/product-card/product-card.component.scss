@@ -1,6 +1,7 @@
-$primary-blue: #4a90e2;
-$light-blue: #e8f4fd;
-$text-light: #666666;
+$bg-card: #151a2d;
+$accent: #7b3fe4;
+$price-green: #00ff41;
+$text-muted: #9aa3b5;
 
 :host {
   display: block;
@@ -13,11 +14,13 @@ $text-light: #666666;
   height: 100%;
   overflow: hidden;
   border-radius: 16px;
+  background: $bg-card;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 12px 28px rgba(123, 63, 228, 0.25);
   }
 }
 
@@ -25,8 +28,8 @@ $text-light: #666666;
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 4 / 3;
-  background: $light-blue;
+  aspect-ratio: 3 / 4;
+  background: #0d1120;
 
   img {
     width: 100%;
@@ -38,52 +41,71 @@ $text-light: #666666;
     font-size: 56px;
     width: 56px;
     height: 56px;
-    color: $primary-blue;
-    opacity: 0.6;
+    color: $accent;
+    opacity: 0.7;
   }
 }
 
 .product-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 14px 16px;
   flex: 1;
-  padding-top: 12px;
+}
+
+.name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff;
 }
 
 .category {
   font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: $text-light;
+  color: $text-muted;
 }
 
-.name {
-  margin: 4px 0 8px;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.3;
+.price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
 }
 
-.description {
-  margin: 0 0 8px;
-  color: $text-light;
-  font-size: 14px;
-  // at most two lines of description
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.price-old {
+  font-size: 13px;
+  color: $text-muted;
+  text-decoration: line-through;
 }
 
-.price {
-  font-size: 20px;
+.discount-badge {
+  font-size: 11px;
   font-weight: 700;
-  color: $primary-blue;
+  color: #041;
+  background: $price-green;
+  border-radius: 999px;
+  padding: 2px 8px;
 }
 
-.product-actions {
-  padding: 0 16px 16px;
+.price-sale {
+  font-size: 18px;
+  font-weight: 700;
+  color: $price-green;
+}
+
+.add-btn {
+  margin-top: auto;
+  width: 100%;
+  background: $accent !important;
+  color: #fff !important;
 }
 
 .out-of-stock {
-  color: #c62828;
+  margin-top: auto;
+  color: #ff6b6b;
   font-weight: 500;
+  font-size: 13px;
 }

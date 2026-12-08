@@ -13,7 +13,8 @@ import { BasePagedQuery } from '../../core/models/paging/base-paged-query';
 export class ListProductsRequest extends BasePagedQuery {
   /** search by name */
   search?: string | null;
-  categoryId?: number | null;
+  /** filter by genre (GameVault) */
+  genreId?: number | null;
 }
 
 /**
@@ -25,12 +26,11 @@ export interface ListProductsQueryDto {
   name: string;
   description?: string | null;
   /** price in KM (base currency) */
-  price: number;
-  stockQuantity: number;
-  categoryName: string;
-  isEnabled: boolean;
+  priceBam: number;
+  isPublished: boolean;
+  status: number;
   /** relative path, e.g. "/uploads/products/{guid}.webp" (display: apiUrl pipe) or null */
-  imageUrl: string | null;
+  coverImagePath: string | null;
 }
 
 /**

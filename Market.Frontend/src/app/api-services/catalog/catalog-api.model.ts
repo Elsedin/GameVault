@@ -14,12 +14,10 @@ export interface GetCatalogHomeRequest {
  * Corresponds to: GetCatalogHomeQueryDto.cs
  */
 export interface GetCatalogHomeQueryDto {
-  /** enabled categories, by name */
+  /** genres used as browse categories */
   categories: GetCatalogHomeQueryDtoCategory[];
-  /** newest enabled products in enabled categories */
+  /** newest published products */
   newestProducts: GetCatalogHomeQueryDtoProduct[];
-  /** active promotions within the validity period, by sortOrder */
-  promotions: GetCatalogHomeQueryDtoPromotion[];
   stats: GetCatalogHomeQueryDtoStats;
 }
 
@@ -33,21 +31,9 @@ export interface GetCatalogHomeQueryDtoProduct {
   name: string;
   description: string | null;
   /** price in KM (base currency) */
-  price: number;
-  categoryId: number;
-  categoryName: string;
-  /** relative path, e.g. "/uploads/products/{guid}.webp" (display: apiUrl pipe) or null */
-  imageUrl: string | null;
-}
-
-export interface GetCatalogHomeQueryDtoPromotion {
-  id: number;
-  title: string;
-  /** absolute http(s) image URL */
-  imageUrl: string;
-  /** absolute http(s) URL or application route ("/search?...") or null */
-  targetUrl: string | null;
-  sortOrder: number;
+  priceBam: number;
+  /** relative path, e.g. "/uploads/products/{guid}.webp", or null */
+  coverImagePath: string | null;
 }
 
 export interface GetCatalogHomeQueryDtoStats {

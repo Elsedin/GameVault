@@ -1,21 +1,21 @@
 @use 'sass:color';
 
-// Colors
-$primary-color: #4976b5;
-$primary-light: #6b92c9;
-$primary-dark: #365a8f;
-$accent-color: #5b9bd5;
-$success-color: #66bb6a;
-$error-color: #ef5350;
-$warning-color: #ffa726;
-$text-primary: #212121;
-$text-secondary: #757575;
-$text-light: #9e9e9e;
-$background-page: linear-gradient(135deg, #f0f5fb 0%, #e3ecf7 100%);
-$background-card: #ffffff;
-$border-color: #e3e8ef;
-$hover-color: #f5f8fc;
-$sidebar-bg: #ffffff;
+// Colors — GameVault dark
+$primary-color: #7b3fe4;
+$primary-light: #9b6af0;
+$primary-dark: #5a24c4;
+$accent-color: #7b3fe4;
+$success-color: #00ff41;
+$error-color: #ff6b6b;
+$warning-color: #ffb74d;
+$text-primary: #ffffff;
+$text-secondary: #9aa3b5;
+$text-light: #9aa3b5;
+$background-page: #05060a;
+$background-card: #151a2d;
+$border-color: rgba(255, 255, 255, 0.08);
+$hover-color: #0d1120;
+$sidebar-bg: #0d1120;
 $sidebar-width: 280px;
 
 // Sidenav Container
@@ -29,7 +29,7 @@ $sidebar-width: 280px;
     width: $sidebar-width;
     background: $sidebar-bg;
     border-right: 1px solid $border-color;
-    box-shadow: 4px 0 16px rgba(73, 118, 181, 0.08);
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-direction: column;
 
@@ -356,7 +356,7 @@ $sidebar-width: 280px;
 .mat-mdc-menu-panel {
   max-width: 240px !important;
   border-radius: 12px !important;
-  box-shadow: 0 8px 24px rgba(73, 118, 181, 0.15) !important;
+  box-shadow: 0 8px 24px rgba(123, 63, 228, 0.25) !important;
 
   .mat-mdc-menu-content {
     padding: 8px !important;

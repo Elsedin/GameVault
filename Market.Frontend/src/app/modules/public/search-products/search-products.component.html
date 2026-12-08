@@ -15,17 +15,7 @@
         <mat-icon matSuffix>search</mat-icon>
       </mat-form-field>
 
-      <mat-form-field appearance="outline" class="category-field" subscriptSizing="dynamic">
-        <mat-label>{{ 'SEARCH.CATEGORY_LABEL' | translate }}</mat-label>
-        <mat-select [formControl]="categoryControl">
-          <mat-option [value]="null">{{ 'SEARCH.ALL_CATEGORIES' | translate }}</mat-option>
-          @for (category of categories; track category.id) {
-            <mat-option [value]="category.id">{{ category.name }}</mat-option>
-          }
-        </mat-select>
-      </mat-form-field>
-
-      @if (request.search || request.categoryId) {
+      @if (request.search || request.genreId) {
         <button mat-stroked-button type="button" (click)="clearFilters()">
           <mat-icon>clear_all</mat-icon>
           {{ 'SEARCH.CLEAR_FILTERS' | translate }}
@@ -54,10 +44,9 @@
       <p>{{ 'SEARCH.NO_RESULTS' | translate }}</p>
     </div>
   } @else {
-    <!-- while the next page loads, the previous results stay visible (without a jump) -->
     <div class="products-grid" [class.loading]="isLoading">
       @for (product of items; track product.id) {
-        <app-product-card [product]="product" />
+        <app-product-card [product]="toCard(product)" />
       }
     </div>
   }
