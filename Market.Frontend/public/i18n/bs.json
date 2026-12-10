@@ -208,10 +208,22 @@
     "HOME": {
       "TITLE": "Dobrodošli",
       "LOGGED_IN_AS": "Prijavljeni ste kao {{email}}.",
-      "DESCRIPTION": "Pregledajte svoje narudžbe ili ponudu proizvoda.",
-      "SEARCH_PRODUCTS": "Pretraga proizvoda",
-      "LOGOUT": "Odjava",
-      "MY_ORDERS": "Moje narudžbe"
+      "DESCRIPTION": "Vaš GameVault početni ekran. Otvorite narudžbe ili katalog; dodatni widgeti dolaze kasnije.",
+      "COMING_SOON": "Uskoro",
+      "CARDS": {
+        "ORDERS": {
+          "TITLE": "Moje narudžbe",
+          "DESCRIPTION": "Pregled historije kupovina i statusa narudžbi."
+        },
+        "CATALOG": {
+          "TITLE": "Pregled igara",
+          "DESCRIPTION": "Istražite objavljene digitalne igre u katalogu."
+        },
+        "PAYMENTS": {
+          "TITLE": "Plaćanja",
+          "DESCRIPTION": "Ovdje će biti historija plaćanja i povrata."
+        }
+      }
     },
     "ORDERS": {
       "TITLE": "Moje narudžbe",
@@ -232,6 +244,7 @@
       "CUSTOMER": "Kupac"
     },
     "MENU": {
+      "DASHBOARD": "Kontrolna tabla",
       "CATALOG": "KATALOG",
       "PRODUCTS": "Proizvodi",
       "ORDERS_SECTION": "NARUDŽBE",
@@ -241,6 +254,38 @@
       "MY_PROFILE": "Moj profil",
       "LOGOUT": "Odjava",
       "EXCHANGE_RATES": "Kursna lista"
+    }
+  },
+  "ADMIN_DASHBOARD": {
+    "TITLE": "Kontrolna tabla",
+    "SUBTITLE": "Pregled GameVault modula. Kartice s linkom otvaraju postojeće stranice; ostale su placeholderi.",
+    "OPEN": "Otvori",
+    "COMING_SOON": "Uskoro",
+    "CARDS": {
+      "ORDERS": {
+        "TITLE": "Narudžbe",
+        "DESCRIPTION": "Pregled i upravljanje narudžbama kupaca."
+      },
+      "PAYMENTS": {
+        "TITLE": "Plaćanja",
+        "DESCRIPTION": "Ovdje će biti transakcije i Stripe aktivnost."
+      },
+      "CATALOG": {
+        "TITLE": "Katalog",
+        "DESCRIPTION": "Pregled i uređivanje digitalnih igara u katalogu."
+      },
+      "ACQUISITIONS": {
+        "TITLE": "Nabavke",
+        "DESCRIPTION": "Zahtjevi za nabavku i prijem (acquisition flow)."
+      },
+      "LICENSES": {
+        "TITLE": "Licence",
+        "DESCRIPTION": "Inventar digitalnih licenci i dostupnost."
+      },
+      "APPROVALS": {
+        "TITLE": "Odobrenja",
+        "DESCRIPTION": "Zahtjevi na čekanju za nabavku i objavu."
+      }
     }
   },
   "ADMIN_SETTINGS": {

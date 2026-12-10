@@ -1,6 +1,7 @@
 import {NgModule} from '@angular/core';
 
 import {AdminRoutingModule} from './admin-routing-module';
+import {AdminDashboardComponent} from './admin-dashboard/admin-dashboard.component';
 import {ProductsComponent} from './catalogs/products/products.component';
 import {ProductsAddComponent} from './catalogs/products/products-add/products-add.component';
 import {ProductsEditComponent} from './catalogs/products/products-edit/products-edit.component';
@@ -19,6 +20,7 @@ import { AdminSettingsComponent } from './admin-settings/admin-settings.componen
 
 @NgModule({
   declarations: [
+    AdminDashboardComponent,
     ProductsComponent,
     ProductsAddComponent,
     ProductsEditComponent,

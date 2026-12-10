@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
 import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
+import { AdminDashboardComponent } from './admin-dashboard/admin-dashboard.component';
 import { ProductsComponent } from './catalogs/products/products.component';
 import { ProductsAddComponent } from './catalogs/products/products-add/products-add.component';
 import { ProductsEditComponent } from './catalogs/products/products-edit/products-edit.component';
@@ -17,6 +18,12 @@ const routes: Routes = [
     path: '',
     component: AdminLayoutComponent,
     children: [
+      // DASHBOARD
+      {
+        path: 'dashboard',
+        component: AdminDashboardComponent,
+      },
+
       // PRODUCTS
       {
         path: 'products',
@@ -61,10 +68,10 @@ const routes: Routes = [
         component: MyProfileComponent,
       },
 
-      // default admin route → /admin/products
+      // default admin route → /admin/dashboard
       {
         path: '',
-        redirectTo: 'products',
+        redirectTo: 'dashboard',
         pathMatch: 'full',
       },
     ],

@@ -208,10 +208,22 @@
     "HOME": {
       "TITLE": "Welcome",
       "LOGGED_IN_AS": "You are logged in as {{email}}.",
-      "DESCRIPTION": "View your orders or browse our products.",
-      "SEARCH_PRODUCTS": "Search products",
-      "LOGOUT": "Log out",
-      "MY_ORDERS": "My orders"
+      "DESCRIPTION": "Your GameVault home. Open orders or browse the catalog; more customer widgets will appear here later.",
+      "COMING_SOON": "Coming soon",
+      "CARDS": {
+        "ORDERS": {
+          "TITLE": "My orders",
+          "DESCRIPTION": "See your purchase history and order status."
+        },
+        "CATALOG": {
+          "TITLE": "Browse games",
+          "DESCRIPTION": "Explore published digital games in the catalog."
+        },
+        "PAYMENTS": {
+          "TITLE": "Payments",
+          "DESCRIPTION": "Your payment and refund history will appear here."
+        }
+      }
     },
     "ORDERS": {
       "TITLE": "My orders",
@@ -232,6 +244,7 @@
       "CUSTOMER": "Customer"
     },
     "MENU": {
+      "DASHBOARD": "Dashboard",
       "CATALOG": "CATALOG",
       "PRODUCTS": "Products",
       "ORDERS_SECTION": "ORDERS",
@@ -241,6 +254,38 @@
       "MY_PROFILE": "My profile",
       "LOGOUT": "Logout",
       "EXCHANGE_RATES": "Exchange rates"
+    }
+  },
+  "ADMIN_DASHBOARD": {
+    "TITLE": "Dashboard",
+    "SUBTITLE": "Overview of GameVault modules. Cards with links open existing pages; the rest are placeholders.",
+    "OPEN": "Open",
+    "COMING_SOON": "Coming soon",
+    "CARDS": {
+      "ORDERS": {
+        "TITLE": "Orders",
+        "DESCRIPTION": "Review and manage customer orders."
+      },
+      "PAYMENTS": {
+        "TITLE": "Payments",
+        "DESCRIPTION": "Payment transactions and Stripe activity will appear here."
+      },
+      "CATALOG": {
+        "TITLE": "Catalog",
+        "DESCRIPTION": "Browse and edit digital games in the catalog."
+      },
+      "ACQUISITIONS": {
+        "TITLE": "Acquisitions",
+        "DESCRIPTION": "Purchase requests and supplier intake (acquisition flow)."
+      },
+      "LICENSES": {
+        "TITLE": "Licenses",
+        "DESCRIPTION": "Digital license inventory and availability."
+      },
+      "APPROVALS": {
+        "TITLE": "Approvals",
+        "DESCRIPTION": "Pending acquisition and publish decisions."
+      }
     }
   },
   "ADMIN_SETTINGS": {

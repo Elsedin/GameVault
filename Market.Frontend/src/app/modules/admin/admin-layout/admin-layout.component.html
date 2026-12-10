@@ -30,6 +30,13 @@
 
     <!-- NAVIGATION MENU -->
     <mat-nav-list>
+      <a mat-list-item routerLink="/admin/dashboard" routerLinkActive="active">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle>{{ 'ADMIN_PANEL.MENU.DASHBOARD' | translate }}</span>
+      </a>
+
+      <mat-divider></mat-divider>
+
       <!-- CATALOG SECTION -->
       <div class="nav-section-title">
         {{ 'ADMIN_PANEL.MENU.CATALOG' | translate }}
