@@ -5,13 +5,22 @@ import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import {
   ListProductsRequest,
-  ListProductsQueryDto
+  ListProductsQueryDto,
+  ProductStatus
 } from '../../../../api-services/products/products-api.models';
 import { ProductsApiService } from '../../../../api-services/products/products-api.service';
 import { BaseListPagedComponent } from '../../../../core/components/base-classes/base-list-paged-component';
 import { ToasterService } from '../../../../core/services/toaster.service';
 import { DialogHelperService } from '../../../shared/services/dialog-helper.service';
 import { DialogButton } from '../../../shared/models/dialog-config.model';
+
+const STATUS_LABEL_KEYS: Record<ProductStatus, string> = {
+  [ProductStatus.Draft]: 'PRODUCTS.STATUS.DRAFT',
+  [ProductStatus.PendingApproval]: 'PRODUCTS.STATUS.PENDING_APPROVAL',
+  [ProductStatus.Published]: 'PRODUCTS.STATUS.PUBLISHED',
+  [ProductStatus.Suspended]: 'PRODUCTS.STATUS.SUSPENDED',
+  [ProductStatus.Withdrawn]: 'PRODUCTS.STATUS.WITHDRAWN'
+};
 
 @Component({
   selector: 'app-products',
@@ -33,9 +42,14 @@ export class ProductsComponent
     'image',
     'name',
     'priceBam',
+    'status',
     'isPublished',
     'actions'
   ];
+
+  statusLabelKey(status: ProductStatus): string {
+    return STATUS_LABEL_KEYS[status] ?? 'PRODUCTS.STATUS.DRAFT';
+  }
 
   constructor() {
     super();

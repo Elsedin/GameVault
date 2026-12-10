@@ -18,11 +18,18 @@ public class GetProductByIdQueryHandler(IAppDbContext context, IAppCurrentUser c
             {
                 Id = x.Id,
                 Name = x.Name,
-                IsPublished = x.IsPublished,
-                Status = x.Status,
                 Description = x.Description,
+                ReleaseDate = x.ReleaseDate,
+                PublisherId = x.PublisherId,
+                PublisherName = x.Publisher != null ? x.Publisher.Name : null,
+                DeveloperStudioId = x.DeveloperStudioId,
+                DeveloperStudioName = x.DeveloperStudio != null ? x.DeveloperStudio.Name : null,
                 PriceBam = x.PriceBam,
-                CoverImagePath = x.CoverImagePath
+                Status = x.Status,
+                AvailableLicenseCount = x.AvailableLicenseCount,
+                IsPublished = x.IsPublished,
+                CoverImagePath = x.CoverImagePath,
+                GenreIds = x.ProductGenres.Select(pg => pg.GenreId).ToList()
             })
             .FirstOrDefaultAsync(cancellationToken);
 

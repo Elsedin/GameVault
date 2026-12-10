@@ -1,6 +1,15 @@
 import { PageResult } from '../../core/models/paging/page-result';
 import { BasePagedQuery } from '../../core/models/paging/base-paged-query';
 
+/** Matches Market.Domain.Entities.Catalog.ProductStatus */
+export enum ProductStatus {
+  Draft = 1,
+  PendingApproval = 2,
+  Published = 3,
+  Suspended = 4,
+  Withdrawn = 5
+}
+
 // === QUERIES (READ) ===
 
 /**
@@ -28,7 +37,7 @@ export interface ListProductsQueryDto {
   /** price in BAM (base currency) */
   priceBam: number;
   isPublished: boolean;
-  status: number;
+  status: ProductStatus;
   /** relative path, e.g. "/uploads/products/{guid}.webp" (display: apiUrl pipe) or null */
   coverImagePath: string | null;
 }
@@ -41,11 +50,18 @@ export interface GetProductByIdQueryDto {
   id: number;
   name: string;
   description?: string | null;
+  releaseDate: string | null;
+  publisherId: number | null;
+  publisherName: string | null;
+  developerStudioId: number | null;
+  developerStudioName: string | null;
   priceBam: number;
+  status: ProductStatus;
+  availableLicenseCount: number;
   isPublished: boolean;
-  status: number;
   /** relative path or null */
   coverImagePath: string | null;
+  genreIds: number[];
 }
 
 /**
@@ -88,8 +104,14 @@ export interface UploadProductImageResponse {
 export interface CreateProductCommand {
   name: string;
   description?: string | null;
+  releaseDate?: string | null;
+  publisherId?: number | null;
+  developerStudioId?: number | null;
   priceBam: number;
+  status?: ProductStatus | null;
+  availableLicenseCount: number;
   isPublished: boolean;
+  genreIds: number[];
 }
 
 /**
@@ -99,6 +121,12 @@ export interface CreateProductCommand {
 export interface UpdateProductCommand {
   name: string;
   description?: string | null;
+  releaseDate?: string | null;
+  publisherId?: number | null;
+  developerStudioId?: number | null;
   priceBam: number;
+  status: ProductStatus;
+  availableLicenseCount: number;
   isPublished: boolean;
+  genreIds: number[];
 }

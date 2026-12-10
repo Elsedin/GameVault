@@ -1,15 +1,21 @@
-import {Component, DestroyRef, inject, OnInit} from '@angular/core';
-import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
-import {FormGroup} from '@angular/forms';
-import {ActivatedRoute, Router} from '@angular/router';
-import {TranslateService} from '@ngx-translate/core';
-import {ProductForm, ProductFormService} from '../services/product-form.service';
-import {BaseFormComponent} from '../../../../../core/components/base-classes/base-form-component';
-import {GetProductByIdQueryDto, UpdateProductCommand} from '../../../../../api-services/products/products-api.models';
-import {ProductsApiService} from '../../../../../api-services/products/products-api.service';
-import {ToasterService} from '../../../../../core/services/toaster.service';
-import {applyServerErrors} from '../../../../../core/forms/server-errors';
-
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormGroup } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { forkJoin } from 'rxjs';
+import { CatalogLookupItemDto } from '../../../../../api-services/catalog-lookups/catalog-lookups-api.models';
+import { CatalogLookupsApiService } from '../../../../../api-services/catalog-lookups/catalog-lookups-api.service';
+import {
+  GetProductByIdQueryDto,
+  UpdateProductCommand
+} from '../../../../../api-services/products/products-api.models';
+import { ProductsApiService } from '../../../../../api-services/products/products-api.service';
+import { BaseFormComponent } from '../../../../../core/components/base-classes/base-form-component';
+import { applyServerErrors } from '../../../../../core/forms/server-errors';
+import { toUtcDateIso } from '../../../../../core/forms/utc-date';
+import { ToasterService } from '../../../../../core/services/toaster.service';
+import { ProductForm, ProductFormService } from '../services/product-form.service';
 
 @Component({
   selector: 'app-products-edit',
@@ -20,9 +26,10 @@ import {applyServerErrors} from '../../../../../core/forms/server-errors';
 })
 export class ProductsEditComponent
   extends BaseFormComponent<GetProductByIdQueryDto, FormGroup<ProductForm>>
-  implements OnInit {
-
+  implements OnInit
+{
   private api = inject(ProductsApiService);
+  private lookupsApi = inject(CatalogLookupsApiService);
   protected formService = inject(ProductFormService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -34,18 +41,30 @@ export class ProductsEditComponent
   /** the image is changed separately from the form (ProductImageComponent) */
   imageUrl: string | null = null;
 
+  publishers: CatalogLookupItemDto[] = [];
+  studios: CatalogLookupItemDto[] = [];
+  genres: CatalogLookupItemDto[] = [];
+
   ngOnInit(): void {
     this.productId = +this.route.snapshot.params['id'];
-    this.initForm(true); // Edit mode
+    this.initForm(true);
   }
 
   protected loadData(): void {
     this.startLoading();
 
-    this.api.getById(this.productId)
+    forkJoin({
+      product: this.api.getById(this.productId),
+      publishers: this.lookupsApi.listPublishers(),
+      studios: this.lookupsApi.listDeveloperStudios(),
+      genres: this.lookupsApi.listGenres()
+    })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (product) => {
+        next: ({ product, publishers, studios, genres }) => {
+          this.publishers = publishers;
+          this.studios = studios;
+          this.genres = genres;
           this.model = product;
           this.imageUrl = product.coverImagePath;
           this.form = this.formService.createProductForm(product);
@@ -71,8 +90,14 @@ export class ProductsEditComponent
     const command: UpdateProductCommand = {
       name: value.name.trim(),
       description: value.description.trim() || null,
+      releaseDate: toUtcDateIso(value.releaseDate),
+      publisherId: value.publisherId,
+      developerStudioId: value.developerStudioId,
       priceBam: value.priceBam ?? 0,
-      isPublished: value.isPublished
+      status: value.status,
+      availableLicenseCount: value.availableLicenseCount ?? 0,
+      isPublished: value.isPublished,
+      genreIds: value.genreIds ?? []
     };
 
     this.api.update(this.productId, command).subscribe({
@@ -82,7 +107,6 @@ export class ProductsEditComponent
         this.router.navigate(['/admin/products']);
       },
       error: (err) => {
-        // field errors go into mat-error, the general message into the error-banner; the form stays filled in
         this.stopLoading(applyServerErrors(this.form, err));
         console.error('Update product error:', err);
       }

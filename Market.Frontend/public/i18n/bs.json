@@ -290,7 +290,77 @@
   },
   "ADMIN_SETTINGS": {
     "TITLE": "Postavke",
-    "EMPTY": "Ovdje dolaze postavke aplikacije (npr. podaci o firmi, podrazumijevana valuta, pravila poslovanja). Lični podaci i lozinka su na stranici „Moj profil”."
+    "SUBTITLE": "Zajednički Settings shell. Adelove sekcije su stubovi; Sales pripada Elsedinu.",
+    "STUB_BANNER": "Stub UI — vrijednosti se još ne snimaju na server.",
+    "STUB_SAVED": "Postavke su lokalno zadržane (persistencija dolazi kasnije).",
+    "SAVE": "Sačuvaj",
+    "NAV": {
+      "GENERAL": "Opšte",
+      "CATALOG": "Katalog",
+      "APPROVAL": "Odobrenja",
+      "ACQUISITION": "Nabavka",
+      "NOTIFICATIONS": "Notifikacije",
+      "DISPLAY": "Prikaz",
+      "SALES": "Prodaja"
+    },
+    "GENERAL": {
+      "TITLE": "Opšte",
+      "DESCRIPTION": "Jezik, timezone i format datuma za admin iskustvo.",
+      "LANGUAGE": "Jezik",
+      "LANG_EN": "Engleski",
+      "LANG_BS": "Bosanski",
+      "TIMEZONE": "Vremenska zona",
+      "TZ_SARAJEVO": "Europe/Sarajevo",
+      "TZ_UTC": "UTC",
+      "TZ_BERLIN": "Europe/Berlin",
+      "DATE_FORMAT": "Format datuma",
+      "DATE_DMY": "dd.MM.yyyy",
+      "DATE_YMD": "yyyy-MM-dd",
+      "DATE_MDY": "MM/dd/yyyy"
+    },
+    "CATALOG": {
+      "TITLE": "Katalog",
+      "DESCRIPTION": "Podrazumijevane opcije za digitalni katalog i listu proizvoda.",
+      "PAGE_SIZE": "Podrazumijevana veličina stranice",
+      "SHOW_DRAFTS": "Prikaži nacrte u admin listi",
+      "REQUIRE_COVER": "Zahtijevaj cover sliku prije objave"
+    },
+    "APPROVAL": {
+      "TITLE": "Odobrenja",
+      "DESCRIPTION": "Pravila za objavu proizvoda i odobrenje nabavke.",
+      "REQUIRE_PUBLISH": "Zahtijevaj odobrenje prije objave proizvoda",
+      "REQUIRE_ACQUISITION": "Zahtijevaj odobrenje za zahtjeve nabavke",
+      "AUTO_APPROVE_BELOW": "Automatski odobri nabavku ispod",
+      "AUTO_APPROVE_HINT": "Ostavi prazno da isključiš auto-odobrenje po iznosu."
+    },
+    "ACQUISITION": {
+      "TITLE": "Nabavka",
+      "DESCRIPTION": "Podrazumijevane vrijednosti za dobavljače i pakete licenci.",
+      "LEAD_TIME": "Podrazumijevani lead time (dani)",
+      "LEAD_TIME_HINT": "Očekivani dani od zahtjeva do isporuke licenci.",
+      "MIN_BATCH": "Minimalna veličina paketa licenci",
+      "PARTIAL": "Dozvoli djelimično ispunjenje zahtjeva"
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Notifikacije",
+      "DESCRIPTION": "Obavještenja za odobrenja, niske licence i in-app poruke.",
+      "EMAIL_APPROVAL": "Email kada stavka čeka odobrenje",
+      "EMAIL_LICENSES": "Email kada je broj licenci nizak",
+      "LOW_THRESHOLD": "Prag niskih licenci",
+      "IN_APP": "Prikaži in-app notifikacije"
+    },
+    "DISPLAY": {
+      "TITLE": "Prikaz",
+      "DESCRIPTION": "Gustina admin UI-a i preferencije prikaza kataloga.",
+      "COMPACT_TABLES": "Kompaktni redovi u tabelama",
+      "THUMBNAILS": "Prikaži thumbnailove proizvoda u listama",
+      "STICKY_HEADER": "Lijepljenje headera na admin stranicama"
+    },
+    "SALES": {
+      "TITLE": "Prodaja",
+      "DESCRIPTION": "Narudžbe, plaćanja i sales postavke — Elsedinov dio.",
+      "COMING_SOON": "Uskoro (Elsedin)"
+    }
   },
   "PRODUCTS": {
     "TITLE": "Proizvodi",
@@ -305,8 +375,16 @@
     "TABLE": {
       "NAME": "Naziv",
       "PRICE": "Cijena (BAM)",
+      "STATUS": "Status",
       "PUBLISHED": "Objavljeno",
       "ACTIONS": "Akcije"
+    },
+    "STATUS": {
+      "DRAFT": "Nacrt",
+      "PENDING_APPROVAL": "Čeka odobrenje",
+      "PUBLISHED": "Objavljeno",
+      "SUSPENDED": "Suspendovano",
+      "WITHDRAWN": "Povučeno"
     },
     "ACTIONS": {
       "EDIT_TOOLTIP": "Uredi proizvod",
@@ -325,6 +403,14 @@
       "NAME_PLACEHOLDER": "Unesite naziv proizvoda",
       "DESCRIPTION": "Opis",
       "DESCRIPTION_PLACEHOLDER": "Unesite opis proizvoda",
+      "RELEASE_DATE": "Datum izlaska",
+      "PUBLISHER": "Izdavač",
+      "STUDIO": "Developer studio",
+      "NONE": "— Nije odabrano —",
+      "STATUS": "Status",
+      "AVAILABLE_LICENSES": "Dostupne licence",
+      "GENRES": "Žanrovi",
+      "GENRES_HINT": "Odaberite jedan ili više žanrova (ProductGenres).",
       "PRICE": "Cijena (BAM)",
       "PRICE_PLACEHOLDER": "0.00",
       "CANCEL": "Otkaži",
@@ -347,7 +433,8 @@
       "CONFIRM_CANCEL": "Da li želite otkazati izmjene i vratiti se nazad?",
       "ERROR_LOAD": "Proizvod nije pronađen ili se ne može učitati.",
       "ERROR_LOAD_LIST": "Greška pri učitavanju proizvoda.",
-      "SUCCESS_CREATE_ADD_IMAGE": "Proizvod je kreiran. Sada mu možete dodati sliku."
+      "ERROR_LOAD_LOOKUPS": "Nije moguće učitati izdavače, studije ili žanrove.",
+      "SUCCESS_CREATE_ADD_IMAGE": "Proizvod je kreiran. Sada mu možete dodati cover sliku."
     },
     "IMAGE": {
       "TITLE": "Slika proizvoda",

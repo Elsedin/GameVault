@@ -1,12 +1,273 @@
 <div class="admin-settings">
-  <mat-card class="settings-card">
-    <mat-card-header>
-      <mat-icon mat-card-avatar class="avatar-icon">settings</mat-icon>
-      <mat-card-title>{{ 'ADMIN_SETTINGS.TITLE' | translate }}</mat-card-title>
-    </mat-card-header>
+  <header class="page-header">
+    <div class="title-section">
+      <div class="title-icon">
+        <mat-icon>settings</mat-icon>
+      </div>
+      <div>
+        <h1>{{ 'ADMIN_SETTINGS.TITLE' | translate }}</h1>
+        <p class="subtitle">{{ 'ADMIN_SETTINGS.SUBTITLE' | translate }}</p>
+      </div>
+    </div>
+  </header>
 
-    <mat-card-content>
-      <p>{{ 'ADMIN_SETTINGS.EMPTY' | translate }}</p>
-    </mat-card-content>
-  </mat-card>
+  <div class="settings-layout">
+    <nav class="settings-nav" aria-label="Settings sections">
+      @for (item of navItems; track item.id) {
+        <button
+          type="button"
+          class="nav-item"
+          [class.is-active]="activeSection === item.id"
+          [class.is-sales]="item.isSalesStub"
+          (click)="selectSection(item.id)"
+        >
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span>{{ item.labelKey | translate }}</span>
+        </button>
+      }
+    </nav>
+
+    <section class="settings-panel">
+      <p class="stub-banner">{{ 'ADMIN_SETTINGS.STUB_BANNER' | translate }}</p>
+
+      <!-- GENERAL (Adel) -->
+      @if (activeSection === 'general') {
+        <div class="section-card">
+          <h2>{{ 'ADMIN_SETTINGS.GENERAL.TITLE' | translate }}</h2>
+          <p class="section-desc">{{ 'ADMIN_SETTINGS.GENERAL.DESCRIPTION' | translate }}</p>
+
+          <form [formGroup]="generalForm" (ngSubmit)="saveStub('general')" class="settings-form">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'ADMIN_SETTINGS.GENERAL.LANGUAGE' | translate }}</mat-label>
+              <mat-select formControlName="language">
+                @for (lang of languages; track lang.value) {
+                  <mat-option [value]="lang.value">{{ lang.labelKey | translate }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'ADMIN_SETTINGS.GENERAL.TIMEZONE' | translate }}</mat-label>
+              <mat-select formControlName="timezone">
+                @for (tz of timezones; track tz.value) {
+                  <mat-option [value]="tz.value">{{ tz.labelKey | translate }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'ADMIN_SETTINGS.GENERAL.DATE_FORMAT' | translate }}</mat-label>
+              <mat-select formControlName="dateFormat">
+                @for (fmt of dateFormats; track fmt.value) {
+                  <mat-option [value]="fmt.value">{{ fmt.labelKey | translate }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <div class="form-actions">
+              <button type="submit" mat-raised-button color="primary">
+                <mat-icon>save</mat-icon>
+                {{ 'ADMIN_SETTINGS.SAVE' | translate }}
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+
+      <!-- CATALOG (Adel) -->
+      @if (activeSection === 'catalog') {
+        <div class="section-card">
+          <h2>{{ 'ADMIN_SETTINGS.CATALOG.TITLE' | translate }}</h2>
+          <p class="section-desc">{{ 'ADMIN_SETTINGS.CATALOG.DESCRIPTION' | translate }}</p>
+
+          <form [formGroup]="catalogForm" (ngSubmit)="saveStub('catalog')" class="settings-form">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'ADMIN_SETTINGS.CATALOG.PAGE_SIZE' | translate }}</mat-label>
+              <mat-select formControlName="defaultPageSize">
+                <mat-option [value]="10">10</mat-option>
+                <mat-option [value]="25">25</mat-option>
+                <mat-option [value]="50">50</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <div class="toggle-row">
+              <mat-slide-toggle formControlName="showDraftInList">
+                {{ 'ADMIN_SETTINGS.CATALOG.SHOW_DRAFTS' | translate }}
+              </mat-slide-toggle>
+            </div>
+
+            <div class="toggle-row">
+              <mat-slide-toggle formControlName="requireCoverImage">
+                {{ 'ADMIN_SETTINGS.CATALOG.REQUIRE_COVER' | translate }}
+              </mat-slide-toggle>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" mat-raised-button color="primary">
+                <mat-icon>save</mat-icon>
+                {{ 'ADMIN_SETTINGS.SAVE' | translate }}
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+
+      <!-- APPROVAL (Adel) -->
+      @if (activeSection === 'approval') {
+        <div class="section-card">
+          <h2>{{ 'ADMIN_SETTINGS.APPROVAL.TITLE' | translate }}</h2>
+          <p class="section-desc">{{ 'ADMIN_SETTINGS.APPROVAL.DESCRIPTION' | translate }}</p>
+
+          <form [formGroup]="approvalForm" (ngSubmit)="saveStub('approval')" class="settings-form">
+            <div class="toggle-row">
+              <mat-slide-toggle formControlName="requirePublishApproval">
+                {{ 'ADMIN_SETTINGS.APPROVAL.REQUIRE_PUBLISH' | translate }}
+              </mat-slide-toggle>
+            </div>
+
+            <div class="toggle-row">
+              <mat-slide-toggle formControlName="requireAcquisitionApproval">
+                {{ 'ADMIN_SETTINGS.APPROVAL.REQUIRE_ACQUISITION' | translate }}
+              </mat-slide-toggle>
+            </div>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'ADMIN_SETTINGS.APPROVAL.AUTO_APPROVE_BELOW' | translate }}</mat-label>
+              <input matInput type="number" formControlName="autoApproveBelowBam" min="0" step="1" />
+              <span matTextPrefix>BAM&nbsp;</span>
+              <mat-hint>{{ 'ADMIN_SETTINGS.APPROVAL.AUTO_APPROVE_HINT' | translate }}</mat-hint>
+            </mat-form-field>
+
+            <div class="form-actions">
+              <button type="submit" mat-raised-button color="primary">
+                <mat-icon>save</mat-icon>
+                {{ 'ADMIN_SETTINGS.SAVE' | translate }}
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+
+      <!-- ACQUISITION (Adel) -->
+      @if (activeSection === 'acquisition') {
+        <div class="section-card">
+          <h2>{{ 'ADMIN_SETTINGS.ACQUISITION.TITLE' | translate }}</h2>
+          <p class="section-desc">{{ 'ADMIN_SETTINGS.ACQUISITION.DESCRIPTION' | translate }}</p>
+
+          <form [formGroup]="acquisitionForm" (ngSubmit)="saveStub('acquisition')" class="settings-form">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'ADMIN_SETTINGS.ACQUISITION.LEAD_TIME' | translate }}</mat-label>
+              <input matInput type="number" formControlName="defaultLeadTimeDays" min="0" step="1" />
+              <mat-hint>{{ 'ADMIN_SETTINGS.ACQUISITION.LEAD_TIME_HINT' | translate }}</mat-hint>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'ADMIN_SETTINGS.ACQUISITION.MIN_BATCH' | translate }}</mat-label>
+              <input matInput type="number" formControlName="minLicenseBatch" min="1" step="1" />
+            </mat-form-field>
+
+            <div class="toggle-row">
+              <mat-slide-toggle formControlName="allowPartialFulfillment">
+                {{ 'ADMIN_SETTINGS.ACQUISITION.PARTIAL' | translate }}
+              </mat-slide-toggle>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" mat-raised-button color="primary">
+                <mat-icon>save</mat-icon>
+                {{ 'ADMIN_SETTINGS.SAVE' | translate }}
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+
+      <!-- NOTIFICATIONS (Adel) -->
+      @if (activeSection === 'notifications') {
+        <div class="section-card">
+          <h2>{{ 'ADMIN_SETTINGS.NOTIFICATIONS.TITLE' | translate }}</h2>
+          <p class="section-desc">{{ 'ADMIN_SETTINGS.NOTIFICATIONS.DESCRIPTION' | translate }}</p>
+
+          <form [formGroup]="notificationsForm" (ngSubmit)="saveStub('notifications')" class="settings-form">
+            <div class="toggle-row">
+              <mat-slide-toggle formControlName="emailOnPendingApproval">
+                {{ 'ADMIN_SETTINGS.NOTIFICATIONS.EMAIL_APPROVAL' | translate }}
+              </mat-slide-toggle>
+            </div>
+
+            <div class="toggle-row">
+              <mat-slide-toggle formControlName="emailOnLowLicenses">
+                {{ 'ADMIN_SETTINGS.NOTIFICATIONS.EMAIL_LICENSES' | translate }}
+              </mat-slide-toggle>
+            </div>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'ADMIN_SETTINGS.NOTIFICATIONS.LOW_THRESHOLD' | translate }}</mat-label>
+              <input matInput type="number" formControlName="lowLicenseThreshold" min="0" step="1" />
+            </mat-form-field>
+
+            <div class="toggle-row">
+              <mat-slide-toggle formControlName="inAppAlerts">
+                {{ 'ADMIN_SETTINGS.NOTIFICATIONS.IN_APP' | translate }}
+              </mat-slide-toggle>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" mat-raised-button color="primary">
+                <mat-icon>save</mat-icon>
+                {{ 'ADMIN_SETTINGS.SAVE' | translate }}
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+
+      <!-- DISPLAY (Adel) -->
+      @if (activeSection === 'display') {
+        <div class="section-card">
+          <h2>{{ 'ADMIN_SETTINGS.DISPLAY.TITLE' | translate }}</h2>
+          <p class="section-desc">{{ 'ADMIN_SETTINGS.DISPLAY.DESCRIPTION' | translate }}</p>
+
+          <form [formGroup]="displayForm" (ngSubmit)="saveStub('display')" class="settings-form">
+            <div class="toggle-row">
+              <mat-slide-toggle formControlName="compactTables">
+                {{ 'ADMIN_SETTINGS.DISPLAY.COMPACT_TABLES' | translate }}
+              </mat-slide-toggle>
+            </div>
+
+            <div class="toggle-row">
+              <mat-slide-toggle formControlName="showProductThumbnails">
+                {{ 'ADMIN_SETTINGS.DISPLAY.THUMBNAILS' | translate }}
+              </mat-slide-toggle>
+            </div>
+
+            <div class="toggle-row">
+              <mat-slide-toggle formControlName="stickyAdminHeader">
+                {{ 'ADMIN_SETTINGS.DISPLAY.STICKY_HEADER' | translate }}
+              </mat-slide-toggle>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" mat-raised-button color="primary">
+                <mat-icon>save</mat-icon>
+                {{ 'ADMIN_SETTINGS.SAVE' | translate }}
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+
+      <!-- SALES (Elsedin stub) -->
+      @if (activeSection === 'sales') {
+        <div class="section-card sales-stub">
+          <h2>{{ 'ADMIN_SETTINGS.SALES.TITLE' | translate }}</h2>
+          <p class="section-desc">{{ 'ADMIN_SETTINGS.SALES.DESCRIPTION' | translate }}</p>
+          <div class="coming-soon">
+            <mat-icon>hourglass_empty</mat-icon>
+            <span>{{ 'ADMIN_SETTINGS.SALES.COMING_SOON' | translate }}</span>
+          </div>
+        </div>
+      }
+    </section>
+  </div>
 </div>

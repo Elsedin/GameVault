@@ -1,13 +1,21 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {FormGroup} from '@angular/forms';
-import {Router} from '@angular/router';
-import {TranslateService} from '@ngx-translate/core';
-import {ProductForm, ProductFormService} from '../services/product-form.service';
-import {CreateProductCommand, GetProductByIdQueryDto} from '../../../../../api-services/products/products-api.models';
-import {BaseFormComponent} from '../../../../../core/components/base-classes/base-form-component';
-import {ProductsApiService} from '../../../../../api-services/products/products-api.service';
-import {ToasterService} from '../../../../../core/services/toaster.service';
-import {applyServerErrors} from '../../../../../core/forms/server-errors';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { forkJoin } from 'rxjs';
+import { CatalogLookupItemDto } from '../../../../../api-services/catalog-lookups/catalog-lookups-api.models';
+import { CatalogLookupsApiService } from '../../../../../api-services/catalog-lookups/catalog-lookups-api.service';
+import {
+  CreateProductCommand,
+  GetProductByIdQueryDto
+} from '../../../../../api-services/products/products-api.models';
+import { ProductsApiService } from '../../../../../api-services/products/products-api.service';
+import { BaseFormComponent } from '../../../../../core/components/base-classes/base-form-component';
+import { applyServerErrors } from '../../../../../core/forms/server-errors';
+import { toUtcDateIso } from '../../../../../core/forms/utc-date';
+import { ToasterService } from '../../../../../core/services/toaster.service';
+import { ProductForm, ProductFormService } from '../services/product-form.service';
 
 @Component({
   selector: 'app-products-add',
@@ -18,20 +26,50 @@ import {applyServerErrors} from '../../../../../core/forms/server-errors';
 })
 export class ProductsAddComponent
   extends BaseFormComponent<GetProductByIdQueryDto, FormGroup<ProductForm>>
-  implements OnInit {
-
+  implements OnInit
+{
   private api = inject(ProductsApiService);
+  private lookupsApi = inject(CatalogLookupsApiService);
   protected formService = inject(ProductFormService);
   private router = inject(Router);
   private toaster = inject(ToasterService);
   private translate = inject(TranslateService);
+  private destroyRef = inject(DestroyRef);
+
+  publishers: CatalogLookupItemDto[] = [];
+  studios: CatalogLookupItemDto[] = [];
+  genres: CatalogLookupItemDto[] = [];
+  lookupsLoaded = false;
 
   ngOnInit(): void {
-    this.initForm(false); // Add mode
+    this.initForm(false);
+    this.loadLookups();
   }
 
   protected loadData(): void {
     // Not needed in add mode
+  }
+
+  private loadLookups(): void {
+    forkJoin({
+      publishers: this.lookupsApi.listPublishers(),
+      studios: this.lookupsApi.listDeveloperStudios(),
+      genres: this.lookupsApi.listGenres()
+    })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: ({ publishers, studios, genres }) => {
+          this.publishers = publishers;
+          this.studios = studios;
+          this.genres = genres;
+          this.lookupsLoaded = true;
+        },
+        error: (err) => {
+          console.error('Load product lookups error:', err);
+          this.toaster.error(this.translate.instant('PRODUCTS.DIALOGS.ERROR_LOAD_LOOKUPS'));
+          this.lookupsLoaded = true;
+        }
+      });
   }
 
   protected save(): void {
@@ -45,19 +83,23 @@ export class ProductsAddComponent
     const command: CreateProductCommand = {
       name: value.name.trim(),
       description: value.description.trim() || null,
+      releaseDate: toUtcDateIso(value.releaseDate),
+      publisherId: value.publisherId,
+      developerStudioId: value.developerStudioId,
       priceBam: value.priceBam ?? 0,
-      isPublished: value.isPublished
+      status: value.status,
+      availableLicenseCount: value.availableLicenseCount ?? 0,
+      isPublished: value.isPublished,
+      genreIds: value.genreIds ?? []
     };
 
     this.api.create(command).subscribe({
       next: ({ id }) => {
         this.stopLoading();
-        // the image is added on the edit page (upload needs the product id)
         this.toaster.success(this.translate.instant('PRODUCTS.DIALOGS.SUCCESS_CREATE_ADD_IMAGE'));
         this.router.navigate(['/admin/products', id, 'edit']);
       },
       error: (err) => {
-        // field errors go into mat-error, the general message into the error-banner; the form stays filled in
         this.stopLoading(applyServerErrors(this.form, err));
         console.error('Create product error:', err);
       }

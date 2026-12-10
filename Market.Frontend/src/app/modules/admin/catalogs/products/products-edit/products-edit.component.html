@@ -14,7 +14,7 @@
           <span>{{ errorMessage }}</span>
         </div>
 
-        <!-- Product Name (async validator: unique name, excludeId = this product) -->
+        <!-- Product Name -->
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>{{ 'PRODUCTS.FORM.NAME' | translate }}</mat-label>
           <input
@@ -23,7 +23,6 @@
             [placeholder]="'PRODUCTS.FORM.NAME_PLACEHOLDER' | translate"
             [maxlength]="formService.nameMaxLength"
           />
-          <!-- pending: the async validator is waiting for the server response -->
           @if (form.controls.name.pending) {
             <mat-spinner matSuffix diameter="20" class="pending-spinner"></mat-spinner>
           } @else {
@@ -53,19 +52,88 @@
           <mat-error><app-fit-field-error [control]="form.controls.description" /></mat-error>
         </mat-form-field>
 
-        <!-- Price (BAM) -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'PRODUCTS.FORM.RELEASE_DATE' | translate }}</mat-label>
+            <input matInput [matDatepicker]="releasePicker" formControlName="releaseDate" />
+            <mat-datepicker-toggle matIconSuffix [for]="releasePicker"></mat-datepicker-toggle>
+            <mat-datepicker #releasePicker></mat-datepicker>
+            <mat-error><app-fit-field-error [control]="form.controls.releaseDate" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'PRODUCTS.FORM.PRICE' | translate }}</mat-label>
+            <input
+              matInput
+              type="number"
+              formControlName="priceBam"
+              step="0.01"
+              [placeholder]="'PRODUCTS.FORM.PRICE_PLACEHOLDER' | translate"
+            />
+            <span matTextPrefix>BAM&nbsp;</span>
+            <mat-icon matSuffix>payments</mat-icon>
+            <mat-error><app-fit-field-error [control]="form.controls.priceBam" /></mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'PRODUCTS.FORM.PUBLISHER' | translate }}</mat-label>
+            <mat-select formControlName="publisherId">
+              <mat-option [value]="null">{{ 'PRODUCTS.FORM.NONE' | translate }}</mat-option>
+              @for (p of publishers; track p.id) {
+                <mat-option [value]="p.id">{{ p.name }}</mat-option>
+              }
+            </mat-select>
+            <mat-error><app-fit-field-error [control]="form.controls.publisherId" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'PRODUCTS.FORM.STUDIO' | translate }}</mat-label>
+            <mat-select formControlName="developerStudioId">
+              <mat-option [value]="null">{{ 'PRODUCTS.FORM.NONE' | translate }}</mat-option>
+              @for (s of studios; track s.id) {
+                <mat-option [value]="s.id">{{ s.name }}</mat-option>
+              }
+            </mat-select>
+            <mat-error><app-fit-field-error [control]="form.controls.developerStudioId" /></mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'PRODUCTS.FORM.STATUS' | translate }}</mat-label>
+            <mat-select formControlName="status">
+              @for (opt of formService.statusOptions; track opt.value) {
+                <mat-option [value]="opt.value">{{ opt.labelKey | translate }}</mat-option>
+              }
+            </mat-select>
+            <mat-error><app-fit-field-error [control]="form.controls.status" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'PRODUCTS.FORM.AVAILABLE_LICENSES' | translate }}</mat-label>
+            <input
+              matInput
+              type="number"
+              formControlName="availableLicenseCount"
+              step="1"
+              min="0"
+            />
+            <mat-icon matSuffix>vpn_key</mat-icon>
+            <mat-error><app-fit-field-error [control]="form.controls.availableLicenseCount" /></mat-error>
+          </mat-form-field>
+        </div>
+
         <mat-form-field appearance="outline" class="full-width">
-          <mat-label>{{ 'PRODUCTS.FORM.PRICE' | translate }}</mat-label>
-          <input
-            matInput
-            type="number"
-            formControlName="priceBam"
-            step="0.01"
-            [placeholder]="'PRODUCTS.FORM.PRICE_PLACEHOLDER' | translate"
-          />
-          <span matTextPrefix>BAM&nbsp;</span>
-          <mat-icon matSuffix>payments</mat-icon>
-          <mat-error><app-fit-field-error [control]="form.controls.priceBam" /></mat-error>
+          <mat-label>{{ 'PRODUCTS.FORM.GENRES' | translate }}</mat-label>
+          <mat-select formControlName="genreIds" multiple>
+            @for (g of genres; track g.id) {
+              <mat-option [value]="g.id">{{ g.name }}</mat-option>
+            }
+          </mat-select>
+          <mat-hint>{{ 'PRODUCTS.FORM.GENRES_HINT' | translate }}</mat-hint>
+          <mat-error><app-fit-field-error [control]="form.controls.genreIds" /></mat-error>
         </mat-form-field>
 
         <div class="checkbox-cell">
@@ -101,7 +169,7 @@
     </div>
   </div>
 
-  <!-- Image: separate from the form, saved immediately (upload / delete) -->
+  <!-- Cover image: separate from the form, saved immediately (upload / delete) -->
   @if (model) {
     <app-product-image [productId]="productId" [(imageUrl)]="imageUrl" />
   }

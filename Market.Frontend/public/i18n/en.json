@@ -290,7 +290,77 @@
   },
   "ADMIN_SETTINGS": {
     "TITLE": "Settings",
-    "EMPTY": "Application settings go here (e.g. company details, default currency, business rules). Personal data and password are on the “My profile” page."
+    "SUBTITLE": "Shared admin settings shell. Adel sections are stubs for now; Sales belongs to Elsedin.",
+    "STUB_BANNER": "Stub UI — values are not persisted to the server yet.",
+    "STUB_SAVED": "Settings kept locally for now (persistence comes later).",
+    "SAVE": "Save",
+    "NAV": {
+      "GENERAL": "General",
+      "CATALOG": "Catalog",
+      "APPROVAL": "Approval",
+      "ACQUISITION": "Acquisition",
+      "NOTIFICATIONS": "Notifications",
+      "DISPLAY": "Display",
+      "SALES": "Sales"
+    },
+    "GENERAL": {
+      "TITLE": "General",
+      "DESCRIPTION": "Language, timezone, and date format for the admin experience.",
+      "LANGUAGE": "Language",
+      "LANG_EN": "English",
+      "LANG_BS": "Bosnian",
+      "TIMEZONE": "Timezone",
+      "TZ_SARAJEVO": "Europe/Sarajevo",
+      "TZ_UTC": "UTC",
+      "TZ_BERLIN": "Europe/Berlin",
+      "DATE_FORMAT": "Date format",
+      "DATE_DMY": "dd.MM.yyyy",
+      "DATE_YMD": "yyyy-MM-dd",
+      "DATE_MDY": "MM/dd/yyyy"
+    },
+    "CATALOG": {
+      "TITLE": "Catalog",
+      "DESCRIPTION": "Defaults for the digital product catalog and product list.",
+      "PAGE_SIZE": "Default page size",
+      "SHOW_DRAFTS": "Show draft products in admin list",
+      "REQUIRE_COVER": "Require cover image before publish"
+    },
+    "APPROVAL": {
+      "TITLE": "Approval",
+      "DESCRIPTION": "Rules for publish and acquisition approval workflows.",
+      "REQUIRE_PUBLISH": "Require approval before publishing a product",
+      "REQUIRE_ACQUISITION": "Require approval for acquisition requests",
+      "AUTO_APPROVE_BELOW": "Auto-approve acquisitions below",
+      "AUTO_APPROVE_HINT": "Leave empty to disable auto-approve by amount."
+    },
+    "ACQUISITION": {
+      "TITLE": "Acquisition",
+      "DESCRIPTION": "Defaults for supplier intake and license batches.",
+      "LEAD_TIME": "Default lead time (days)",
+      "LEAD_TIME_HINT": "Expected days from request to license delivery.",
+      "MIN_BATCH": "Minimum license batch size",
+      "PARTIAL": "Allow partial fulfillment of requests"
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Notifications",
+      "DESCRIPTION": "Alerts for approvals, low licenses, and in-app messages.",
+      "EMAIL_APPROVAL": "Email when an item awaits approval",
+      "EMAIL_LICENSES": "Email when available licenses are low",
+      "LOW_THRESHOLD": "Low-license threshold",
+      "IN_APP": "Show in-app notification alerts"
+    },
+    "DISPLAY": {
+      "TITLE": "Display",
+      "DESCRIPTION": "Admin UI density and catalog presentation preferences.",
+      "COMPACT_TABLES": "Compact table rows",
+      "THUMBNAILS": "Show product thumbnails in lists",
+      "STICKY_HEADER": "Sticky admin page headers"
+    },
+    "SALES": {
+      "TITLE": "Sales",
+      "DESCRIPTION": "Orders, payments, and storefront sales settings — owned by Elsedin.",
+      "COMING_SOON": "Coming soon (Elsedin)"
+    }
   },
   "PRODUCTS": {
     "TITLE": "Products",
@@ -305,8 +375,16 @@
     "TABLE": {
       "NAME": "Name",
       "PRICE": "Price (BAM)",
+      "STATUS": "Status",
       "PUBLISHED": "Published",
       "ACTIONS": "Actions"
+    },
+    "STATUS": {
+      "DRAFT": "Draft",
+      "PENDING_APPROVAL": "Pending approval",
+      "PUBLISHED": "Published",
+      "SUSPENDED": "Suspended",
+      "WITHDRAWN": "Withdrawn"
     },
     "ACTIONS": {
       "EDIT_TOOLTIP": "Edit product",
@@ -325,6 +403,14 @@
       "NAME_PLACEHOLDER": "Enter product name",
       "DESCRIPTION": "Description",
       "DESCRIPTION_PLACEHOLDER": "Enter product description",
+      "RELEASE_DATE": "Release date",
+      "PUBLISHER": "Publisher",
+      "STUDIO": "Developer studio",
+      "NONE": "— None —",
+      "STATUS": "Status",
+      "AVAILABLE_LICENSES": "Available licenses",
+      "GENRES": "Genres",
+      "GENRES_HINT": "Select one or more genres (ProductGenres).",
       "PRICE": "Price (BAM)",
       "PRICE_PLACEHOLDER": "0.00",
       "CANCEL": "Cancel",
@@ -347,7 +433,8 @@
       "CONFIRM_CANCEL": "Do you want to cancel changes and go back?",
       "ERROR_LOAD": "The product was not found or could not be loaded.",
       "ERROR_LOAD_LIST": "Error loading products.",
-      "SUCCESS_CREATE_ADD_IMAGE": "The product was created. You can now add an image."
+      "ERROR_LOAD_LOOKUPS": "Could not load publishers, studios, or genres.",
+      "SUCCESS_CREATE_ADD_IMAGE": "The product was created. You can now add a cover image."
     },
     "IMAGE": {
       "TITLE": "Product image",
