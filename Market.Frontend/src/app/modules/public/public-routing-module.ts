@@ -24,8 +24,7 @@ const routes: Routes = [
         component: SearchProductsComponent
       },
       {
-        // seeded promotions (carried over from V15) point to /products?... → search.
-        // Query parameters stay (search ignores unknown ones); unknown routes are caught by '**' below.
+        // Legacy /products URLs redirect to catalog search.
         path: 'products',
         redirectTo: 'search'
       },

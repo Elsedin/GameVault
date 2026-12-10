@@ -3,19 +3,11 @@ import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {FormGroup} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {TranslateService} from '@ngx-translate/core';
-import {forkJoin} from 'rxjs';
 import {ProductForm, ProductFormService} from '../services/product-form.service';
 import {BaseFormComponent} from '../../../../../core/components/base-classes/base-form-component';
 import {GetProductByIdQueryDto, UpdateProductCommand} from '../../../../../api-services/products/products-api.models';
 import {ProductsApiService} from '../../../../../api-services/products/products-api.service';
-import {
-  ProductCategoriesApiService
-} from '../../../../../api-services/product-categories/product-categories-api.service';
 import {ToasterService} from '../../../../../core/services/toaster.service';
-import {
-  ListProductCategoriesQueryDto
-} from '../../../../../api-services/product-categories/product-categories-api.model';
-import {allItemsPaging} from '../../../../../core/models/paging/paging-utils';
 import {applyServerErrors} from '../../../../../core/forms/server-errors';
 
 
@@ -31,7 +23,6 @@ export class ProductsEditComponent
   implements OnInit {
 
   private api = inject(ProductsApiService);
-  private categoriesApi = inject(ProductCategoriesApiService);
   protected formService = inject(ProductFormService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -40,7 +31,6 @@ export class ProductsEditComponent
   private destroyRef = inject(DestroyRef);
 
   productId!: number;
-  categories: ListProductCategoriesQueryDto[] = [];
   /** the image is changed separately from the form (ProductImageComponent) */
   imageUrl: string | null = null;
 
@@ -52,18 +42,12 @@ export class ProductsEditComponent
   protected loadData(): void {
     this.startLoading();
 
-    // Load product and categories in parallel
-    forkJoin({
-      product: this.api.getById(this.productId),
-      // the dropdown needs ALL categories → allItemsPaging (the default paging is 10 per page)
-      categories: this.categoriesApi.list({ onlyEnabled: true, paging: allItemsPaging })
-    })
+    this.api.getById(this.productId)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: ({ product, categories }) => {
+        next: (product) => {
           this.model = product;
-          this.imageUrl = product.imageUrl;
-          this.categories = categories.items;
+          this.imageUrl = product.coverImagePath;
           this.form = this.formService.createProductForm(product);
           this.stopLoading();
         },
@@ -87,11 +71,8 @@ export class ProductsEditComponent
     const command: UpdateProductCommand = {
       name: value.name.trim(),
       description: value.description.trim() || null,
-      price: value.price ?? 0,
-      // the PUT requires both fields (without them, 400)
-      stockQuantity: value.stockQuantity ?? 0,
-      categoryId: value.categoryId ?? 0,
-      isEnabled: value.isEnabled
+      priceBam: value.priceBam ?? 0,
+      isPublished: value.isPublished
     };
 
     this.api.update(this.productId, command).subscribe({

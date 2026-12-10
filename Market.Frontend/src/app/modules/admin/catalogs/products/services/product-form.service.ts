@@ -2,17 +2,14 @@ import { Injectable, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import {GetProductByIdQueryDto} from '../../../../../api-services/products/products-api.models';
 import {ProductsApiService} from '../../../../../api-services/products/products-api.service';
-import {AppValidators} from '../../../../../core/forms/validators';
 import {uniqueProductNameValidator} from '../validators/unique-product-name.validator';
 
 /** Typed product form (the same shape for add and edit). */
 export interface ProductForm {
   name: FormControl<string>;
   description: FormControl<string>;
-  price: FormControl<number | null>;
-  stockQuantity: FormControl<number | null>;
-  categoryId: FormControl<number | null>;
-  isEnabled: FormControl<boolean>;
+  priceBam: FormControl<number | null>;
+  isPublished: FormControl<boolean>;
 }
 
 /**
@@ -48,20 +45,12 @@ export class ProductFormService {
         nonNullable: true,
         validators: [Validators.maxLength(this.descriptionMaxLength)]
       }),
-      price: new FormControl<number | null>(product?.price ?? null, [
+      priceBam: new FormControl<number | null>(product?.priceBam ?? null, [
         Validators.required,
         Validators.min(0.01),
         Validators.max(1000000)
       ]),
-      stockQuantity: new FormControl<number | null>(product?.stockQuantity ?? 0, [
-        Validators.required,
-        Validators.min(0),
-        AppValidators.integer
-      ]),
-      categoryId: new FormControl<number | null>(product?.categoryId ?? null, [
-        Validators.required
-      ]),
-      isEnabled: new FormControl(product?.isEnabled ?? true, { nonNullable: true })
+      isPublished: new FormControl(product?.isPublished ?? true, { nonNullable: true })
     });
   }
 }

@@ -24,7 +24,7 @@ export class ProductsApiService {
 
   /**
    * GET /Products
-   * List products with optional query parameters (search, categoryId, paging).
+   * List products with optional query parameters (search, genreId, paging).
    */
   list(request?: ListProductsRequest): Observable<ListProductsResponse> {
     const params = request ? buildHttpParams(request as any) : undefined;

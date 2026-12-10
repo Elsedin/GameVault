@@ -233,7 +233,6 @@
     },
     "MENU": {
       "CATALOG": "CATALOG",
-      "CATEGORIES": "Product Categories",
       "PRODUCTS": "Products",
       "ORDERS_SECTION": "ORDERS",
       "ORDERS": "Orders Overview",
@@ -241,64 +240,12 @@
       "SETTINGS": "Settings",
       "MY_PROFILE": "My profile",
       "LOGOUT": "Logout",
-      "PROMOTIONS": "Promotions",
       "EXCHANGE_RATES": "Exchange rates"
     }
   },
   "ADMIN_SETTINGS": {
     "TITLE": "Settings",
     "EMPTY": "Application settings go here (e.g. company details, default currency, business rules). Personal data and password are on the “My profile” page."
-  },
-  "PRODUCT_CATEGORIES": {
-    "TITLE": "Product Categories",
-    "SUBTITLE": "Manage product categories",
-    "SEARCH_PLACEHOLDER": "Search categories",
-    "SEARCH_INPUT_PLACEHOLDER": "Enter category name...",
-    "ONLY_ENABLED": "Only Active",
-    "NEW_CATEGORY": "New Category",
-    "ADD_NEW": "Add Category",
-    "LOADING": "Loading categories...",
-    "NO_DATA": "No categories to display",
-    "NO_DATA_FILTER": "No results found for search",
-    "TABLE": {
-      "NAME": "Name",
-      "STATUS": "Status",
-      "ENABLED": "Active",
-      "DISABLED": "Inactive",
-      "ACTIONS": "Actions"
-    },
-    "ACTIONS": {
-      "EDIT_TOOLTIP": "Edit category",
-      "DELETE_TOOLTIP": "Delete category"
-    },
-    "FORM": {
-      "NAME": "Category Name",
-      "NAME_PLACEHOLDER": "Enter category name",
-      "LOADING": "Loading...",
-      "CANCEL": "Cancel",
-      "SAVE": "Save",
-      "UPDATE": "Update",
-      "CREATE_TITLE": "New category",
-      "EDIT_TITLE": "Edit category",
-      "IS_ENABLED": "Active (visible to customers)"
-    },
-    "DIALOGS": {
-      "DELETE_TITLE": "Delete Category",
-      "DELETE_MESSAGE": "Are you sure you want to delete category \"{{name}}\"? This will also delete all products in this category.",
-      "CONFIRM_ENABLE": "Are you sure you want to enable category \"{{name}}\"?",
-      "CONFIRM_DISABLE": "Are you sure you want to disable category \"{{name}}\"?",
-      "SUCCESS_CREATE": "Category created successfully.",
-      "SUCCESS_UPDATE": "Category updated successfully.",
-      "SUCCESS_DELETE": "Category deleted successfully.",
-      "SUCCESS_ENABLE": "Category \"{{name}}\" has been enabled successfully.",
-      "SUCCESS_DISABLE": "Category \"{{name}}\" has been disabled successfully.",
-      "ERROR_CREATE": "Error creating category.",
-      "ERROR_UPDATE": "Error updating category.",
-      "ERROR_DELETE": "Error deleting category.",
-      "ERROR_TOGGLE": "Error changing status of category \"{{name}}\".",
-      "ERROR_LOAD": "Error loading the category.",
-      "ERROR_LOAD_LIST": "Error loading categories."
-    }
   },
   "PRODUCTS": {
     "TITLE": "Products",
@@ -312,10 +259,8 @@
     "NO_DATA_FILTER": "No results found for search",
     "TABLE": {
       "NAME": "Name",
-      "CATEGORY": "Category",
-      "PRICE": "Price (KM)",
-      "STOCK": "Stock",
-      "ACTIVE": "Active",
+      "PRICE": "Price (BAM)",
+      "PUBLISHED": "Published",
       "ACTIONS": "Actions"
     },
     "ACTIONS": {
@@ -335,15 +280,12 @@
       "NAME_PLACEHOLDER": "Enter product name",
       "DESCRIPTION": "Description",
       "DESCRIPTION_PLACEHOLDER": "Enter product description",
-      "PRICE": "Price",
+      "PRICE": "Price (BAM)",
       "PRICE_PLACEHOLDER": "0.00",
-      "CATEGORY": "Category",
-      "STOCK": "Stock",
-      "STOCK_PLACEHOLDER": "0",
       "CANCEL": "Cancel",
       "SAVE": "Save",
       "UPDATE": "Update",
-      "IS_ENABLED": "Active (visible to customers)",
+      "IS_PUBLISHED": "Published (visible in catalog)",
       "NAME_CHECKING": "Checking name...",
       "NAME_TAKEN": "A product with this name already exists."
     },
@@ -360,7 +302,6 @@
       "CONFIRM_CANCEL": "Do you want to cancel changes and go back?",
       "ERROR_LOAD": "The product was not found or could not be loaded.",
       "ERROR_LOAD_LIST": "Error loading products.",
-      "ERROR_LOAD_CATEGORIES": "Error loading categories.",
       "SUCCESS_CREATE_ADD_IMAGE": "The product was created. You can now add an image."
     },
     "IMAGE": {
@@ -377,33 +318,6 @@
       "DELETED": "The image was deleted.",
       "DELETE_TITLE": "Delete image",
       "DELETE_MESSAGE": "Are you sure you want to delete the product image?"
-    }
-  },
-  "PROMOTIONS": {
-    "TITLE": "Promotions",
-    "SEARCH": "Search by title",
-    "FILTER_ACTIVE": "Status",
-    "ACTIVE": "Active",
-    "INACTIVE": "Inactive",
-    "NEW": "New promotion",
-    "PERIOD": "Period",
-    "NO_DATA": "No promotions to display",
-    "ADD_TITLE": "New promotion",
-    "EDIT_TITLE": "Edit promotion",
-    "SAVED": "The promotion was saved.",
-    "DELETED": "The promotion was deleted.",
-    "FORM": {
-      "TITLE": "Title",
-      "IMAGE_URL": "Image URL",
-      "IMAGE_URL_HINT": "Absolute image address (https://...)",
-      "TARGET_URL": "Target (optional)",
-      "TARGET_URL_HINT": "App route (/search?categoryId=1) or an https:// address",
-      "STARTS_AT": "Start",
-      "ENDS_AT": "End",
-      "DATE_OPTIONAL": "Empty = no limit",
-      "SORT_ORDER": "Sort order",
-      "SORT_ORDER_HINT": "Lower numbers are shown first",
-      "IS_ACTIVE": "Active (shown on the home page)"
     }
   },
   "ORDERS": {

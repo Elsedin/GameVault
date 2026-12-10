@@ -7,7 +7,7 @@ import { BasePagedQuery } from '../../core/models/paging/base-paged-query';
  * Query parameters for GET /Products
  * Corresponds to: ListProductsQuery.cs
  *
- * Anonymous users and customers receive only enabled products in enabled categories;
+ * Anonymous users and customers receive only published products;
  * the admin sees everything.
  */
 export class ListProductsRequest extends BasePagedQuery {
@@ -25,7 +25,7 @@ export interface ListProductsQueryDto {
   id: number;
   name: string;
   description?: string | null;
-  /** price in KM (base currency) */
+  /** price in BAM (base currency) */
   priceBam: number;
   isPublished: boolean;
   status: number;
@@ -41,13 +41,11 @@ export interface GetProductByIdQueryDto {
   id: number;
   name: string;
   description?: string | null;
-  price: number;
-  stockQuantity: number;
-  categoryName: string;
-  categoryId: number;
-  isEnabled: boolean;
+  priceBam: number;
+  isPublished: boolean;
+  status: number;
   /** relative path or null */
-  imageUrl: string | null;
+  coverImagePath: string | null;
 }
 
 /**
@@ -90,11 +88,8 @@ export interface UploadProductImageResponse {
 export interface CreateProductCommand {
   name: string;
   description?: string | null;
-  price: number;
-  /** integer ≥ 0 */
-  stockQuantity: number;
-  categoryId: number;
-  isEnabled: boolean;
+  priceBam: number;
+  isPublished: boolean;
 }
 
 /**
@@ -104,9 +99,6 @@ export interface CreateProductCommand {
 export interface UpdateProductCommand {
   name: string;
   description?: string | null;
-  price: number;
-  /** integer ≥ 0 */
-  stockQuantity: number;
-  categoryId: number;
-  isEnabled: boolean;
+  priceBam: number;
+  isPublished: boolean;
 }

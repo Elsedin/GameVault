@@ -233,7 +233,6 @@
     },
     "MENU": {
       "CATALOG": "KATALOG",
-      "CATEGORIES": "Kategorije Proizvoda",
       "PRODUCTS": "Proizvodi",
       "ORDERS_SECTION": "NARUDŽBE",
       "ORDERS": "Pregled Narudžbi",
@@ -241,64 +240,12 @@
       "SETTINGS": "Postavke",
       "MY_PROFILE": "Moj profil",
       "LOGOUT": "Odjava",
-      "PROMOTIONS": "Promocije",
       "EXCHANGE_RATES": "Kursna lista"
     }
   },
   "ADMIN_SETTINGS": {
     "TITLE": "Postavke",
     "EMPTY": "Ovdje dolaze postavke aplikacije (npr. podaci o firmi, podrazumijevana valuta, pravila poslovanja). Lični podaci i lozinka su na stranici „Moj profil”."
-  },
-  "PRODUCT_CATEGORIES": {
-    "TITLE": "Kategorije Proizvoda",
-    "SUBTITLE": "Upravljanje kategorijama proizvoda",
-    "SEARCH_PLACEHOLDER": "Pretraži kategorije",
-    "SEARCH_INPUT_PLACEHOLDER": "Unesite naziv kategorije...",
-    "ONLY_ENABLED": "Samo Aktivne",
-    "NEW_CATEGORY": "Nova Kategorija",
-    "ADD_NEW": "Dodaj Kategoriju",
-    "LOADING": "Učitavanje kategorija...",
-    "NO_DATA": "Nema kategorija za prikaz",
-    "NO_DATA_FILTER": "Nema rezultata za pretragu",
-    "TABLE": {
-      "NAME": "Naziv",
-      "STATUS": "Status",
-      "ENABLED": "Aktivna",
-      "DISABLED": "Neaktivna",
-      "ACTIONS": "Akcije"
-    },
-    "ACTIONS": {
-      "EDIT_TOOLTIP": "Uredi kategoriju",
-      "DELETE_TOOLTIP": "Obriši kategoriju"
-    },
-    "FORM": {
-      "NAME": "Naziv Kategorije",
-      "NAME_PLACEHOLDER": "Unesite naziv kategorije",
-      "LOADING": "Učitavanje...",
-      "CANCEL": "Otkaži",
-      "SAVE": "Sačuvaj",
-      "UPDATE": "Ažuriraj",
-      "CREATE_TITLE": "Nova kategorija",
-      "EDIT_TITLE": "Uredi kategoriju",
-      "IS_ENABLED": "Aktivna (vidljiva kupcima)"
-    },
-    "DIALOGS": {
-      "DELETE_TITLE": "Brisanje Kategorije",
-      "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati kategoriju \"{{name}}\"? Ovo će također obrisati sve proizvode u ovoj kategoriji.",
-      "CONFIRM_ENABLE": "Da li ste sigurni da želite aktivirati kategoriju \"{{name}}\"?",
-      "CONFIRM_DISABLE": "Da li ste sigurni da želite deaktivirati kategoriju \"{{name}}\"?",
-      "SUCCESS_CREATE": "Kategorija uspješno kreirana.",
-      "SUCCESS_UPDATE": "Kategorija uspješno ažurirana.",
-      "SUCCESS_DELETE": "Kategorija uspješno obrisana.",
-      "SUCCESS_ENABLE": "Kategorija \"{{name}}\" je uspješno aktivirana.",
-      "SUCCESS_DISABLE": "Kategorija \"{{name}}\" je uspješno deaktivirana.",
-      "ERROR_CREATE": "Greška pri kreiranju kategorije.",
-      "ERROR_UPDATE": "Greška pri ažuriranju kategorije.",
-      "ERROR_DELETE": "Greška pri brisanju kategorije.",
-      "ERROR_TOGGLE": "Greška pri promjeni statusa kategorije \"{{name}}\".",
-      "ERROR_LOAD": "Greška pri učitavanju kategorije.",
-      "ERROR_LOAD_LIST": "Greška pri učitavanju kategorija."
-    }
   },
   "PRODUCTS": {
     "TITLE": "Proizvodi",
@@ -312,10 +259,8 @@
     "NO_DATA_FILTER": "Nema rezultata za pretragu",
     "TABLE": {
       "NAME": "Naziv",
-      "CATEGORY": "Kategorija",
-      "PRICE": "Cijena (KM)",
-      "STOCK": "Zaliha",
-      "ACTIVE": "Aktivan",
+      "PRICE": "Cijena (BAM)",
+      "PUBLISHED": "Objavljeno",
       "ACTIONS": "Akcije"
     },
     "ACTIONS": {
@@ -335,15 +280,12 @@
       "NAME_PLACEHOLDER": "Unesite naziv proizvoda",
       "DESCRIPTION": "Opis",
       "DESCRIPTION_PLACEHOLDER": "Unesite opis proizvoda",
-      "PRICE": "Cijena",
+      "PRICE": "Cijena (BAM)",
       "PRICE_PLACEHOLDER": "0.00",
-      "CATEGORY": "Kategorija",
-      "STOCK": "Zaliha",
-      "STOCK_PLACEHOLDER": "0",
       "CANCEL": "Otkaži",
       "SAVE": "Sačuvaj",
       "UPDATE": "Ažuriraj",
-      "IS_ENABLED": "Aktivan (vidljiv kupcima)",
+      "IS_PUBLISHED": "Objavljeno (vidljivo u katalogu)",
       "NAME_CHECKING": "Provjera naziva...",
       "NAME_TAKEN": "Proizvod sa ovim nazivom već postoji."
     },
@@ -360,7 +302,6 @@
       "CONFIRM_CANCEL": "Da li želite otkazati izmjene i vratiti se nazad?",
       "ERROR_LOAD": "Proizvod nije pronađen ili se ne može učitati.",
       "ERROR_LOAD_LIST": "Greška pri učitavanju proizvoda.",
-      "ERROR_LOAD_CATEGORIES": "Greška pri učitavanju kategorija.",
       "SUCCESS_CREATE_ADD_IMAGE": "Proizvod je kreiran. Sada mu možete dodati sliku."
     },
     "IMAGE": {
@@ -377,33 +318,6 @@
       "DELETED": "Slika je obrisana.",
       "DELETE_TITLE": "Brisanje slike",
       "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati sliku proizvoda?"
-    }
-  },
-  "PROMOTIONS": {
-    "TITLE": "Promocije",
-    "SEARCH": "Pretraži po naslovu",
-    "FILTER_ACTIVE": "Status",
-    "ACTIVE": "Aktivne",
-    "INACTIVE": "Neaktivne",
-    "NEW": "Nova promocija",
-    "PERIOD": "Period",
-    "NO_DATA": "Nema promocija za prikaz",
-    "ADD_TITLE": "Nova promocija",
-    "EDIT_TITLE": "Uredi promociju",
-    "SAVED": "Promocija je sačuvana.",
-    "DELETED": "Promocija je obrisana.",
-    "FORM": {
-      "TITLE": "Naslov",
-      "IMAGE_URL": "URL slike",
-      "IMAGE_URL_HINT": "Apsolutna adresa slike (https://...)",
-      "TARGET_URL": "Odredište (opciono)",
-      "TARGET_URL_HINT": "Ruta aplikacije (/search?categoryId=1) ili https:// adresa",
-      "STARTS_AT": "Početak",
-      "ENDS_AT": "Kraj",
-      "DATE_OPTIONAL": "Prazno = bez ograničenja",
-      "SORT_ORDER": "Redoslijed",
-      "SORT_ORDER_HINT": "Manji broj se prikazuje prije",
-      "IS_ACTIVE": "Aktivna (prikazuje se na početnoj stranici)"
     }
   },
   "ORDERS": {

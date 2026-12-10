@@ -143,7 +143,6 @@ export interface GetByIdOrderQueryDtoUser {
 export interface GetByIdOrderQueryDtoItemProduct {
   productId: number;
   productName: string | null;
-  productCategoryName: string | null;
 }
 
 /**

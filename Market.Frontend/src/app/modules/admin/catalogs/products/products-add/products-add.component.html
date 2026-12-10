@@ -19,7 +19,7 @@
         <p>{{ 'PRODUCTS.ADD.SAVING' | translate }}</p>
       </div>
 
-      <!-- Product Name (async validator: jedinstven naziv) -->
+      <!-- Product Name (async validator: unique name) -->
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>{{ 'PRODUCTS.FORM.NAME' | translate }}</mat-label>
         <input
@@ -58,57 +58,25 @@
         <mat-error><app-fit-field-error [control]="form.controls.description" /></mat-error>
       </mat-form-field>
 
-      <!-- Price and Category Row -->
-      <div class="form-row">
-        <!-- Price -->
-        <mat-form-field appearance="outline" class="half-width">
-          <mat-label>{{ 'PRODUCTS.FORM.PRICE' | translate }}</mat-label>
-          <input
-            matInput
-            type="number"
-            formControlName="price"
-            step="0.01"
-            [placeholder]="'PRODUCTS.FORM.PRICE_PLACEHOLDER' | translate"
-          />
-          <span matTextPrefix>KM&nbsp;</span>
-          <mat-icon matSuffix>payments</mat-icon>
-          <mat-error><app-fit-field-error [control]="form.controls.price" /></mat-error>
-        </mat-form-field>
+      <!-- Price (BAM) -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'PRODUCTS.FORM.PRICE' | translate }}</mat-label>
+        <input
+          matInput
+          type="number"
+          formControlName="priceBam"
+          step="0.01"
+          [placeholder]="'PRODUCTS.FORM.PRICE_PLACEHOLDER' | translate"
+        />
+        <span matTextPrefix>BAM&nbsp;</span>
+        <mat-icon matSuffix>payments</mat-icon>
+        <mat-error><app-fit-field-error [control]="form.controls.priceBam" /></mat-error>
+      </mat-form-field>
 
-        <!-- Category -->
-        <mat-form-field appearance="outline" class="half-width">
-          <mat-label>{{ 'PRODUCTS.FORM.CATEGORY' | translate }}</mat-label>
-          <mat-select formControlName="categoryId">
-            <mat-option *ngFor="let category of categories" [value]="category.id">
-              {{ category.name }}
-            </mat-option>
-          </mat-select>
-          <mat-icon matSuffix>category</mat-icon>
-          <mat-error><app-fit-field-error [control]="form.controls.categoryId" /></mat-error>
-        </mat-form-field>
-      </div>
-
-      <!-- Stock and Enabled Row -->
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="half-width">
-          <mat-label>{{ 'PRODUCTS.FORM.STOCK' | translate }}</mat-label>
-          <input
-            matInput
-            type="number"
-            formControlName="stockQuantity"
-            min="0"
-            step="1"
-            [placeholder]="'PRODUCTS.FORM.STOCK_PLACEHOLDER' | translate"
-          />
-          <mat-icon matSuffix>warehouse</mat-icon>
-          <mat-error><app-fit-field-error [control]="form.controls.stockQuantity" /></mat-error>
-        </mat-form-field>
-
-        <div class="half-width checkbox-cell">
-          <mat-checkbox formControlName="isEnabled">
-            {{ 'PRODUCTS.FORM.IS_ENABLED' | translate }}
-          </mat-checkbox>
-        </div>
+      <div class="checkbox-cell">
+        <mat-checkbox formControlName="isPublished">
+          {{ 'PRODUCTS.FORM.IS_PUBLISHED' | translate }}
+        </mat-checkbox>
       </div>
 
       <!-- Actions -->

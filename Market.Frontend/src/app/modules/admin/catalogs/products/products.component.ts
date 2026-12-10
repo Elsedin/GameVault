@@ -32,10 +32,8 @@ export class ProductsComponent
   displayedColumns: string[] = [
     'image',
     'name',
-    'categoryName',
-    'price',
-    'stockQuantity',
-    'isEnabled',
+    'priceBam',
+    'isPublished',
     'actions'
   ];
 
