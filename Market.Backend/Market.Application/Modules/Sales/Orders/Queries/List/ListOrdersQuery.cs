@@ -8,7 +8,7 @@ public sealed class ListOrdersQuery : BasePagedQuery<ListOrdersQueryDto>
     public string? Search { get; init; }
 
     /// <summary>
-    /// Only orders in this status, e.g. <c>?status=2</c> for <see cref="OrderStatusType.Confirmed"/>. (optional)
+    /// Only orders in this status, e.g. <c>?status=2</c> for <see cref="OrderStatusType.PendingPayment"/>. (optional)
     /// </summary>
     public OrderStatusType? Status { get; init; }
 }

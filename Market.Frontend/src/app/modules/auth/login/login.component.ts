@@ -24,8 +24,8 @@ export class LoginComponent extends BaseComponent {
   private currentUser = inject(CurrentUserService);
   hidePassword = true;
 
-  // Seedani admin (Market.API DynamicDataSeeder) popunjen je samo u development buildu,
-  // radi bržeg testiranja. U production/testing buildu polja su prazna.
+  // The seeded admin (Market.API DynamicDataSeeder) is filled in only in the development build,
+  // for faster testing. In the production/testing build the fields are empty.
   form = this.fb.group({
     email: [environment.production ? '' : 'admin@market.local', [Validators.required, Validators.email]],
     password: [environment.production ? '' : 'Admin123!', [Validators.required]],
@@ -45,8 +45,8 @@ export class LoginComponent extends BaseComponent {
     this.auth.login(payload).subscribe({
       next: () => {
         this.stopLoading();
-        // ?returnUrl=... postavlja guard (myAuthGuard). Vjerujemo mu samo ako je putanja
-        // unutar aplikacije; inače korisnik ide na svoju početnu stranicu.
+        // ?returnUrl=... is set by the guard (myAuthGuard). We trust it only if the path is
+        // inside the app; otherwise the user goes to their home page.
         const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
         if (isSafeReturnUrl(returnUrl)) {
           this.router.navigateByUrl(returnUrl);
@@ -55,8 +55,8 @@ export class LoginComponent extends BaseComponent {
         }
       },
       error: (err: HttpErrorResponse) => {
-        // 401 → poruka sa backenda ("Pogrešan email ili lozinka."),
-        // ostalo (npr. server nije dostupan) → opšta poruka po statusu
+        // 401 → message from the backend ("Pogrešan email ili lozinka."),
+        // anything else (e.g. the server is unavailable) → a general message by status
         this.stopLoading(getErrorMessage(err));
         if (err.status !== 401) {
           console.error('Login error:', err);

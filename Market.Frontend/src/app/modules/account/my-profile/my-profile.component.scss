@@ -1,5 +1,5 @@
-// Stranica se prikazuje u admin layoutu (/admin/profile) i u klijentskom (/client/profile),
-// pa ima neutralan izgled: naslov + dvije Material kartice, bez stilova jednog od ta dva dijela.
+// The page is shown in the admin layout (/admin/profile) and the client layout (/client/profile),
+// so it has a neutral look: a title + two Material cards, without styles from either of those areas.
 
 $primary-blue: #4a90e2;
 $text-light: #666666;
@@ -26,7 +26,7 @@ $text-light: #666666;
   }
 }
 
-// profil i lozinka jedno do drugog, na užem ekranu jedno ispod drugog
+// profile and password side by side; on a narrower screen, one below the other
 .cards {
   display: grid;
   grid-template-columns: 3fr 2fr;

@@ -24,7 +24,7 @@ export class ProductsApiService {
 
   /**
    * GET /Products
-   * List products with optional query parameters (search, categoryId, paging).
+   * List products with optional query parameters (search, genreId, paging).
    */
   list(request?: ListProductsRequest): Observable<ListProductsResponse> {
     const params = request ? buildHttpParams(request as any) : undefined;
@@ -44,8 +44,8 @@ export class ProductsApiService {
 
   /**
    * GET /Products/name-available?name=&excludeId= (Admin)
-   * Da li je naziv slobodan (bez obzira na velika/mala slova). Koristi ga async validator
-   * forme; create/update na serveru i dalje sami provjeravaju jedinstvenost.
+   * Whether the name is available (case-insensitive). Used by the form's async validator;
+   * create/update on the server still check uniqueness themselves.
    */
   checkNameAvailable(request: CheckProductNameRequest): Observable<CheckProductNameResponse> {
     const params = buildHttpParams(request as any);
@@ -78,9 +78,9 @@ export class ProductsApiService {
   }
 
   /**
-   * POST /Products/{id}/image (Admin), multipart/form-data, polje "file".
-   * Content-Type (sa "boundary") postavlja browser sam kad je tijelo FormData – ne zadaj ga ručno.
-   * Stara slika se na serveru briše.
+   * POST /Products/{id}/image (Admin), multipart/form-data, field "file".
+   * The browser sets Content-Type (including the "boundary") itself when the body is FormData – do not set it manually.
+   * The old image is deleted on the server.
    */
   uploadImage(id: number, file: File): Observable<UploadProductImageResponse> {
     const formData = new FormData();

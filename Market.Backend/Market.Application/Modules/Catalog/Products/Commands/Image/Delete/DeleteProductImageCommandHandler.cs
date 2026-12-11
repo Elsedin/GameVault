@@ -12,11 +12,11 @@ public sealed class DeleteProductImageCommandHandler(IAppDbContext ctx, IFileSto
             throw new MarketNotFoundException($"Proizvod (ID={request.Id}) nije pronađen.");
 
         // Idempotent — a product without an image stays as it is.
-        if (product.ImageUrl is null)
+        if (product.CoverImagePath is null)
             return Unit.Value;
 
-        var oldImageUrl = product.ImageUrl;
-        product.ImageUrl = null;
+        var oldImageUrl = product.CoverImagePath;
+        product.CoverImagePath = null;
         await ctx.SaveChangesAsync(ct);
 
         // The file is deleted only after the database no longer points to it.

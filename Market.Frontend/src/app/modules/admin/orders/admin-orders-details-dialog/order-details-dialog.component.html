@@ -71,7 +71,7 @@
             <span class="info-label">{{ 'ORDERS.DETAILS.CUSTOMER_NAME' | translate }}</span>
             <span class="info-value">{{ getCustomerName() }}</span>
           </div>
-          <!-- adresa i grad iz profila kupca; null = kupac ih nije unio -->
+          <!-- address and city from the customer profile; null = the customer did not enter them -->
           <div class="info-item">
             <span class="info-label">{{ 'ORDERS.DETAILS.ADDRESS' | translate }}</span>
             <span class="info-value">{{ order.user.userAddress || '–' }}</span>
@@ -111,7 +111,7 @@
             <td class="text-right discount-cell">
               <span *ngIf="item.discountAmount && item.discountAmount > 0">
                 -{{ item.discountAmount | currency:'BAM':'symbol':'1.2-2' }}
-                <!-- discountPercent je udio (0.05), percent pipe ga prikaže kao "5 %" -->
+                <!-- discountPercent is a fraction (0.05); the percent pipe shows it as "5 %" -->
                 <span class="discount-percent" *ngIf="item.discountPercent">({{ item.discountPercent | percent: '1.0-2' }})</span>
               </span>
               <span *ngIf="!item.discountAmount || item.discountAmount === 0">-</span>

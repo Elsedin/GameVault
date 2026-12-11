@@ -3,9 +3,9 @@ import { CartService } from '../../../../core/services/cart/cart.service';
 import { CART_MAX_QUANTITY, CartItem } from '../../../../core/services/cart/cart.models';
 
 /**
- * Lista stavki korpe sa izmjenom količine i uklanjanjem.
- * Koriste je stranica korpe (/cart) i prvi korak checkouta (/checkout).
- * Stanje je u CartService (signal), pa obje stranice uvijek prikazuju istu korpu.
+ * Cart line list with quantity changes and removal.
+ * Used by the cart page (/cart) and the first checkout step (/checkout).
+ * State lives in CartService (a signal), so both pages always show the same cart.
  */
 @Component({
   selector: 'app-cart-items',
@@ -25,14 +25,14 @@ export class CartItemsComponent {
     this.cart.setQuantity(item.productId, item.quantity - 1);
   }
 
-  /** Upisana količina; servis je ograniči na 1..999. */
+  /** Typed quantity; the service limits it to 1..999. */
   onQuantityChange(item: CartItem, input: HTMLInputElement): void {
-    const quantity = input.valueAsNumber; // NaN za prazno polje
+    const quantity = input.valueAsNumber; // NaN for an empty field
     if (Number.isFinite(quantity)) {
       this.cart.setQuantity(item.productId, quantity);
     }
-    // nevažeći unos (prazno, 0, 5000) → polje prikazuje stvarnu količinu iz korpe.
-    // Ručno, jer [value] se ne osvježi kad je količina u korpi ostala ista kao prije.
+    // invalid input (empty, 0, 5000) → the field shows the real quantity from the cart.
+    // Done manually, because [value] does not refresh when the cart quantity stayed the same as before.
     const current = this.cart.items().find((i) => i.productId === item.productId);
     input.value = String(current?.quantity ?? item.quantity);
   }

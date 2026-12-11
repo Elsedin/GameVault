@@ -2,8 +2,8 @@
  * Pagination parameters for API requests.
  * Corresponds to: PageRequest.cs (backend: page >= 1, pageSize 1..1000)
  *
- * Default je 10 zapisa po stranici (mora biti jedna od opcija u fit-paginator-bar).
- * Za dropdown koji treba sve zapise koristi allItemsPaging iz paging-utils.ts.
+ * The default is 10 records per page (it must be one of the options in fit-paginator-bar).
+ * For a dropdown that needs every record, use allItemsPaging from paging-utils.ts.
  */
 export class PageRequest {
   page: number;

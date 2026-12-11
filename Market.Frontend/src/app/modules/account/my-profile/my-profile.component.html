@@ -20,7 +20,7 @@
     </mat-card>
   } @else {
     <div class="cards">
-      <!-- (a) PROFIL: BaseFormComponent (form, onSubmit → save) -->
+      <!-- (a) PROFILE: BaseFormComponent (form, onSubmit → save) -->
       <mat-card appearance="outlined">
         <mat-card-header>
           <mat-icon mat-card-avatar class="card-icon">badge</mat-icon>
@@ -37,7 +37,7 @@
           }
 
           <form [formGroup]="form" (ngSubmit)="onSubmit()" class="account-form">
-            <!-- email nije dio forme: samo se prikazuje (PUT /api/auth/me ga ne mijenja) -->
+            <!-- email is not part of the form: display only (PUT /api/auth/me does not change it) -->
             <mat-form-field appearance="outline" class="full">
               <mat-label>{{ 'ACCOUNT.FIELDS.EMAIL' | translate }}</mat-label>
               <input matInput [value]="model.email" readonly />
@@ -84,7 +84,7 @@
         </mat-card-content>
       </mat-card>
 
-      <!-- (b) PROMJENA LOZINKE: vlastita forma; #passwordFormDirective za resetForm() poslije uspjeha -->
+      <!-- (b) PASSWORD CHANGE: its own form; #passwordFormDirective for resetForm() after success -->
       <mat-card appearance="outlined">
         <mat-card-header>
           <mat-icon mat-card-avatar class="card-icon">lock_reset</mat-icon>
@@ -120,7 +120,7 @@
             <mat-form-field appearance="outline">
               <mat-label>{{ 'ACCOUNT.FIELDS.NEW_PASSWORD' | translate }}</mat-label>
               <input matInput formControlName="newPassword" type="password" autocomplete="new-password" />
-              <!-- isto pravilo kao na backendu (AppValidators.password) -->
+              <!-- same rule as on the backend (AppValidators.password) -->
               <mat-hint>{{ 'ACCOUNT.FIELDS.PASSWORD_HINT' | translate: { min: passwordMinLength } }}</mat-hint>
               <mat-error><app-fit-field-error [control]="passwordForm.controls.newPassword" /></mat-error>
             </mat-form-field>
@@ -135,7 +135,7 @@
                 [errorStateMatcher]="passwordMatcher"
               />
               <mat-error>
-                <!-- greška polja (required) ima prednost; inače greška grupe -->
+                <!-- a field error (required) takes priority; otherwise the group error -->
                 @if (passwordForm.controls.confirmPassword.invalid) {
                   <app-fit-field-error [control]="passwordForm.controls.confirmPassword" />
                 } @else if (passwordForm.hasError('passwordMismatch')) {

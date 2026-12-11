@@ -1,12 +1,12 @@
 /**
- * returnUrl: stranica na koju se korisnik vraća nakon prijave (/auth/login?returnUrl=/checkout).
+ * returnUrl: the page the user returns to after sign-in (/auth/login?returnUrl=/checkout).
  *
- * returnUrl dolazi iz adrese, a adresu može napisati bilo ko (link u mailu, poruci...).
- * Zato poslije prijave idemo SAMO na putanju unutar aplikacije – inače bi se neko mogao
- * "vratiti" na tuđi sajt koji izgleda kao naš (open redirect).
+ * returnUrl comes from the address, and anyone can write that address (a link in an email, a message...).
+ * So after sign-in we go ONLY to a path inside the app – otherwise someone could
+ * "return" to someone else's site that looks like ours (open redirect).
  *
- * Dozvoljeno:  "/checkout", "/admin/orders?status=1"
- * Odbijeno:    "https://evil.com", "//evil.com", "/\evil.com", "javascript:...", "/auth/..."
+ * Allowed:     "/checkout", "/admin/orders?status=1"
+ * Rejected:    "https://evil.com", "//evil.com", "/\evil.com", "javascript:...", "/auth/..."
  */
 export function isSafeReturnUrl(url: string | null | undefined): url is string {
   if (!url) {
@@ -15,9 +15,9 @@ export function isSafeReturnUrl(url: string | null | undefined): url is string {
   return (
     url.startsWith('/') &&
     !url.startsWith('//') &&
-    // browser "\" tretira kao "/" → "/\evil.com" je isto što i "//evil.com"
+    // the browser treats "\" as "/" → "/\evil.com" is the same as "//evil.com"
     !url.includes('\\') &&
-    // povratak na login/logout nema smisla (i mogao bi napraviti petlju)
+    // returning to login/logout makes no sense (and could create a loop)
     !url.startsWith('/auth')
   );
 }

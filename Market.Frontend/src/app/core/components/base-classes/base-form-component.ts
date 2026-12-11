@@ -12,10 +12,10 @@ import { BaseComponent } from './base-component';
  * 3. Implement save() for submit logic
  * 4. Call initForm(isEdit) in ngOnInit
  *
- * TForm (opciono) je tip forme – tipizirana forma daje tipove i u save():
+ * TForm (optional) is the form type – a typed form gives types in save() as well:
  *   export class PromotionUpsertComponent
  *     extends BaseFormComponent<GetPromotionByIdQueryDto, FormGroup<PromotionForm>> { ... }
- *   this.form.controls.title.value   // string, ne any
+ *   this.form.controls.title.value   // string, not any
  */
 @Directive()
 export abstract class BaseFormComponent<TModel, TForm extends FormGroup = FormGroup> extends BaseComponent {
@@ -54,7 +54,7 @@ export abstract class BaseFormComponent<TModel, TForm extends FormGroup = FormGr
     // Mark all controls as touched to show validation errors
     this.form.markAllAsTouched();
 
-    // pending = async validator (npr. provjera jedinstvenog naziva) još čeka odgovor servera
+    // pending = an async validator (e.g. a unique-name check) is still waiting for the server response
     if (this.form.invalid || this.form.pending) {
       return;
     }

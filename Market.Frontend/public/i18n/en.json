@@ -94,9 +94,15 @@
   },
   "PUBLIC": {
     "NAV": {
+      "HOME": "Home",
+      "GAMES": "Games",
+      "DEALS": "Deals",
+      "ABOUT": "About",
       "SEARCH_PRODUCTS": "Search products",
+      "SEARCH_PLACEHOLDER": "Search for games...",
       "MY_ACCOUNT": "My account",
-      "LOGIN": "Log in",
+      "LOGIN": "Sign In",
+      "REGISTER": "Register",
       "CONVERTER": "Currency converter",
       "CART": "Cart",
       "MY_ORDERS": "My orders",
@@ -106,21 +112,25 @@
     }
   },
   "LANDING": {
-    "HERO_TITLE": "Your online market",
-    "HERO_DESCRIPTION": "Browse our products, add them to your cart and order in a few steps. Prices can also be shown in other currencies.",
-    "BROWSE_PRODUCTS": "Browse products",
+    "HERO_TITLE": "Your Gaming Destination",
+    "HERO_TITLE_BEFORE": "Your",
+    "HERO_TITLE_ACCENT": "Gaming",
+    "HERO_TITLE_AFTER": "Destination",
+    "HERO_DESCRIPTION": "Discover. Play. Enjoy.",
+    "BROWSE_PRODUCTS": "Browse Games",
     "STATS_PRODUCTS": "{{count}} products",
     "STATS_CATEGORIES": "{{count}} categories",
     "STATS_CURRENCIES": "Prices in several currencies",
-    "LOADING": "Loading products...",
+    "LOADING": "Loading games...",
     "ERROR": "The catalog is currently unavailable.",
     "PROMOTIONS_TITLE": "Special offers",
     "PROMOTION_MORE": "Learn more",
-    "CATEGORIES_TITLE": "Categories",
-    "NEWEST_TITLE": "Newest products",
+    "CATEGORIES_TITLE": "Browse by Category",
+    "VIEW_ALL_CATEGORIES": "View All",
+    "NEWEST_TITLE": "Popular Games",
     "NEWEST_SUBTITLE": "See what is new in our store",
-    "ALL_PRODUCTS": "All products",
-    "NO_PRODUCTS": "There are no products at the moment.",
+    "ALL_PRODUCTS": "View All",
+    "NO_PRODUCTS": "There are no games at the moment.",
     "CTA_TITLE": "Ready to shop?",
     "CTA_TEXT": "Log in to place orders and track them.",
     "CTA_BUTTON": "Log in"
@@ -198,10 +208,22 @@
     "HOME": {
       "TITLE": "Welcome",
       "LOGGED_IN_AS": "You are logged in as {{email}}.",
-      "DESCRIPTION": "View your orders or browse our products.",
-      "SEARCH_PRODUCTS": "Search products",
-      "LOGOUT": "Log out",
-      "MY_ORDERS": "My orders"
+      "DESCRIPTION": "Your GameVault home. Open orders or browse the catalog; more customer widgets will appear here later.",
+      "COMING_SOON": "Coming soon",
+      "CARDS": {
+        "ORDERS": {
+          "TITLE": "My orders",
+          "DESCRIPTION": "See your purchase history and order status."
+        },
+        "CATALOG": {
+          "TITLE": "Browse games",
+          "DESCRIPTION": "Explore published digital games in the catalog."
+        },
+        "PAYMENTS": {
+          "TITLE": "Payments",
+          "DESCRIPTION": "Your payment and refund history will appear here."
+        }
+      }
     },
     "ORDERS": {
       "TITLE": "My orders",
@@ -219,12 +241,11 @@
     "TITLE": "Admin Panel",
     "ROLES": {
       "ADMIN": "Administrator",
-      "MANAGER": "Manager",
-      "EMPLOYEE": "Employee"
+      "CUSTOMER": "Customer"
     },
     "MENU": {
+      "DASHBOARD": "Dashboard",
       "CATALOG": "CATALOG",
-      "CATEGORIES": "Product Categories",
       "PRODUCTS": "Products",
       "ORDERS_SECTION": "ORDERS",
       "ORDERS": "Orders Overview",
@@ -232,63 +253,133 @@
       "SETTINGS": "Settings",
       "MY_PROFILE": "My profile",
       "LOGOUT": "Logout",
-      "PROMOTIONS": "Promotions",
       "EXCHANGE_RATES": "Exchange rates"
+    }
+  },
+  "ADMIN_DASHBOARD": {
+    "TITLE": "Dashboard",
+    "SUBTITLE": "Overview of GameVault modules. Cards with links open existing pages; the rest are placeholders.",
+    "OPEN": "Open",
+    "COMING_SOON": "Coming soon",
+    "CARDS": {
+      "ORDERS": {
+        "TITLE": "Orders",
+        "DESCRIPTION": "Review and manage customer orders."
+      },
+      "PAYMENTS": {
+        "TITLE": "Payments",
+        "DESCRIPTION": "Payment transactions and Stripe activity will appear here."
+      },
+      "CATALOG": {
+        "TITLE": "Catalog",
+        "DESCRIPTION": "Browse and edit digital games in the catalog."
+      },
+      "ACQUISITIONS": {
+        "TITLE": "Acquisitions",
+        "DESCRIPTION": "Purchase requests and supplier intake (acquisition flow)."
+      },
+      "LICENSES": {
+        "TITLE": "Licenses",
+        "DESCRIPTION": "Digital license inventory and availability."
+      },
+      "APPROVALS": {
+        "TITLE": "Approvals",
+        "DESCRIPTION": "Pending acquisition and publish decisions."
+      }
     }
   },
   "ADMIN_SETTINGS": {
     "TITLE": "Settings",
-    "EMPTY": "Application settings go here (e.g. company details, default currency, business rules). Personal data and password are on the “My profile” page."
-  },
-  "PRODUCT_CATEGORIES": {
-    "TITLE": "Product Categories",
-    "SUBTITLE": "Manage product categories",
-    "SEARCH_PLACEHOLDER": "Search categories",
-    "SEARCH_INPUT_PLACEHOLDER": "Enter category name...",
-    "ONLY_ENABLED": "Only Active",
-    "NEW_CATEGORY": "New Category",
-    "ADD_NEW": "Add Category",
-    "LOADING": "Loading categories...",
-    "NO_DATA": "No categories to display",
-    "NO_DATA_FILTER": "No results found for search",
-    "TABLE": {
-      "NAME": "Name",
-      "STATUS": "Status",
-      "ENABLED": "Active",
-      "DISABLED": "Inactive",
-      "ACTIONS": "Actions"
+    "SUBTITLE": "Shared admin settings. Section values are stubs until each feature persists them.",
+    "STUB_BANNER": "Stub UI — values are not persisted to the server yet.",
+    "STUB_SAVED": "Settings kept locally for now (persistence comes later).",
+    "SAVE": "Save",
+    "NAV": {
+      "GENERAL": "General",
+      "CATALOG": "Catalog",
+      "APPROVAL": "Approval",
+      "ACQUISITION": "Acquisition",
+      "NOTIFICATIONS": "Notifications",
+      "DISPLAY": "Display",
+      "SALES": "Sales"
     },
-    "ACTIONS": {
-      "EDIT_TOOLTIP": "Edit category",
-      "DELETE_TOOLTIP": "Delete category"
+    "GENERAL": {
+      "TITLE": "General",
+      "DESCRIPTION": "Language, timezone, and date format for the admin experience.",
+      "LANGUAGE": "Language",
+      "LANG_EN": "English",
+      "LANG_BS": "Bosnian",
+      "TIMEZONE": "Timezone",
+      "TZ_SARAJEVO": "Europe/Sarajevo",
+      "TZ_UTC": "UTC",
+      "TZ_BERLIN": "Europe/Berlin",
+      "DATE_FORMAT": "Date format",
+      "DATE_DMY": "dd.MM.yyyy",
+      "DATE_YMD": "yyyy-MM-dd",
+      "DATE_MDY": "MM/dd/yyyy"
     },
-    "FORM": {
-      "NAME": "Category Name",
-      "NAME_PLACEHOLDER": "Enter category name",
-      "LOADING": "Loading...",
-      "CANCEL": "Cancel",
-      "SAVE": "Save",
-      "UPDATE": "Update",
-      "CREATE_TITLE": "New category",
-      "EDIT_TITLE": "Edit category",
-      "IS_ENABLED": "Active (visible to customers)"
+    "CATALOG": {
+      "TITLE": "Catalog",
+      "DESCRIPTION": "Defaults for the digital product catalog and product list.",
+      "PAGE_SIZE": "Default page size",
+      "SHOW_DRAFTS": "Show draft products in admin list",
+      "REQUIRE_COVER": "Require cover image before publish"
     },
-    "DIALOGS": {
-      "DELETE_TITLE": "Delete Category",
-      "DELETE_MESSAGE": "Are you sure you want to delete category \"{{name}}\"? This will also delete all products in this category.",
-      "CONFIRM_ENABLE": "Are you sure you want to enable category \"{{name}}\"?",
-      "CONFIRM_DISABLE": "Are you sure you want to disable category \"{{name}}\"?",
-      "SUCCESS_CREATE": "Category created successfully.",
-      "SUCCESS_UPDATE": "Category updated successfully.",
-      "SUCCESS_DELETE": "Category deleted successfully.",
-      "SUCCESS_ENABLE": "Category \"{{name}}\" has been enabled successfully.",
-      "SUCCESS_DISABLE": "Category \"{{name}}\" has been disabled successfully.",
-      "ERROR_CREATE": "Error creating category.",
-      "ERROR_UPDATE": "Error updating category.",
-      "ERROR_DELETE": "Error deleting category.",
-      "ERROR_TOGGLE": "Error changing status of category \"{{name}}\".",
-      "ERROR_LOAD": "Error loading the category.",
-      "ERROR_LOAD_LIST": "Error loading categories."
+    "APPROVAL": {
+      "TITLE": "Approval",
+      "DESCRIPTION": "Rules for publish and acquisition approval workflows.",
+      "REQUIRE_PUBLISH": "Require approval before publishing a product",
+      "REQUIRE_ACQUISITION": "Require approval for acquisition requests",
+      "AUTO_APPROVE_BELOW": "Auto-approve acquisitions below",
+      "AUTO_APPROVE_HINT": "Leave empty to disable auto-approve by amount."
+    },
+    "ACQUISITION": {
+      "TITLE": "Acquisition",
+      "DESCRIPTION": "Defaults for supplier intake and license batches.",
+      "LEAD_TIME": "Default lead time (days)",
+      "LEAD_TIME_HINT": "Expected days from request to license delivery.",
+      "MIN_BATCH": "Minimum license batch size",
+      "PARTIAL": "Allow partial fulfillment of requests"
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Notifications",
+      "DESCRIPTION": "Alerts for approvals, low licenses, and in-app messages.",
+      "EMAIL_APPROVAL": "Email when an item awaits approval",
+      "EMAIL_LICENSES": "Email when available licenses are low",
+      "LOW_THRESHOLD": "Low-license threshold",
+      "IN_APP": "Show in-app notification alerts"
+    },
+    "DISPLAY": {
+      "TITLE": "Display",
+      "DESCRIPTION": "Admin UI density and catalog presentation preferences.",
+      "COMPACT_TABLES": "Compact table rows",
+      "THUMBNAILS": "Show product thumbnails in lists",
+      "STICKY_HEADER": "Sticky admin page headers"
+    },
+    "SALES": {
+      "TITLE": "Sales",
+      "DESCRIPTION": "Currency, payment, and refund rules for the sales flow. Amount, currency, and exchange rate are stored with each transaction.",
+      "BASE_CURRENCY": "Base currency",
+      "BASE_CURRENCY_HINT": "Catalog prices are stored in BAM. Conversion to EUR uses the exchange-rate list.",
+      "SUPPORTED_CURRENCIES": "Supported payment currencies",
+      "SUPPORTED_CURRENCIES_HINT": "BAM is always available. EUR can be offered at checkout before payment.",
+      "CURRENCY_BAM": "BAM (KM)",
+      "CURRENCY_EUR": "EUR",
+      "ROUNDING": "Conversion rounding",
+      "ROUND_TWO": "Two decimal places (half up)",
+      "ROUND_BANKERS": "Banker's rounding (half to even)",
+      "ROUNDING_HINT": "Applied when converting BAM prices to EUR at checkout.",
+      "ALLOW_CURRENCY_CHANGE": "Allow currency change before payment",
+      "ALLOW_CURRENCY_CHANGE_HINT": "After a successful payment the original amount, currency, and rate stay fixed.",
+      "PAYMENT_METHODS": "Payment methods",
+      "PAYMENT_STRIPE": "Stripe card payments",
+      "PAYMENT_METHODS_HINT": "Card charges go through Stripe test/live keys configured outside the repository.",
+      "REFUND_WINDOW": "Refund window (days)",
+      "REFUND_WINDOW_HINT": "Customer may request a refund within this many days after purchase (default 14).",
+      "FULL_REFUND_ONLY": "Full refund only",
+      "FULL_REFUND_ONLY_HINT": "Partial refunds are not allowed. Refund uses the original currency and rate.",
+      "BLOCK_DUPLICATE_REFUND": "Block new refund if one is already active or successful",
+      "BLOCK_DUPLICATE_REFUND_HINT": "Prevents a second refund request for the same paid order."
     }
   },
   "PRODUCTS": {
@@ -303,11 +394,17 @@
     "NO_DATA_FILTER": "No results found for search",
     "TABLE": {
       "NAME": "Name",
-      "CATEGORY": "Category",
-      "PRICE": "Price (KM)",
-      "STOCK": "Stock",
-      "ACTIVE": "Active",
+      "PRICE": "Price (BAM)",
+      "STATUS": "Status",
+      "PUBLISHED": "Published",
       "ACTIONS": "Actions"
+    },
+    "STATUS": {
+      "DRAFT": "Draft",
+      "PENDING_APPROVAL": "Pending approval",
+      "PUBLISHED": "Published",
+      "SUSPENDED": "Suspended",
+      "WITHDRAWN": "Withdrawn"
     },
     "ACTIONS": {
       "EDIT_TOOLTIP": "Edit product",
@@ -326,15 +423,20 @@
       "NAME_PLACEHOLDER": "Enter product name",
       "DESCRIPTION": "Description",
       "DESCRIPTION_PLACEHOLDER": "Enter product description",
-      "PRICE": "Price",
+      "RELEASE_DATE": "Release date",
+      "PUBLISHER": "Publisher",
+      "STUDIO": "Developer studio",
+      "NONE": "— None —",
+      "STATUS": "Status",
+      "AVAILABLE_LICENSES": "Available licenses",
+      "GENRES": "Genres",
+      "GENRES_HINT": "Select one or more genres (ProductGenres).",
+      "PRICE": "Price (BAM)",
       "PRICE_PLACEHOLDER": "0.00",
-      "CATEGORY": "Category",
-      "STOCK": "Stock",
-      "STOCK_PLACEHOLDER": "0",
       "CANCEL": "Cancel",
       "SAVE": "Save",
       "UPDATE": "Update",
-      "IS_ENABLED": "Active (visible to customers)",
+      "IS_PUBLISHED": "Published (visible in catalog)",
       "NAME_CHECKING": "Checking name...",
       "NAME_TAKEN": "A product with this name already exists."
     },
@@ -351,8 +453,8 @@
       "CONFIRM_CANCEL": "Do you want to cancel changes and go back?",
       "ERROR_LOAD": "The product was not found or could not be loaded.",
       "ERROR_LOAD_LIST": "Error loading products.",
-      "ERROR_LOAD_CATEGORIES": "Error loading categories.",
-      "SUCCESS_CREATE_ADD_IMAGE": "The product was created. You can now add an image."
+      "ERROR_LOAD_LOOKUPS": "Could not load publishers, studios, or genres.",
+      "SUCCESS_CREATE_ADD_IMAGE": "The product was created. You can now add a cover image."
     },
     "IMAGE": {
       "TITLE": "Product image",
@@ -368,33 +470,6 @@
       "DELETED": "The image was deleted.",
       "DELETE_TITLE": "Delete image",
       "DELETE_MESSAGE": "Are you sure you want to delete the product image?"
-    }
-  },
-  "PROMOTIONS": {
-    "TITLE": "Promotions",
-    "SEARCH": "Search by title",
-    "FILTER_ACTIVE": "Status",
-    "ACTIVE": "Active",
-    "INACTIVE": "Inactive",
-    "NEW": "New promotion",
-    "PERIOD": "Period",
-    "NO_DATA": "No promotions to display",
-    "ADD_TITLE": "New promotion",
-    "EDIT_TITLE": "Edit promotion",
-    "SAVED": "The promotion was saved.",
-    "DELETED": "The promotion was deleted.",
-    "FORM": {
-      "TITLE": "Title",
-      "IMAGE_URL": "Image URL",
-      "IMAGE_URL_HINT": "Absolute image address (https://...)",
-      "TARGET_URL": "Target (optional)",
-      "TARGET_URL_HINT": "App route (/search?categoryId=1) or an https:// address",
-      "STARTS_AT": "Start",
-      "ENDS_AT": "End",
-      "DATE_OPTIONAL": "Empty = no limit",
-      "SORT_ORDER": "Sort order",
-      "SORT_ORDER_HINT": "Lower numbers are shown first",
-      "IS_ACTIVE": "Active (shown on the home page)"
     }
   },
   "ORDERS": {

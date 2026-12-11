@@ -1,19 +1,29 @@
 import { PageResult } from '../../core/models/paging/page-result';
 import { BasePagedQuery } from '../../core/models/paging/base-paged-query';
 
+/** Matches Market.Domain.Entities.Catalog.ProductStatus */
+export enum ProductStatus {
+  Draft = 1,
+  PendingApproval = 2,
+  Published = 3,
+  Suspended = 4,
+  Withdrawn = 5
+}
+
 // === QUERIES (READ) ===
 
 /**
  * Query parameters for GET /Products
  * Corresponds to: ListProductsQuery.cs
  *
- * Anonimni korisnik i kupac dobijaju samo omogućene proizvode u omogućenim kategorijama;
- * admin vidi sve.
+ * Anonymous users and customers receive only published products;
+ * the admin sees everything.
  */
 export class ListProductsRequest extends BasePagedQuery {
-  /** pretraga po nazivu */
+  /** search by name */
   search?: string | null;
-  categoryId?: number | null;
+  /** filter by genre (GameVault) */
+  genreId?: number | null;
 }
 
 /**
@@ -24,13 +34,12 @@ export interface ListProductsQueryDto {
   id: number;
   name: string;
   description?: string | null;
-  /** cijena u KM (bazna valuta) */
-  price: number;
-  stockQuantity: number;
-  categoryName: string;
-  isEnabled: boolean;
-  /** relativna putanja, npr. "/uploads/products/{guid}.webp" (prikaz: pipe apiUrl) ili null */
-  imageUrl: string | null;
+  /** price in BAM (base currency) */
+  priceBam: number;
+  isPublished: boolean;
+  status: ProductStatus;
+  /** relative path, e.g. "/uploads/products/{guid}.webp" (display: apiUrl pipe) or null */
+  coverImagePath: string | null;
 }
 
 /**
@@ -41,13 +50,18 @@ export interface GetProductByIdQueryDto {
   id: number;
   name: string;
   description?: string | null;
-  price: number;
-  stockQuantity: number;
-  categoryName: string;
-  categoryId: number;
-  isEnabled: boolean;
-  /** relativna putanja ili null */
-  imageUrl: string | null;
+  releaseDate: string | null;
+  publisherId: number | null;
+  publisherName: string | null;
+  developerStudioId: number | null;
+  developerStudioName: string | null;
+  priceBam: number;
+  status: ProductStatus;
+  availableLicenseCount: number;
+  isPublished: boolean;
+  /** relative path or null */
+  coverImagePath: string | null;
+  genreIds: number[];
 }
 
 /**
@@ -61,7 +75,7 @@ export type ListProductsResponse = PageResult<ListProductsQueryDto>;
  */
 export interface CheckProductNameRequest {
   name: string;
-  /** kod izmjene: proizvod koji se ne računa (sam sebi nije duplikat) */
+  /** on update: the product that is excluded (it is not a duplicate of itself) */
   excludeId?: number | null;
 }
 
@@ -77,7 +91,7 @@ export interface CheckProductNameResponse {
  * Corresponds to: UploadProductImageCommandDto.cs
  */
 export interface UploadProductImageResponse {
-  /** nova relativna putanja slike */
+  /** new relative image path */
   imageUrl: string;
 }
 
@@ -90,11 +104,14 @@ export interface UploadProductImageResponse {
 export interface CreateProductCommand {
   name: string;
   description?: string | null;
-  price: number;
-  /** cijeli broj ≥ 0 */
-  stockQuantity: number;
-  categoryId: number;
-  isEnabled: boolean;
+  releaseDate?: string | null;
+  publisherId?: number | null;
+  developerStudioId?: number | null;
+  priceBam: number;
+  status?: ProductStatus | null;
+  availableLicenseCount: number;
+  isPublished: boolean;
+  genreIds: number[];
 }
 
 /**
@@ -104,9 +121,12 @@ export interface CreateProductCommand {
 export interface UpdateProductCommand {
   name: string;
   description?: string | null;
-  price: number;
-  /** cijeli broj ≥ 0 */
-  stockQuantity: number;
-  categoryId: number;
-  isEnabled: boolean;
+  releaseDate?: string | null;
+  publisherId?: number | null;
+  developerStudioId?: number | null;
+  priceBam: number;
+  status: ProductStatus;
+  availableLicenseCount: number;
+  isPublished: boolean;
+  genreIds: number[];
 }

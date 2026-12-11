@@ -13,7 +13,7 @@ const routes: Routes = [
   {
     path: '',
     component: PublicLayoutComponent,
-    // children se prikazuju u <router-outlet> unutar PublicLayoutComponent
+    // children are rendered in <router-outlet> inside PublicLayoutComponent
     children: [
       {
         path: '',
@@ -24,8 +24,7 @@ const routes: Routes = [
         component: SearchProductsComponent
       },
       {
-        // seedane promocije (prenesene iz V15) vode na /products?... → pretraga.
-        // Query parametri ostaju (nepoznate pretraga ignoriše); nepoznate rute hvata '**' ispod.
+        // Legacy /products URLs redirect to catalog search.
         path: 'products',
         redirectTo: 'search'
       },
@@ -34,8 +33,8 @@ const routes: Routes = [
         component: CartPageComponent
       },
       {
-        // jedina javna stranica koja traži prijavu: guard samo na ovoj ruti
-        // (neprijavljen → /auth/login?returnUrl=/checkout → nazad ovdje)
+        // the only public page that requires sign-in: the guard is only on this route
+        // (signed out → /auth/login?returnUrl=/checkout → back here)
         path: 'checkout',
         component: CheckoutComponent,
         canActivate: [myAuthGuard],
@@ -45,7 +44,7 @@ const routes: Routes = [
         path: 'converter',
         component: ConverterComponent
       },
-      // kasnije može i ovako:
+      // later it can also look like this:
       // { path: 'about', component: AboutComponent },
       // { path: 'contact', component: ContactComponent },
 

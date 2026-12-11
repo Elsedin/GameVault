@@ -3,25 +3,25 @@ import { catchError, map, Observable, of, switchMap, timer } from 'rxjs';
 import { ProductsApiService } from '../../../../../api-services/products/products-api.service';
 
 /**
- * PRIMJER: ASYNC VALIDATOR – naziv proizvoda mora biti jedinstven (pita server).
+ * EXAMPLE: ASYNC VALIDATOR — the product name must be unique (asks the server).
  *
  *   name: new FormControl('', {
  *     validators: [Validators.required, ...],
  *     asyncValidators: [uniqueProductNameValidator(api, product?.id)]
  *   })
  *
- * Kako radi:
- * - Angular pokreće async validator tek kad SVI sinhroni validatori prođu (prazno polje ne ide na server).
- * - Dok čeka odgovor, kontrola (i forma) su u stanju PENDING → template prikazuje "Provjera naziva…",
- *   a dugme za snimanje je onemogućeno (form.pending).
- * - Kad se vrijednost promijeni, Angular OTKAŽE prethodni poziv validatora. Zato timer(400)
- *   prije HTTP poziva radi kao debounce: dok korisnik kuca, zahtjev se ni ne pošalje.
- * - Greška: { nameTaken: true } → poruka PRODUCTS.FORM.NAME_TAKEN.
+ * How it works:
+ * - Angular runs the async validator only after ALL sync validators pass (an empty field does not go to the server).
+ * - While it waits for the response, the control (and the form) are PENDING → the template shows "Provjera naziva…",
+ *   and the save button is disabled (form.pending).
+ * - When the value changes, Angular CANCELS the previous validator call. That is why timer(400)
+ *   before the HTTP call works as a debounce: while the user is typing, the request is not even sent.
+ * - Error: { nameTaken: true } → message PRODUCTS.FORM.NAME_TAKEN.
  *
- * Server je i dalje izvor istine: create/update ponovo provjeravaju naziv (400 na polju "name"),
- * jer neko drugi može zauzeti naziv između provjere i snimanja.
+ * The server is still the source of truth: create/update check the name again (400 on the "name" field),
+ * because someone else can take the name between the check and the save.
  *
- * @param excludeId kod izmjene: id proizvoda koji se uređuje (sam sebi nije duplikat)
+ * @param excludeId on edit: id of the product being edited (it is not a duplicate of itself)
  */
 export function uniqueProductNameValidator(
   api: ProductsApiService,
@@ -30,7 +30,7 @@ export function uniqueProductNameValidator(
   return (control: AbstractControl): Observable<ValidationErrors | null> => {
     const name = String(control.value ?? '').trim();
 
-    // nepromijenjen naziv (npr. odmah po otvaranju forme za izmjenu) → nema poziva
+    // unchanged name (e.g. right after opening the edit form) → no call
     if (!name || control.pristine) {
       return of(null);
     }
@@ -38,7 +38,7 @@ export function uniqueProductNameValidator(
     return timer(400).pipe(
       switchMap(() => api.checkNameAvailable({ name, excludeId: excludeId ?? null })),
       map((response) => (response.available ? null : { nameTaken: true })),
-      // provjera nije uspjela (mreža, server) → ne blokiraj formu; server provjerava pri snimanju
+      // the check failed (network, server) → do not block the form; the server checks on save
       catchError(() => of(null))
     );
   };

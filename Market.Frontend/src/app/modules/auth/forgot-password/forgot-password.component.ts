@@ -11,11 +11,11 @@ interface ForgotPasswordForm {
 }
 
 /**
- * Zaboravljena lozinka (/auth/forgot-password): korisnik upiše email, a backend pošalje link
- * /auth/reset-password?email=...&token=... (vidi ResetPasswordComponent).
+ * Forgot password (/auth/forgot-password): the user enters an email, and the backend sends a link
+ * /auth/reset-password?email=...&token=... (see ResetPasswordComponent).
  *
- * Backend UVIJEK odgovara 204 – i kad nalog ne postoji – pa i stranica uvijek prikaže istu
- * poruku. Tako se preko ove forme ne može saznati koji emailovi su registrovani.
+ * The backend ALWAYS responds with 204 — even when the account does not exist — so the page always
+ * shows the same message. This form therefore cannot be used to learn which emails are registered.
  */
 @Component({
   selector: 'app-forgot-password',
@@ -26,10 +26,10 @@ interface ForgotPasswordForm {
 export class ForgotPasswordComponent extends BaseComponent {
   private authApi = inject(AuthApiService);
 
-  /** U razvoju (ng serve) backend ne šalje email nego ga ispiše u svoj log – to piše i na stranici. */
+  /** In development (ng serve) the backend does not send email; it writes it to its log — the page says so too. */
   protected readonly isProduction = environment.production;
 
-  /** true nakon odgovora servera → umjesto forme se prikazuje poruka */
+  /** true after the server responds → a message is shown instead of the form */
   sent = false;
 
   readonly form = new FormGroup<ForgotPasswordForm>({
@@ -55,7 +55,7 @@ export class ForgotPasswordComponent extends BaseComponent {
         this.stopLoading();
         this.sent = true;
       },
-      // 400 (neispravan email) ili server nedostupan – link sigurno nije poslan
+      // 400 (invalid email) or the server is unavailable — the link was definitely not sent
       error: (err) => this.stopLoading(applyServerErrors(this.form, err))
     });
   }

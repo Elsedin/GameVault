@@ -2,7 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { environment } from '../../../../environments/environment';
 
 /**
- * Relativna putanja fajla sa backenda → puna adresa (environment.apiUrl + putanja).
+ * Relative file path from the backend → full address (environment.apiUrl + path).
  *
  *   @if (product.imageUrl | apiUrl; as src) {
  *     <img [src]="src" [alt]="product.name" />
@@ -10,9 +10,9 @@ import { environment } from '../../../../environments/environment';
  *     <mat-icon>inventory_2</mat-icon>   <!-- placeholder -->
  *   }
  *
- * Backend vraća npr. "/uploads/products/{guid}.webp", a slike servira sa svoje adrese
- * (u developmentu https://localhost:7100), ne sa adrese Angular aplikacije.
- * Apsolutni URL (http/https) se vraća nepromijenjen; null/prazno → null.
+ * The backend returns e.g. "/uploads/products/{guid}.webp", and serves images from its own address
+ * (in development https://localhost:7100), not from the Angular app address.
+ * An absolute URL (http/https) is returned unchanged; null/empty → null.
  */
 @Pipe({
   name: 'apiUrl',

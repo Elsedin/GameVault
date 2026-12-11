@@ -37,10 +37,10 @@ public class ChangeOrderStatusCommandHandler(IAppDbContext db, IAppCurrentUser c
         // Define valid transitions
         var validTransitions = new Dictionary<OrderStatusType, OrderStatusType[]>
         {
-            { OrderStatusType.Draft, new[] { OrderStatusType.Confirmed, OrderStatusType.Cancelled } },
-            { OrderStatusType.Confirmed, new[] { OrderStatusType.Paid, OrderStatusType.Cancelled } },
-            { OrderStatusType.Paid, new[] { OrderStatusType.Completed, OrderStatusType.Cancelled } },
-            { OrderStatusType.Completed, Array.Empty<OrderStatusType>() },
+            { OrderStatusType.Draft, new[] { OrderStatusType.PendingPayment, OrderStatusType.Cancelled } },
+            { OrderStatusType.PendingPayment, new[] { OrderStatusType.Paid, OrderStatusType.Cancelled } },
+            { OrderStatusType.Paid, new[] { OrderStatusType.Refunded, OrderStatusType.Cancelled } },
+            { OrderStatusType.Refunded, Array.Empty<OrderStatusType>() },
             { OrderStatusType.Cancelled, Array.Empty<OrderStatusType>() }
         };
 

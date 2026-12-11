@@ -102,5 +102,5 @@ export class ProductAutocompleteComponent implements OnInit {
 }
 
 function toProductOption(dto: ListProductsQueryDto): ProductOption {
-  return { id: dto.id, name: dto.name, price: dto.price, isEnabled: dto.isEnabled };
+  return { id: dto.id, name: dto.name, price: dto.priceBam, isEnabled: dto.isPublished };
 }

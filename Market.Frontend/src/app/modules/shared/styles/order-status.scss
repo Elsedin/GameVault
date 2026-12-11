@@ -1,8 +1,8 @@
 // ============================================
 // ORDER STATUS BADGE STYLES
 // ============================================
-// Zajedničko za admin i klijentski dio (klase vraća OrderStatusHelper.getColorClass).
-// U SCSS komponente:  @use '<relativna putanja>/shared/styles/order-status';
+// Shared by the admin and client areas (classes come from OrderStatusHelper.getColorClass).
+// In a component SCSS file:  @use '<relative path>/shared/styles/order-status';
 
 // Status badge base
 .status-badge {

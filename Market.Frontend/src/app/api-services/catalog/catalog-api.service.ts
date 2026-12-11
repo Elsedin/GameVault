@@ -13,8 +13,8 @@ export class CatalogApiService {
   private http = inject(HttpClient);
 
   /**
-   * GET /Catalog/home (anonimno)
-   * Podaci za javnu početnu stranicu: promocije, kategorije, najnoviji proizvodi, brojke.
+   * GET /Catalog/home (anonymous)
+   * Data for the public home page: promotions, categories, newest products, counts.
    */
   getHome(request?: GetCatalogHomeRequest): Observable<GetCatalogHomeQueryDto> {
     const params = request ? buildHttpParams(request) : undefined;

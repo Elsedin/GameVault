@@ -1,4 +1,4 @@
-<!-- Isti okvir kao login (stilovi: modules/auth/_auth-page.scss) -->
+<!-- Same frame as login (styles: modules/auth/_auth-page.scss) -->
 <div class="auth-container">
   <div class="auth-background">
     <div class="bg-shape shape-1"></div>
@@ -8,8 +8,8 @@
 
   <div class="auth-content">
     <div class="auth-brand">
-      <mat-icon class="brand-icon">storefront</mat-icon>
-      <h1 class="brand-name">FIT Market</h1>
+      <mat-icon class="brand-icon">sports_esports</mat-icon>
+      <h1 class="brand-name"><span class="brand-game">Game</span><span class="brand-vault">Vault</span></h1>
       <p class="brand-tagline">{{ 'AUTH.REGISTER.TAGLINE' | translate }}</p>
     </div>
 
@@ -53,7 +53,7 @@
             <mat-label>{{ 'ACCOUNT.FIELDS.PASSWORD' | translate }}</mat-label>
             <input matInput formControlName="password" type="password" autocomplete="new-password" />
             <mat-icon matPrefix>lock</mat-icon>
-            <!-- isto pravilo kao na backendu (AppValidators.password) -->
+            <!-- same rule as on the backend (AppValidators.password) -->
             <mat-hint>{{ 'ACCOUNT.FIELDS.PASSWORD_HINT' | translate: { min: passwordMinLength } }}</mat-hint>
             <mat-error><app-fit-field-error [control]="form.controls.password" /></mat-error>
           </mat-form-field>
@@ -69,7 +69,7 @@
             />
             <mat-icon matPrefix>lock</mat-icon>
             <mat-error>
-              <!-- greška polja (required) ima prednost; inače greška grupe -->
+              <!-- a field error (required) takes priority; otherwise the group error -->
               @if (form.controls.confirmPassword.invalid) {
                 <app-fit-field-error [control]="form.controls.confirmPassword" />
               } @else if (form.hasError('passwordMismatch')) {
@@ -115,7 +115,7 @@
             <span>{{ 'AUTH.REGISTER.OR' | translate }}</span>
           </div>
 
-          <!-- preserve: ?returnUrl ostaje i ako se korisnik vrati na prijavu -->
+          <!-- preserve: ?returnUrl stays even if the user goes back to sign-in -->
           <div class="auth-prompt">
             <span>{{ 'AUTH.REGISTER.HAVE_ACCOUNT' | translate }}</span>
             <a routerLink="/auth/login" queryParamsHandling="preserve">{{ 'AUTH.REGISTER.LOGIN' | translate }}</a>

@@ -6,16 +6,16 @@ import {
 } from '../../../../core/forms/validation-messages';
 
 /**
- * Prevedena poruka za PRVU grešku kontrole forme (required, maxlength, min, server, ...).
+ * Translated message for the FIRST error of a form control (required, maxlength, min, server, ...).
  *
- * Unutar mat-form-field (mat-error se sam prikaže kad je polje neispravno i dodirnuto):
+ * Inside mat-form-field (mat-error shows itself when the field is invalid and touched):
  *   <mat-error><app-fit-field-error [control]="form.controls.name" /></mat-error>
  *
- * Poruka specifična za formu (ključ greške → ključ prevoda):
+ * A message specific to the form (error key → translation key):
  *   <app-fit-field-error [control]="form.controls.name"
  *                        [messages]="{ nameTaken: 'PRODUCTS.FORM.NAME_TAKEN' }" />
  *
- * Poruke i ključevi prevoda su u core/forms/validation-messages.ts.
+ * Messages and translation keys are in core/forms/validation-messages.ts.
  */
 @Component({
   selector: 'app-fit-field-error',

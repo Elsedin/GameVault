@@ -97,7 +97,7 @@ public partial class Program
             app.UseExceptionHandler();
 
             app.UseHttpsRedirection();
-            // UseCors ide prije UseAuthentication i UseAuthorization
+            // UseCors must run before UseAuthentication and UseAuthorization
             app.UseCors(CorsPolicyName);
 
             // Static files from wwwroot (uploaded images in wwwroot/uploads, see LocalFileStorage).
@@ -125,8 +125,8 @@ public partial class Program
         }
         catch (HostAbortedException)
         {
-            // EF Core tools abortiraju host nakon što uzmu DbContext.
-            // Ovo nije runtime greška – samo tiho izađi.
+            // EF Core tools abort the host after they take the DbContext.
+            // This is not a runtime error — exit quietly.
             Log.Information("Host aborted by EF Core tooling (design-time) - its ok.");
         }
         catch (Exception ex)

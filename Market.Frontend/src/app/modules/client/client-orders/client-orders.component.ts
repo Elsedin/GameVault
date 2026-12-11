@@ -8,7 +8,7 @@ import { CurrencyService } from '../../../core/services/currency/currency.servic
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
 
 /**
- * Moje narudžbe (/client/orders). Backend kupcu vraća samo njegove narudžbe.
+ * My orders (/client/orders). The backend returns only that customer's orders.
  */
 @Component({
   selector: 'app-client-orders',
@@ -24,7 +24,7 @@ export class ClientOrdersComponent
   private destroyRef = inject(DestroyRef);
   protected currency = inject(CurrencyService);
 
-  /** naziv, boja i ikona statusa – na jednom mjestu za cijelu aplikaciju */
+  /** status name, color, and icon — in one place for the whole app */
   protected readonly statusHelper = OrderStatusHelper;
 
   readonly displayedColumns = ['referenceNumber', 'orderedAt', 'status', 'totalAmount', 'actions'];

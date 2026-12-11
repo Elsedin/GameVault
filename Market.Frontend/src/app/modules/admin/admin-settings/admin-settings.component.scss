@@ -1,20 +1,142 @@
+@use '../admin-page';
+
 .admin-settings {
-  padding: 24px;
-  box-sizing: border-box;
+  @include admin-page.container(1100px);
 }
 
-.settings-card {
-  max-width: 720px;
-  border-radius: 16px;
+.page-header {
+  @include admin-page.header-card;
 }
 
-.avatar-icon {
-  font-size: 40px;
-  width: 40px;
-  height: 40px;
-  color: #4a90e2;
+.settings-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 20px;
+  align-items: start;
+
+  @media (max-width: 840px) {
+    grid-template-columns: 1fr;
+  }
 }
 
-mat-card-content p {
-  margin: 16px 0 0;
+.settings-nav {
+  @include admin-page.card;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+
+  @media (max-width: 840px) {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: admin-page.$text-secondary;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background: rgba(123, 63, 228, 0.12);
+    color: admin-page.$text-primary;
+  }
+
+  &.is-active {
+    background: rgba(123, 63, 228, 0.2);
+    border-color: rgba(123, 63, 228, 0.45);
+    color: admin-page.$text-primary;
+  }
+
+  @media (max-width: 840px) {
+    width: auto;
+  }
+}
+
+.settings-panel {
+  min-width: 0;
+}
+
+.stub-banner {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px dashed rgba(123, 63, 228, 0.45);
+  background: rgba(123, 63, 228, 0.1);
+  color: admin-page.$text-secondary;
+  font-size: 0.88rem;
+}
+
+.section-card {
+  @include admin-page.section-card;
+
+  h2 {
+    margin-bottom: 6px;
+  }
+}
+
+.section-desc {
+  margin: 0 0 20px;
+  color: admin-page.$text-secondary;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.toggle-row {
+  padding: 8px 0 12px;
+  color: admin-page.$text-primary;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 4px;
+}
+
+.field-group-label {
+  margin-bottom: 4px;
+  color: admin-page.$text-primary;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field-hint {
+  margin: -4px 0 12px;
+  color: admin-page.$text-secondary;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
 }

@@ -15,8 +15,8 @@ public class CurrencyConverterUnitTests
     private readonly FakeTimeProvider _clock = new(new DateTimeOffset(2026, 10, 19, 12, 0, 0, TimeSpan.Zero));
 
     /// <summary>
-    /// New InMemory database with the static seed (currencies BAM, EUR, USD, CHF, GBP, RSD and EUR = 1.95583 KM)
-    /// and two USD rates: 1.80 KM from 1 Jan 2026 and 1.70 KM from 1 Jul 2026.
+    /// New InMemory database with the static seed (BAM, EUR and EUR = 1.95583 KM).
+    /// USD is added only for these tests, with two rates: 1.80 KM from 1 Jan 2026 and 1.70 KM from 1 Jul 2026.
     /// </summary>
     private DatabaseContext GetInMemoryDbContext()
     {
@@ -26,6 +26,18 @@ public class CurrencyConverterUnitTests
 
         var context = new DatabaseContext(options, _clock);
         context.Database.EnsureCreated(); // applies HasData from StaticDataSeeder
+
+        context.Currencies.Add(new CurrencyEntity
+        {
+            Id = UsdCurrencyId,
+            Code = "USD",
+            Name = "Američki dolar",
+            Symbol = "$",
+            DecimalPlaces = 2,
+            IsBase = false,
+            IsEnabled = true,
+            CreatedAtUtc = Jan1
+        });
 
         context.ExchangeRates.AddRange(
             new ExchangeRateEntity { CurrencyId = UsdCurrencyId, RateToBase = 1.80m, ValidFromUtc = Jan1, Source = "Test" },

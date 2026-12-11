@@ -38,12 +38,12 @@
   <!-- Tabela -->
   <div class="mat-elevation-z8" *ngIf="!isLoading && !errorMessage">
     <table mat-table [dataSource]="items">
-      <!-- Slika (thumbnail; placeholder kad nema slike) -->
+      <!-- Cover image (thumbnail; placeholder when missing) -->
       <ng-container matColumnDef="image">
         <th mat-header-cell *matHeaderCellDef></th>
         <td mat-cell *matCellDef="let product">
           <div class="thumb">
-            @if (product.imageUrl | apiUrl; as src) {
+            @if (product.coverImagePath | apiUrl; as src) {
               <img [src]="src" [alt]="product.name" loading="lazy" />
             } @else {
               <mat-icon aria-hidden="true">image</mat-icon>
@@ -52,7 +52,7 @@
         </td>
       </ng-container>
 
-      <!-- Naziv -->
+      <!-- Name -->
       <ng-container matColumnDef="name">
         <th mat-header-cell *matHeaderCellDef>{{ 'PRODUCTS.TABLE.NAME' | translate }}</th>
         <td mat-cell *matCellDef="let product">
@@ -60,43 +60,30 @@
         </td>
       </ng-container>
 
-      <!-- Kategorija -->
-      <ng-container matColumnDef="categoryName">
-        <th mat-header-cell *matHeaderCellDef>{{ 'PRODUCTS.TABLE.CATEGORY' | translate }}</th>
-        <td mat-cell *matCellDef="let product">
-          {{ product.categoryName }}
-        </td>
-      </ng-container>
-
-      <!-- Cijena -->
-      <ng-container matColumnDef="price">
+      <!-- Price (BAM) -->
+      <ng-container matColumnDef="priceBam">
         <th mat-header-cell *matHeaderCellDef>{{ 'PRODUCTS.TABLE.PRICE' | translate }}</th>
         <td mat-cell *matCellDef="let product">
           <span style="font-weight: 600; color: #4976b5"
-            >{{ product.price | number : '1.2-2' }} KM</span
+            >{{ product.priceBam | number : '1.2-2' }} BAM</span
           >
         </td>
       </ng-container>
 
-      <!-- Stanje -->
-      <ng-container matColumnDef="stockQuantity">
-        <th mat-header-cell *matHeaderCellDef>{{ 'PRODUCTS.TABLE.STOCK' | translate }}</th>
+      <!-- Status -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>{{ 'PRODUCTS.TABLE.STATUS' | translate }}</th>
         <td mat-cell *matCellDef="let product">
-          <span
-            [style.color]="product.stockQuantity > 0 ? '#66bb6a' : '#ef5350'"
-            style="font-weight: 500"
-          >
-            {{ product.stockQuantity }}
-          </span>
+          {{ statusLabelKey(product.status) | translate }}
         </td>
       </ng-container>
 
-      <!-- Aktivno -->
-      <ng-container matColumnDef="isEnabled">
-        <th mat-header-cell *matHeaderCellDef>{{ 'PRODUCTS.TABLE.ACTIVE' | translate }}</th>
+      <!-- Published -->
+      <ng-container matColumnDef="isPublished">
+        <th mat-header-cell *matHeaderCellDef>{{ 'PRODUCTS.TABLE.PUBLISHED' | translate }}</th>
         <td mat-cell *matCellDef="let product">
-          <mat-icon [ngClass]="product.isEnabled ? 'icon-enabled' : 'icon-disabled'">
-            {{ product.isEnabled ? 'check_circle' : 'cancel' }}
+          <mat-icon [ngClass]="product.isPublished ? 'icon-enabled' : 'icon-disabled'">
+            {{ product.isPublished ? 'check_circle' : 'cancel' }}
           </mat-icon>
         </td>
       </ng-container>

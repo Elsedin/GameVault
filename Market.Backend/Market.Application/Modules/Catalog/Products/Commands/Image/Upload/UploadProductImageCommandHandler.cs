@@ -27,8 +27,8 @@ public sealed class UploadProductImageCommandHandler(IAppDbContext ctx, IFileSto
             newImageUrl = await fileStorage.SaveAsync(content, ProductImagesFolder, extension, ct);
         }
 
-        var oldImageUrl = product.ImageUrl;
-        product.ImageUrl = newImageUrl;
+        var oldImageUrl = product.CoverImagePath;
+        product.CoverImagePath = newImageUrl;
 
         try
         {

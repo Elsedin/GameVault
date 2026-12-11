@@ -1,32 +1,47 @@
 import { Injectable, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import {GetProductByIdQueryDto} from '../../../../../api-services/products/products-api.models';
-import {ProductsApiService} from '../../../../../api-services/products/products-api.service';
-import {AppValidators} from '../../../../../core/forms/validators';
-import {uniqueProductNameValidator} from '../validators/unique-product-name.validator';
+import {
+  GetProductByIdQueryDto,
+  ProductStatus
+} from '../../../../../api-services/products/products-api.models';
+import { ProductsApiService } from '../../../../../api-services/products/products-api.service';
+import { fromUtcDateIso } from '../../../../../core/forms/utc-date';
+import { uniqueProductNameValidator } from '../validators/unique-product-name.validator';
 
-/** Tipizirana forma proizvoda (isti oblik za dodavanje i izmjenu). */
+/** Typed product form (the same shape for add and edit). */
 export interface ProductForm {
   name: FormControl<string>;
   description: FormControl<string>;
-  price: FormControl<number | null>;
-  stockQuantity: FormControl<number | null>;
-  categoryId: FormControl<number | null>;
-  isEnabled: FormControl<boolean>;
+  releaseDate: FormControl<Date | null>;
+  publisherId: FormControl<number | null>;
+  developerStudioId: FormControl<number | null>;
+  priceBam: FormControl<number | null>;
+  status: FormControl<ProductStatus>;
+  availableLicenseCount: FormControl<number | null>;
+  isPublished: FormControl<boolean>;
+  genreIds: FormControl<number[]>;
 }
 
 /**
  * Service for creating and managing product forms.
  * Provides reusable form creation with validation for Add and Edit components.
- * Poruke grešaka prikazuje <app-fit-field-error> (core/forms/validation-messages.ts).
+ * Error messages are shown by <app-fit-field-error> (core/forms/validation-messages.ts).
  */
 @Injectable()
 export class ProductFormService {
   private api = inject(ProductsApiService);
 
-  /** isto kao ProductEntity.Constraints na backendu */
+  /** the same as ProductEntity.Constraints on the backend */
   readonly nameMaxLength = 150;
   readonly descriptionMaxLength = 1000;
+
+  readonly statusOptions: { value: ProductStatus; labelKey: string }[] = [
+    { value: ProductStatus.Draft, labelKey: 'PRODUCTS.STATUS.DRAFT' },
+    { value: ProductStatus.PendingApproval, labelKey: 'PRODUCTS.STATUS.PENDING_APPROVAL' },
+    { value: ProductStatus.Published, labelKey: 'PRODUCTS.STATUS.PUBLISHED' },
+    { value: ProductStatus.Suspended, labelKey: 'PRODUCTS.STATUS.SUSPENDED' },
+    { value: ProductStatus.Withdrawn, labelKey: 'PRODUCTS.STATUS.WITHDRAWN' }
+  ];
 
   /**
    * Create a product form with validation.
@@ -41,27 +56,32 @@ export class ProductFormService {
           Validators.minLength(3),
           Validators.maxLength(this.nameMaxLength)
         ],
-        // naziv mora biti jedinstven – provjera na serveru dok korisnik kuca (vidi validator)
         asyncValidators: [uniqueProductNameValidator(this.api, product?.id)]
       }),
       description: new FormControl(product?.description ?? '', {
         nonNullable: true,
         validators: [Validators.maxLength(this.descriptionMaxLength)]
       }),
-      price: new FormControl<number | null>(product?.price ?? null, [
-        Validators.required,
-        Validators.min(0.01),
-        Validators.max(1000000)
-      ]),
-      stockQuantity: new FormControl<number | null>(product?.stockQuantity ?? 0, [
+      releaseDate: new FormControl<Date | null>(fromUtcDateIso(product?.releaseDate)),
+      publisherId: new FormControl<number | null>(product?.publisherId ?? null),
+      developerStudioId: new FormControl<number | null>(product?.developerStudioId ?? null),
+      priceBam: new FormControl<number | null>(product?.priceBam ?? null, [
         Validators.required,
         Validators.min(0),
-        AppValidators.integer
+        Validators.max(1000000)
       ]),
-      categoryId: new FormControl<number | null>(product?.categoryId ?? null, [
-        Validators.required
-      ]),
-      isEnabled: new FormControl(product?.isEnabled ?? true, { nonNullable: true })
+      status: new FormControl<ProductStatus>(product?.status ?? ProductStatus.Draft, {
+        nonNullable: true,
+        validators: [Validators.required]
+      }),
+      availableLicenseCount: new FormControl<number | null>(
+        product?.availableLicenseCount ?? 0,
+        [Validators.required, Validators.min(0), Validators.max(1000000)]
+      ),
+      isPublished: new FormControl(product?.isPublished ?? false, { nonNullable: true }),
+      genreIds: new FormControl<number[]>(product?.genreIds ? [...product.genreIds] : [], {
+        nonNullable: true
+      })
     });
   }
 }

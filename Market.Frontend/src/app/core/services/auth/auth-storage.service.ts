@@ -70,7 +70,7 @@ export class AuthStorageService {
   }
 
   /**
-   * Login i refresh vraćaju isti oblik odgovora (tokeni + oba isteka).
+   * Login and refresh return the same response shape (tokens + both expiries).
    */
   private saveTokens(response: LoginCommandDto | RefreshTokenCommandDto): void {
     localStorage.setItem(this.ACCESS_TOKEN_KEY, response.accessToken);

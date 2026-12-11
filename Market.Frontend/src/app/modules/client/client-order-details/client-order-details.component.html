@@ -38,7 +38,7 @@
           <dt>{{ 'ORDERS.DETAILS.PAID_AT' | translate }}</dt>
           <dd>{{ order.paidAtUtc | date: 'dd.MM.yyyy HH:mm' }}</dd>
         }
-        <!-- adresa i grad iz profila kupca; null = nisu uneseni -->
+        <!-- address and city from the customer profile; null = they were not entered -->
         <dt>{{ 'ORDERS.DETAILS.ADDRESS' | translate }}</dt>
         <dd>{{ order.user.userAddress || '–' }}</dd>
         <dt>{{ 'ORDERS.DETAILS.CITY' | translate }}</dt>
@@ -70,7 +70,6 @@
               <tr>
                 <td>
                   <span class="product-name">{{ item.product.productName }}</span>
-                  <span class="product-category">{{ item.product.productCategoryName }}</span>
                 </td>
                 <td class="text-right">{{ item.unitPrice | money }}</td>
                 <td class="text-right">{{ item.quantity }}</td>

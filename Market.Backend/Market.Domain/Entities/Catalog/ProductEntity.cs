@@ -1,78 +1,48 @@
 ﻿using Market.Domain.Common;
-using Market.Domain.Entities.Sales;
 
 namespace Market.Domain.Entities.Catalog;
 
 /// <summary>
-/// Represents a product in the system.
+/// A digital game sold in the catalog.
 /// </summary>
 public class ProductEntity : BaseEntity
 {
-    /// <summary>
-    /// Name of the product.
-    /// </summary>
     public string Name { get; set; } = string.Empty;
 
-    /// <summary>
-    /// Product description. (optional)
-    /// </summary>
     public string? Description { get; set; }
 
-    /// <summary>
-    /// Price of the product.
-    /// </summary>
-    public decimal Price { get; set; }
+    public DateTime? ReleaseDate { get; set; }
+
+    public int? PublisherId { get; set; }
+
+    public PublisherEntity? Publisher { get; set; }
+
+    public int? DeveloperStudioId { get; set; }
+
+    public DeveloperStudioEntity? DeveloperStudio { get; set; }
+
+    /// <summary>Sale price in the base currency (BAM).</summary>
+    public decimal PriceBam { get; set; }
 
     /// <summary>
-    /// Quantity of the product available in stock.
+    /// Relative URL of the cover image, e.g. <c>/uploads/products/{guid}.webp</c>. (optional)
     /// </summary>
-    public int StockQuantity { get; set; }
+    public string? CoverImagePath { get; set; }
 
-    /// <summary>
-    /// Identifier of the category to which the product belongs.
-    /// </summary>
-    public int CategoryId { get; set; }
+    public ProductStatus Status { get; set; } = ProductStatus.Draft;
 
-    /// <summary>
-    /// Navigation reference to the product's category.
-    /// </summary>
-    public ProductCategoryEntity? Category { get; set; }
+    public int AvailableLicenseCount { get; set; }
 
-    /// <summary>
-    /// IsEnabled
-    /// </summary>
-    public bool IsEnabled { get; set; }
+    public bool IsPublished { get; set; }
 
-    /// <summary>
-    /// Relative URL of the uploaded product image, e.g. <c>/uploads/products/{guid}.webp</c>. (optional)
-    /// Set only by the image upload endpoint; the client shows it as <c>apiUrl + imageUrl</c>.
-    /// </summary>
-    public string? ImageUrl { get; set; }
+    public ICollection<ProductGenreEntity> ProductGenres { get; private set; } = new List<ProductGenreEntity>();
 
-
-    // Many-to-many: Users who favorited this product
-    public ICollection<UserProductFavoriteEntity> FavoritedByUsers { get; private set; } = new List<UserProductFavoriteEntity>();
-
-
-    ///// <summary>
-    ///// Collection of order items.
-    /////
-    ///// **Napomena za studente:**
-
-    ///// </summary>
-    //public IReadOnlyCollection<OrderItemEntity> Items { get; set; } = new List<OrderItemEntity>();
-
-
-    /// <summary>
-    /// Single source of truth for technical/business constraints.
-    /// Used in validators and EF configuration.
-    /// </summary>
     public static class Constraints
     {
         public const int NameMaxLength = 150;
 
         public const int DescriptionMaxLength = 1000;
 
-        public const int ImageUrlMaxLength = 500;
+        public const int CoverImagePathMaxLength = 500;
     }
 }

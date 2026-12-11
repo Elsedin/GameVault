@@ -20,7 +20,7 @@ import {materialModules} from './modules/shared/material-modules';
 import {SharedModule} from './modules/shared/shared-module';
 import { APP_LOCALE, BS_DATE_FORMATS, BsDateAdapter, registerAppLocale } from './core/locale/app-locale';
 
-// Podaci za bs-BA (decimalni zarez, nazivi mjeseci, "KM") – prije prvog formatiranja
+// Data for bs-BA (decimal comma, month names, "KM") – before the first formatting
 registerAppLocale();
 
 @NgModule({
@@ -42,11 +42,11 @@ registerAppLocale();
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
-    // Aplikacija koristi zone.js (učitan preko "polyfills" u angular.json)
+    // The application uses zone.js (loaded via "polyfills" in angular.json)
     provideZoneChangeDetection(),
     provideHttpClient(
-      // Redoslijed je bitan: zahtjev prolazi kroz interceptore ovim redom,
-      // a odgovor/greška obrnutim (errorLogging prvi vidi grešku sa servera).
+      // Order matters: a request passes through the interceptors in this order,
+      // and the response/error in reverse (errorLogging is the first to see an error from the server).
       withInterceptors([
         loadingBarInterceptor,
         authInterceptor,
@@ -54,14 +54,14 @@ registerAppLocale();
       ])
     ),
 
-    // === Lokalizacija (vidi core/locale/app-locale.ts) ===
-    // DatePipe/DecimalPipe/CurrencyPipe formatiraju po bs-BA: 1.234,56 KM
+    // === Localization (see core/locale/app-locale.ts) ===
+    // DatePipe/DecimalPipe/CurrencyPipe format using bs-BA: 1.234,56 KM
     { provide: LOCALE_ID, useValue: APP_LOCALE },
-    // {{ iznos | currency }} bez oznake valute → KM
+    // {{ amount | currency }} without a currency code → KM
     { provide: DEFAULT_CURRENCY_CODE, useValue: 'BAM' },
-    // mat-datepicker: bosanski nazivi mjeseci, ponedjeljak prvi dan, polje "19.10.2026".
-    // Adapter je zadan SAMO ovdje (root). Zato MatNativeDateModule nije u material-modules.ts:
-    // lazy modul koji ga importuje bi dobio svoj NativeDateAdapter umjesto ovog.
+    // mat-datepicker: Bosnian month names, Monday as the first day, field "19.10.2026".
+    // The adapter is provided ONLY here (root). That is why MatNativeDateModule is not in material-modules.ts:
+    // a lazy module that imported it would get its own NativeDateAdapter instead of this one.
     { provide: MAT_DATE_LOCALE, useValue: APP_LOCALE },
     { provide: DateAdapter, useClass: BsDateAdapter },
     { provide: MAT_DATE_FORMATS, useValue: BS_DATE_FORMATS },

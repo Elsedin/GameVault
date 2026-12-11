@@ -14,20 +14,20 @@ import {
 import { ErrorDto } from '../../../core/models/error-dto';
 import { ToasterService } from '../../../core/services/toaster.service';
 
-/** Imena kontrola = imena polja API-ja (greška servera na "newPassword" ide ispod polja). */
+/** Control names match the API field names (a server error on "newPassword" goes under the field). */
 interface ResetPasswordForm {
   newPassword: FormControl<string>;
-  /** samo na frontendu – ne šalje se */
+  /** frontend only — not sent to the API */
   confirmPassword: FormControl<string>;
 }
 
 /**
- * Nova lozinka (/auth/reset-password?email=...&token=...) – stranica na koju vodi link iz emaila
- * (vidi ForgotPasswordComponent).
+ * New password (/auth/reset-password?email=...&token=...) — the page the email link opens
+ * (see ForgotPasswordComponent).
  *
- * Link je nevažeći ako u adresi nema emaila ili tokena, ili ako server odbije token
- * (400 sa greškom na polju "token": istekao, već iskorišten, pogrešan). U oba slučaja stranica
- * umjesto forme prikaže isto stanje greške sa linkom za novi zahtjev.
+ * The link is invalid if the address has no email or token, or if the server rejects the token
+ * (400 with an error on the "token" field: expired, already used, or wrong). In both cases the page
+ * shows the same error state, with a link to request a new one, instead of the form.
  */
 @Component({
   selector: 'app-reset-password',
@@ -43,12 +43,12 @@ export class ResetPasswordComponent extends BaseComponent implements OnInit {
   private translate = inject(TranslateService);
 
   protected readonly passwordMinLength = PASSWORD_MIN_LENGTH;
-  /** polje "Ponovite lozinku" je u grešci i kad je greška 'passwordMismatch' na grupi */
+  /** the "Ponovite lozinku" field is in error when the group has the 'passwordMismatch' error too */
   protected readonly passwordMatcher = new CrossFieldErrorStateMatcher('passwordMismatch');
 
   email = '';
   private token = '';
-  /** nema emaila/tokena u adresi ili ih je server odbio */
+  /** the address has no email/token, or the server rejected them */
   linkInvalid = false;
 
   readonly form = new FormGroup<ResetPasswordForm>(
@@ -66,7 +66,7 @@ export class ResetPasswordComponent extends BaseComponent implements OnInit {
   );
 
   ngOnInit(): void {
-    // queryParamMap vraća već dekodirane vrijednosti (link u emailu je URL-enkodiran)
+    // queryParamMap returns already decoded values (the link in the email is URL-encoded)
     const params = this.route.snapshot.queryParamMap;
     this.email = params.get('email')?.trim() ?? '';
     this.token = params.get('token')?.trim() ?? '';
@@ -89,25 +89,25 @@ export class ResetPasswordComponent extends BaseComponent implements OnInit {
       .subscribe({
         next: () => {
           this.stopLoading();
-          // server je odjavio sve sesije korisnika → prijava novom lozinkom
+          // the server signed out all of the user's sessions → sign in with the new password
           this.toaster.success(this.translate.instant('AUTH.RESET_PASSWORD.SUCCESS'));
           this.router.navigate(['/auth/login']);
         },
         error: (err: HttpErrorResponse) => {
           if (hasTokenError(err)) {
-            // forma tu ne pomaže – treba novi link
+            // the form does not help here — a new link is needed
             this.linkInvalid = true;
             this.stopLoading();
             return;
           }
-          // npr. greška na "newPassword" → ispod polja; ostalo u banner
+          // e.g. an error on "newPassword" → under the field; the rest in the banner
           this.stopLoading(applyServerErrors(this.form, err));
         }
       });
   }
 }
 
-/** 400 sa greškom na polju "token" = link je istekao, iskorišten ili pogrešan. */
+/** 400 with an error on the "token" field = the link has expired, was already used, or is wrong. */
 function hasTokenError(err: HttpErrorResponse): boolean {
   const errors = (err.error as Partial<ErrorDto> | null)?.errors;
   return (

@@ -3,9 +3,9 @@ import { PageRequest } from './page-request';
 /**
  * Utility functions for creating common paging configurations.
  *
- * Konstante ispod su zamrznute (Object.freeze) jer ih dijele svi koji ih koriste:
- * koristi ih samo za jednokratne pozive (npr. dropdown). Lista sa paginacijom mijenja
- * page/pageSize, pa treba svoj objekat: new PageRequest() ili createPaging().
+ * The constants below are frozen (Object.freeze) because everyone who uses them shares them:
+ * use them only for one-off calls (e.g. a dropdown). A paginated list changes
+ * page/pageSize, so it needs its own object: new PageRequest() or createPaging().
  */
 
 /**

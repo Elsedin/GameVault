@@ -4,65 +4,45 @@ using Market.Domain.Entities.Identity;
 namespace Market.Domain.Entities.Sales;
 
 /// <summary>
-/// Represents a customer order in the system.
+/// A customer order. Currency and the rate used at checkout are stored on the order.
 /// </summary>
 public class OrderEntity : BaseEntity
 {
-    /// <summary>
-    /// Reference number (human-readable, e.g., ORD-20261019-1A2B3C4D).
-    /// </summary>
-    public required string ReferenceNumber { get; set; }
+    public required string OrderNumber { get; set; }
 
-    /// <summary>
-    /// ID of the user who placed the order.
-    /// </summary>
-    public required int MarketUserId { get; set; }
+    public required int UserId { get; set; }
 
-    /// <summary>
-    /// Associated user entity. (optional)
-    /// </summary>
-    public MarketUserEntity? MarketUser { get; set; }
+    public MarketUserEntity? User { get; set; }
 
-    /// <summary>
-    /// Date when the order was placed (UTC).
-    /// </summary>
     public required DateTime OrderedAtUtc { get; set; }
 
-    /// <summary>
-    /// Date when the order was paid (UTC). (optional)
-    /// </summary>
     public DateTime? PaidAtUtc { get; set; }
 
-    /// <summary>
-    /// Current status of the order.
-    /// </summary>
     public required OrderStatusType Status { get; set; }
 
-    /// <summary>
-    /// Total amount of the order in the default currency.
-    /// </summary>
+    /// <summary>Currency selected before payment (BAM or EUR). Not a foreign key.</summary>
+    public string CurrencyCode { get; set; } = "BAM";
+
+    public decimal ExchangeRateUsed { get; set; } = 1m;
+
     public required decimal TotalAmount { get; set; }
 
-    /// <summary>
-    /// Additional notes for internal or customer use. (optional)
-    /// </summary>
+    public decimal TotalAmountBam { get; set; }
+
     public string? Note { get; set; }
 
-    ///// <summary>
-    ///// Collection of order items.
-    /////
-    ///// **Napomena za studente:**
-
-    ///// </summary>
     public IReadOnlyCollection<OrderItemEntity> Items { get; set; } = new List<OrderItemEntity>();
 
-    /// <summary>
-    /// Single source of truth for technical/business constraints.
-    /// Used in validators and EF configuration.
-    /// </summary>
+    public ICollection<PaymentTransactionEntity> PaymentTransactions { get; private set; } = new List<PaymentTransactionEntity>();
+
+    public ICollection<RefundRequestEntity> RefundRequests { get; private set; } = new List<RefundRequestEntity>();
+
     public static class Constraints
     {
-        public const int ReferenceMaxLength = 30;
+        public const int OrderNumberMaxLength = 30;
+        public const int CurrencyCodeLength = 3;
+        public const int NoteMaxLength = 1000;
+        public const int RatePrecision = 18;
+        public const int RateScale = 6;
     }
 }
-

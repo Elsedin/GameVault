@@ -16,7 +16,7 @@ import { AuthFacadeService } from '../../../core/services/auth/auth-facade.servi
 import { ToasterService } from '../../../core/services/toaster.service';
 import { USER_CONSTRAINTS } from '../user-constraints';
 
-/** Forma (a): lični podaci. Imena kontrola = imena polja API-ja (PUT /api/auth/me). */
+/** Form (a): personal details. Control names match the API field names (PUT /api/auth/me). */
 interface ProfileForm {
   firstname: FormControl<string>;
   lastname: FormControl<string>;
@@ -24,24 +24,24 @@ interface ProfileForm {
   city: FormControl<string>;
 }
 
-/** Forma (b): promjena lozinke (POST /api/auth/change-password). */
+/** Form (b): password change (POST /api/auth/change-password). */
 interface ChangePasswordForm {
   currentPassword: FormControl<string>;
   newPassword: FormControl<string>;
-  /** samo na frontendu – ne šalje se */
+  /** frontend only — not sent to the API */
   confirmPassword: FormControl<string>;
 }
 
 /**
- * "Moj profil" – ista stranica za admina (/admin/profile) i kupca (/client/profile).
- * Deklarisana je u AccountModule (vidi account-module.ts).
+ * "Moj profil" — the same page for an admin (/admin/profile) and a customer (/client/profile).
+ * Declared in AccountModule (see account-module.ts).
  *
- * PRIMJER: dvije nezavisne forme na jednoj stranici.
- * (a) profil – BaseFormComponent: this.form, loadData() = GET /api/auth/me, save() = PUT /api/auth/me
- *     (email se samo prikazuje; adresu i grad koristi narudžba)
- * (b) lozinka – vlastita forma, stanje (isChangingPassword, passwordError) i submit.
- *     Server vraća NOVE tokene i odjavljuje ostale uređaje; tokene snima AuthFacadeService
- *     (kao kod refresh-a), pa ovaj korisnik ostaje prijavljen.
+ * EXAMPLE: two independent forms on one page.
+ * (a) profile — BaseFormComponent: this.form, loadData() = GET /api/auth/me, save() = PUT /api/auth/me
+ *     (email is display-only; the order uses the address and city)
+ * (b) password — its own form, state (isChangingPassword, passwordError), and submit.
+ *     The server returns NEW tokens and signs out the other devices; AuthFacadeService stores
+ *     the tokens (as it does on refresh), so this user stays signed in.
  */
 @Component({
   selector: 'app-my-profile',
@@ -61,10 +61,10 @@ export class MyProfileComponent
 
   private readonly limits = USER_CONSTRAINTS;
   protected readonly passwordMinLength = PASSWORD_MIN_LENGTH;
-  /** polje "Ponovite lozinku" je u grešci i kad je greška 'passwordMismatch' na grupi */
+  /** the "Ponovite lozinku" field is in error when the group has the 'passwordMismatch' error too */
   protected readonly passwordMatcher = new CrossFieldErrorStateMatcher('passwordMismatch');
 
-  // === (b) promjena lozinke ===
+  // === (b) password change ===
   isChangingPassword = false;
   passwordError: string | null = null;
 
@@ -88,10 +88,10 @@ export class MyProfileComponent
 
   ngOnInit(): void {
     this.form = this.createProfileForm();
-    this.initForm(true); // profil uvijek postoji → "edit" → loadData()
+    this.initForm(true); // the profile always exists → "edit" → loadData()
   }
 
-  // === (a) profil ===
+  // === (a) profile ===
 
   protected loadData(): void {
     this.startLoading();
@@ -102,7 +102,7 @@ export class MyProfileComponent
       .subscribe({
         next: (me) => {
           this.model = me;
-          // reset (a ne setValue): forma je poslije učitavanja "čista" (pristine)
+          // reset (rather than setValue): after loading, the form is "clean" (pristine)
           this.form.reset({
             firstname: me.firstname,
             lastname: me.lastname,
@@ -128,7 +128,7 @@ export class MyProfileComponent
     const command: UpdateMeCommand = {
       firstname: value.firstname.trim(),
       lastname: value.lastname.trim(),
-      // prazno polje → null (adresa i grad nisu obavezni)
+      // empty field → null (address and city are optional)
       address: value.address.trim() || null,
       city: value.city.trim() || null
     };
@@ -137,7 +137,7 @@ export class MyProfileComponent
     this.authApi.updateMe(command).subscribe({
       next: () => {
         this.stopLoading();
-        // snimljeno → forma je ponovo "čista", dugme "Sačuvaj" se gasi do sljedeće izmjene
+        // saved → the form is "clean" again, the "Sačuvaj" button stays disabled until the next edit
         this.form.markAsPristine();
         this.toaster.success(this.translate.instant('ACCOUNT.PROFILE.SAVED'));
       },
@@ -145,12 +145,12 @@ export class MyProfileComponent
     });
   }
 
-  // === (b) promjena lozinke ===
+  // === (b) password change ===
 
   /**
-   * formDirective = <form #passwordFormDirective="ngForm"> iz templatea. Poslije uspjeha zovemo
-   * formDirective.resetForm(), a ne samo passwordForm.reset(): resetForm() briše i "submitted",
-   * pa prazna obavezna polja ne pocrvene odmah nakon uspješne promjene.
+   * formDirective = <form #passwordFormDirective="ngForm"> from the template. After success we call
+   * formDirective.resetForm(), not only passwordForm.reset(): resetForm() also clears "submitted",
+   * so empty required fields do not turn red immediately after a successful change.
    */
   changePassword(formDirective: FormGroupDirective): void {
     this.passwordForm.markAllAsTouched();
@@ -172,7 +172,7 @@ export class MyProfileComponent
         },
         error: (err) => {
           this.isChangingPassword = false;
-          // pogrešna trenutna lozinka → 400 na "currentPassword" → poruka ispod tog polja
+          // wrong current password → 400 on "currentPassword" → message under that field
           this.passwordError = applyServerErrors(this.passwordForm, err);
         }
       });

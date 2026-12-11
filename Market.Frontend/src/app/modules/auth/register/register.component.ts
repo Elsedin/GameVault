@@ -14,29 +14,29 @@ import { CurrentUserService } from '../../../core/services/auth/current-user.ser
 import { isSafeReturnUrl } from '../../../core/services/auth/return-url';
 import { USER_CONSTRAINTS } from '../../account/user-constraints';
 
-/** Tipizirana forma registracije. Imena kontrola = imena polja API-ja (za applyServerErrors). */
+/** Typed registration form. Control names match the API field names (for applyServerErrors). */
 interface RegisterForm {
   firstname: FormControl<string>;
   lastname: FormControl<string>;
   email: FormControl<string>;
   password: FormControl<string>;
-  /** samo na frontendu – ne šalje se */
+  /** frontend only — not sent to the API */
   confirmPassword: FormControl<string>;
   address: FormControl<string>;
   city: FormControl<string>;
 }
 
 /**
- * Registracija kupca (/auth/register).
+ * Customer registration (/auth/register).
  *
- * - pravilo lozinke kao na backendu (AppValidators.password) + hint ispod polja
- * - CROSS-FIELD validator "lozinke se ne podudaraju" (AppValidators.passwordsMatch na grupi),
- *   greška se prikazuje ispod polja potvrde (CrossFieldErrorStateMatcher)
- * - greške servera po polju (validator na backendu, 400) → applyServerErrors
- * - zauzet email provjerava handler na backendu (treba baza podataka): 409 i poruka
- *   "Email je već registrovan." u banneru iznad forme (applyServerErrors vraća ErrorDto.message)
- * - backend odmah vraća tokene: snimaju se kao kod logina, pa i preusmjerenje radi kao login
- *   (?returnUrl ako je siguran, inače početna stranica korisnika)
+ * - password rule matching the backend (AppValidators.password) + a hint under the field
+ * - CROSS-FIELD validator "lozinke se ne podudaraju" (AppValidators.passwordsMatch on the group);
+ *   the error is shown under the confirmation field (CrossFieldErrorStateMatcher)
+ * - per-field server errors (backend validator, 400) → applyServerErrors
+ * - a taken email is checked by a handler on the backend (it needs the database): 409 and the message
+ *   "Email je već registrovan." in the banner above the form (applyServerErrors returns ErrorDto.message)
+ * - the backend returns tokens immediately: they are stored as on login, so the redirect works like login
+ *   (?returnUrl if it is safe, otherwise the user's home page)
  */
 @Component({
   selector: 'app-register',
@@ -52,7 +52,7 @@ export class RegisterComponent extends BaseComponent {
 
   private readonly limits = USER_CONSTRAINTS;
   protected readonly passwordMinLength = PASSWORD_MIN_LENGTH;
-  /** polje "Ponovite lozinku" je u grešci i kad je greška 'passwordMismatch' na grupi */
+  /** the "Ponovite lozinku" field is in error when the group has the 'passwordMismatch' error too */
   protected readonly passwordMatcher = new CrossFieldErrorStateMatcher('passwordMismatch');
 
   readonly form = new FormGroup<RegisterForm>(
@@ -90,7 +90,7 @@ export class RegisterComponent extends BaseComponent {
         validators: [Validators.maxLength(this.limits.cityMaxLength)]
       })
     },
-    // CROSS-FIELD: validator na GRUPI, jer poredi dva polja
+    // CROSS-FIELD: validator on the GROUP, because it compares two fields
     { validators: AppValidators.passwordsMatch('password', 'confirmPassword') }
   );
 
@@ -106,7 +106,7 @@ export class RegisterComponent extends BaseComponent {
       lastname: value.lastname.trim(),
       email: value.email.trim(),
       password: value.password,
-      // prazno polje → null (adresa i grad nisu obavezni)
+      // empty field → null (address and city are optional)
       address: value.address.trim() || null,
       city: value.city.trim() || null
     };
@@ -115,7 +115,7 @@ export class RegisterComponent extends BaseComponent {
     this.auth.register(payload).subscribe({
       next: () => {
         this.stopLoading();
-        // isto kao login: ?returnUrl samo ako je putanja unutar aplikacije
+        // same as login: ?returnUrl only if the path is inside the app
         const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
         if (isSafeReturnUrl(returnUrl)) {
           this.router.navigateByUrl(returnUrl);
@@ -123,7 +123,7 @@ export class RegisterComponent extends BaseComponent {
           this.router.navigate([this.currentUser.getDefaultRoute()]);
         }
       },
-      // "email" → greška ispod polja Email; opšta poruka ide u banner iznad forme
+      // "email" → error under the Email field; the general message goes in the banner above the form
       error: (err) => this.stopLoading(applyServerErrors(this.form, err))
     });
   }

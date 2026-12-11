@@ -58,7 +58,7 @@ export class OrdersApiService {
 
   /**
    * POST /Orders
-   * Create a new order (checkout – bilo koji prijavljeni korisnik).
+   * Create a new order (checkout – any signed-in user).
    * @returns { id } of the newly created order
    */
   create(payload: CreateOrderCommand): Observable<CreatedResponse> {

@@ -1,0 +1,40 @@
+<div class="admin-dashboard">
+  <header class="page-header">
+    <div class="title-section">
+      <div class="title-icon">
+        <mat-icon>dashboard</mat-icon>
+      </div>
+      <div>
+        <h1>{{ 'ADMIN_DASHBOARD.TITLE' | translate }}</h1>
+        <p class="subtitle">{{ 'ADMIN_DASHBOARD.SUBTITLE' | translate }}</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="cards-grid">
+    @for (card of cards; track card.titleKey) {
+      @if (card.link) {
+        <a class="dash-card" [routerLink]="card.link">
+          <div class="card-icon">
+            <mat-icon>{{ card.icon }}</mat-icon>
+          </div>
+          <h2>{{ card.titleKey | translate }}</h2>
+          <p>{{ card.descriptionKey | translate }}</p>
+          <span class="card-action">
+            {{ 'ADMIN_DASHBOARD.OPEN' | translate }}
+            <mat-icon>arrow_forward</mat-icon>
+          </span>
+        </a>
+      } @else {
+        <div class="dash-card is-stub" aria-disabled="true">
+          <div class="card-icon">
+            <mat-icon>{{ card.icon }}</mat-icon>
+          </div>
+          <h2>{{ card.titleKey | translate }}</h2>
+          <p>{{ card.descriptionKey | translate }}</p>
+          <span class="coming-soon">{{ 'ADMIN_DASHBOARD.COMING_SOON' | translate }}</span>
+        </div>
+      }
+    }
+  </div>
+</div>

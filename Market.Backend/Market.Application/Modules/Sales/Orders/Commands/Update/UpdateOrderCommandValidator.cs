@@ -24,8 +24,7 @@ public sealed class UpdateOrderCommandValidator : AbstractValidator<UpdateOrderC
                 .GreaterThan(0).WithMessage("Proizvod je obavezan.");
 
             item.RuleFor(i => i.Quantity)
-                .GreaterThan(0).WithMessage("Količina mora biti veća od 0.")
-                .Must(q => q == decimal.Truncate(q)).WithMessage("Količina mora biti cijeli broj.");
+                .GreaterThan(0).WithMessage("Količina mora biti veća od 0.");
         });
     }
 }

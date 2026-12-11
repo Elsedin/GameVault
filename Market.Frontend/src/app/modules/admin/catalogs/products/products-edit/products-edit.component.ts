@@ -1,23 +1,21 @@
-import {Component, DestroyRef, inject, OnInit} from '@angular/core';
-import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
-import {FormGroup} from '@angular/forms';
-import {ActivatedRoute, Router} from '@angular/router';
-import {TranslateService} from '@ngx-translate/core';
-import {forkJoin} from 'rxjs';
-import {ProductForm, ProductFormService} from '../services/product-form.service';
-import {BaseFormComponent} from '../../../../../core/components/base-classes/base-form-component';
-import {GetProductByIdQueryDto, UpdateProductCommand} from '../../../../../api-services/products/products-api.models';
-import {ProductsApiService} from '../../../../../api-services/products/products-api.service';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormGroup } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { forkJoin } from 'rxjs';
+import { CatalogLookupItemDto } from '../../../../../api-services/catalog-lookups/catalog-lookups-api.models';
+import { CatalogLookupsApiService } from '../../../../../api-services/catalog-lookups/catalog-lookups-api.service';
 import {
-  ProductCategoriesApiService
-} from '../../../../../api-services/product-categories/product-categories-api.service';
-import {ToasterService} from '../../../../../core/services/toaster.service';
-import {
-  ListProductCategoriesQueryDto
-} from '../../../../../api-services/product-categories/product-categories-api.model';
-import {allItemsPaging} from '../../../../../core/models/paging/paging-utils';
-import {applyServerErrors} from '../../../../../core/forms/server-errors';
-
+  GetProductByIdQueryDto,
+  UpdateProductCommand
+} from '../../../../../api-services/products/products-api.models';
+import { ProductsApiService } from '../../../../../api-services/products/products-api.service';
+import { BaseFormComponent } from '../../../../../core/components/base-classes/base-form-component';
+import { applyServerErrors } from '../../../../../core/forms/server-errors';
+import { toUtcDateIso } from '../../../../../core/forms/utc-date';
+import { ToasterService } from '../../../../../core/services/toaster.service';
+import { ProductForm, ProductFormService } from '../services/product-form.service';
 
 @Component({
   selector: 'app-products-edit',
@@ -28,10 +26,10 @@ import {applyServerErrors} from '../../../../../core/forms/server-errors';
 })
 export class ProductsEditComponent
   extends BaseFormComponent<GetProductByIdQueryDto, FormGroup<ProductForm>>
-  implements OnInit {
-
+  implements OnInit
+{
   private api = inject(ProductsApiService);
-  private categoriesApi = inject(ProductCategoriesApiService);
+  private lookupsApi = inject(CatalogLookupsApiService);
   protected formService = inject(ProductFormService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -40,30 +38,35 @@ export class ProductsEditComponent
   private destroyRef = inject(DestroyRef);
 
   productId!: number;
-  categories: ListProductCategoriesQueryDto[] = [];
-  /** slika se mijenja odvojeno od forme (ProductImageComponent) */
+  /** the image is changed separately from the form (ProductImageComponent) */
   imageUrl: string | null = null;
+
+  publishers: CatalogLookupItemDto[] = [];
+  studios: CatalogLookupItemDto[] = [];
+  genres: CatalogLookupItemDto[] = [];
 
   ngOnInit(): void {
     this.productId = +this.route.snapshot.params['id'];
-    this.initForm(true); // Edit mode
+    this.initForm(true);
   }
 
   protected loadData(): void {
     this.startLoading();
 
-    // Load product and categories in parallel
     forkJoin({
       product: this.api.getById(this.productId),
-      // dropdown treba SVE kategorije → allItemsPaging (default paging je 10 po stranici)
-      categories: this.categoriesApi.list({ onlyEnabled: true, paging: allItemsPaging })
+      publishers: this.lookupsApi.listPublishers(),
+      studios: this.lookupsApi.listDeveloperStudios(),
+      genres: this.lookupsApi.listGenres()
     })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: ({ product, categories }) => {
+        next: ({ product, publishers, studios, genres }) => {
+          this.publishers = publishers;
+          this.studios = studios;
+          this.genres = genres;
           this.model = product;
-          this.imageUrl = product.imageUrl;
-          this.categories = categories.items;
+          this.imageUrl = product.coverImagePath;
           this.form = this.formService.createProductForm(product);
           this.stopLoading();
         },
@@ -87,11 +90,14 @@ export class ProductsEditComponent
     const command: UpdateProductCommand = {
       name: value.name.trim(),
       description: value.description.trim() || null,
-      price: value.price ?? 0,
-      // PUT traži oba polja (bez njih 400)
-      stockQuantity: value.stockQuantity ?? 0,
-      categoryId: value.categoryId ?? 0,
-      isEnabled: value.isEnabled
+      releaseDate: toUtcDateIso(value.releaseDate),
+      publisherId: value.publisherId,
+      developerStudioId: value.developerStudioId,
+      priceBam: value.priceBam ?? 0,
+      status: value.status,
+      availableLicenseCount: value.availableLicenseCount ?? 0,
+      isPublished: value.isPublished,
+      genreIds: value.genreIds ?? []
     };
 
     this.api.update(this.productId, command).subscribe({
@@ -101,7 +107,6 @@ export class ProductsEditComponent
         this.router.navigate(['/admin/products']);
       },
       error: (err) => {
-        // greške polja idu u mat-error, opšta poruka u error-banner; forma ostaje popunjena
         this.stopLoading(applyServerErrors(this.form, err));
         console.error('Update product error:', err);
       }

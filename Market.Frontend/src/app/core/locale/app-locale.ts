@@ -4,27 +4,27 @@ import { Injectable } from '@angular/core';
 import { MAT_NATIVE_DATE_FORMATS, MatDateFormats, NativeDateAdapter } from '@angular/material/core';
 
 /**
- * Lokalizacija brojeva, datuma i valuta (DatePipe, DecimalPipe, CurrencyPipe, mat-datepicker).
+ * Localization of numbers, dates, and currencies (DatePipe, DecimalPipe, CurrencyPipe, mat-datepicker).
  *
- * Aplikacija formatira uvijek po bosanskom (bs-BA): 1.234,56 KM, 19.10.2026
- * Jezik teksta (bs/en, TranslateService) se mijenja u toku rada, ali LOCALE_ID se u Angularu
- * zadaje samo jednom, pri pokretanju – zato formati ostaju bs-BA i kad je tekst na engleskom.
+ * The app always formats using Bosnian (bs-BA): 1.234,56 KM, 19.10.2026.
+ * The text language (bs/en, TranslateService) changes at runtime, but Angular's LOCALE_ID is
+ * set only once, at startup – so the formats stay bs-BA even when the text is in English.
  *
- * Registracija i provideri su u app-module.ts.
+ * Registration and providers are in app-module.ts.
  */
 export const APP_LOCALE = 'bs-BA';
 
-/** Učitava Angularove podatke za bosanski (nazivi mjeseci, decimalni zarez, "KM" za BAM). */
+/** Loads Angular's data for Bosnian (month names, decimal comma, "KM" for BAM). */
 export function registerAppLocale(): void {
   registerLocaleData(localeBs, APP_LOCALE);
 }
 
-/** Format datuma u polju datepickera – isti kao {{ datum | date: 'dd.MM.yyyy' }} u tabelama. */
+/** Date format in the datepicker field – the same as {{ datum | date: 'dd.MM.yyyy' }} in tables. */
 const INPUT_DATE_FORMAT = 'dd.MM.yyyy';
 
 /**
- * Formati za mat-datepicker: polje prikazuje dd.MM.yyyy, ostalo (naziv mjeseca u kalendaru,
- * čitači ekrana) radi Intl po lokalu bs-BA.
+ * Formats for mat-datepicker: the field shows dd.MM.yyyy; the rest (month name in the calendar,
+ * screen readers) is done by Intl for the bs-BA locale.
  */
 export const BS_DATE_FORMATS: MatDateFormats = {
   ...MAT_NATIVE_DATE_FORMATS,
@@ -32,12 +32,12 @@ export const BS_DATE_FORMATS: MatDateFormats = {
 };
 
 /**
- * mat-datepicker adapter za bosanski format datuma.
+ * mat-datepicker adapter for the Bosnian date format.
  *
- * NativeDateAdapter formatira preko Intl-a (bs-BA → "19. 10. 2026.", a browser bez podataka
- * za bs prikaže čak "2026-10-19"), a ručno upisan tekst parsira preko Date.parse(), koji ne
- * razumije "19.10.2026". Ovdje polje uvijek prikazuje i prihvata d.M.yyyy (sa ili bez razmaka
- * i završne tačke); sve ostalo radi NativeDateAdapter.
+ * NativeDateAdapter formats through Intl (bs-BA → "19. 10. 2026.", and a browser without data
+ * for bs may even show "2026-10-19"), and it parses typed text through Date.parse(), which does not
+ * understand "19.10.2026". Here the field always displays and accepts d.M.yyyy (with or without spaces
+ * and a trailing dot); everything else is done by NativeDateAdapter.
  */
 @Injectable()
 export class BsDateAdapter extends NativeDateAdapter {
@@ -49,7 +49,7 @@ export class BsDateAdapter extends NativeDateAdapter {
         const month = Number(match[2]) - 1;
         const year = Number(match[3]);
         const date = new Date(year, month, day);
-        // 31.02.2026 bi JS pretvorio u 03.03.2026 → takav unos je neispravan datum
+        // JS would turn 31.02.2026 into 03.03.2026 → that input is an invalid date
         const sameDay =
           date.getFullYear() === year && date.getMonth() === month && date.getDate() === day;
         return sameDay ? date : this.invalid();
@@ -67,7 +67,7 @@ export class BsDateAdapter extends NativeDateAdapter {
     return super.format(date, displayFormat as object);
   }
 
-  /** Sedmica u kalendaru počinje ponedjeljkom (neki browseri ne znaju to za bs-BA). */
+  /** The calendar week starts on Monday (some browsers do not know that for bs-BA). */
   override getFirstDayOfWeek(): number {
     return 1;
   }

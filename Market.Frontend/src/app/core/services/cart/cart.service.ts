@@ -2,11 +2,11 @@ import { computed, Injectable, signal } from '@angular/core';
 import { CART_MAX_QUANTITY, CartItem, CartProduct } from './cart.models';
 
 /**
- * Korpa kupca: stanje u signalu, kopija u localStorage (ostaje nakon refresha).
+ * Customer cart: state in a signal, a copy in localStorage (survives a refresh).
  *
- * Komponente čitaju signale (items(), itemCount(), total()) i mijenjaju korpu samo kroz
- * metode ovog servisa. Stanje se nikad ne mijenja "u mjestu" – uvijek se postavlja novi niz,
- * pa signal javi promjenu svima koji ga čitaju (badge u headeru, stranica korpe, checkout).
+ * Components read the signals (items(), itemCount(), total()) and change the cart only through
+ * this service's methods. State is never mutated in place – a new array is always set,
+ * so the signal notifies everyone who reads it (header badge, cart page, checkout).
  */
 @Injectable({ providedIn: 'root' })
 export class CartService {
@@ -14,25 +14,25 @@ export class CartService {
 
   private readonly _items = signal<CartItem[]>(this.readStorage());
 
-  /** stavke korpe (readonly) */
+  /** cart items (readonly) */
   readonly items = this._items.asReadonly();
 
-  /** broj različitih proizvoda (badge u headeru) */
+  /** number of distinct products (header badge) */
   readonly itemCount = computed(() => this._items().length);
 
-  /** ukupna količina svih stavki */
+  /** total quantity of all items */
   readonly totalQuantity = computed(() =>
     this._items().reduce((sum, item) => sum + item.quantity, 0)
   );
 
-  /** ukupno u KM po cijenama iz korpe (informativno – konačni iznos računa server) */
+  /** total in KM at cart prices (informational – the server calculates the final amount) */
   readonly total = computed(() =>
     this._items().reduce((sum, item) => sum + item.price * item.quantity, 0)
   );
 
   readonly isEmpty = computed(() => this._items().length === 0);
 
-  /** Dodaje proizvod; ako je već u korpi, povećava količinu. */
+  /** Adds a product; if it is already in the cart, increases the quantity. */
   add(product: CartProduct, quantity = 1): void {
     const existing = this._items().find((i) => i.productId === product.id);
 
@@ -53,7 +53,7 @@ export class CartService {
     ]);
   }
 
-  /** Postavlja tačnu količinu (1..999). */
+  /** Sets the exact quantity (1..999). */
   setQuantity(productId: number, quantity: number): void {
     this.update(
       this._items().map((item) =>
@@ -75,13 +75,13 @@ export class CartService {
     try {
       localStorage.setItem(this.STORAGE_KEY, JSON.stringify(items));
     } catch {
-      // localStorage nije dostupan ili je pun → korpa radi do refresha stranice
+      // localStorage is unavailable or full → the cart works until the page is refreshed
     }
   }
 
   /**
-   * localStorage može sadržavati bilo šta (stara verzija aplikacije, ručna izmjena),
-   * pa zadržavamo samo ispravne stavke.
+   * localStorage can contain anything (an old app version, a manual edit),
+   * so we keep only valid items.
    */
   private readStorage(): CartItem[] {
     try {

@@ -108,7 +108,7 @@ export class AdminOrdersComponent
 
   onStatusFilterChange(status: OrderStatusType | null): void {
     this.statusFilter = status;
-    // null → buildHttpParams preskače parametar, pa backend vraća sve statuse
+    // null → buildHttpParams skips the parameter, so the backend returns every status
     this.request.status = status;
     this.request.paging.page = 1;
     this.loadPagedData();
@@ -214,7 +214,7 @@ export class AdminOrdersComponent
     return `${order.user.userFirstname} ${order.user.userLastname}`;
   }
 
-  /** "Adresa, Grad"; dio koji kupac nije unio (null) se izostavlja, a bez oba → "–". */
+  /** "Adresa, Grad"; a part the customer did not enter (null) is left out, and if both are missing → "–". */
   getCustomerAddress(order: ListOrdersQueryDto): string {
     return [order.user.userAddress, order.user.userCity].filter((part) => !!part).join(', ') || '–';
   }

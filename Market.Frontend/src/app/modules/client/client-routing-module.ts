@@ -6,7 +6,7 @@ import { ClientOrdersComponent } from './client-orders/client-orders.component';
 import { ClientOrderDetailsComponent } from './client-order-details/client-order-details.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
 
-// Rute ispod /client (guard u app-routing-module.ts: bilo koji prijavljeni korisnik)
+// Routes under /client (guard in app-routing-module.ts: any signed-in user)
 const routes: Routes = [
   {
     path: '',
@@ -16,7 +16,7 @@ const routes: Routes = [
       { path: '', component: ClientHomeComponent, pathMatch: 'full' },
       { path: 'orders', component: ClientOrdersComponent },
       { path: 'orders/:id', component: ClientOrderDetailsComponent },
-      // ista stranica kao /admin/profile (deklarisana u AccountModule)
+      // the same page as /admin/profile (declared in AccountModule)
       { path: 'profile', component: MyProfileComponent },
     ]
   }

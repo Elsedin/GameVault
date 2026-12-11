@@ -94,9 +94,15 @@
   },
   "PUBLIC": {
     "NAV": {
+      "HOME": "Početna",
+      "GAMES": "Igre",
+      "DEALS": "Ponude",
+      "ABOUT": "O nama",
       "SEARCH_PRODUCTS": "Pretraga proizvoda",
+      "SEARCH_PLACEHOLDER": "Pretraži igre...",
       "MY_ACCOUNT": "Moj nalog",
       "LOGIN": "Prijava",
+      "REGISTER": "Registracija",
       "CONVERTER": "Konvertor valuta",
       "CART": "Korpa",
       "MY_ORDERS": "Moje narudžbe",
@@ -106,21 +112,25 @@
     }
   },
   "LANDING": {
-    "HERO_TITLE": "Vaš online market",
-    "HERO_DESCRIPTION": "Pregledajte ponudu, dodajte proizvode u korpu i naručite u nekoliko koraka. Cijene možete vidjeti i u drugim valutama.",
-    "BROWSE_PRODUCTS": "Pregledaj proizvode",
+    "HERO_TITLE": "Vaša gaming destinacija",
+    "HERO_TITLE_BEFORE": "Vaša",
+    "HERO_TITLE_ACCENT": "gaming",
+    "HERO_TITLE_AFTER": "destinacija",
+    "HERO_DESCRIPTION": "Otkrij. Igraj. Uživaj.",
+    "BROWSE_PRODUCTS": "Pregledaj igre",
     "STATS_PRODUCTS": "{{count}} proizvoda",
     "STATS_CATEGORIES": "{{count}} kategorija",
     "STATS_CURRENCIES": "Cijene u više valuta",
-    "LOADING": "Učitavanje ponude...",
-    "ERROR": "Ponuda trenutno nije dostupna.",
+    "LOADING": "Učitavanje igara...",
+    "ERROR": "Katalog trenutno nije dostupan.",
     "PROMOTIONS_TITLE": "Akcijske ponude",
     "PROMOTION_MORE": "Saznaj više",
-    "CATEGORIES_TITLE": "Kategorije",
-    "NEWEST_TITLE": "Najnoviji proizvodi",
+    "CATEGORIES_TITLE": "Pregled po kategorijama",
+    "VIEW_ALL_CATEGORIES": "Prikaži sve",
+    "NEWEST_TITLE": "Popularne igre",
     "NEWEST_SUBTITLE": "Pogledajte šta je novo u ponudi",
-    "ALL_PRODUCTS": "Svi proizvodi",
-    "NO_PRODUCTS": "Trenutno nema proizvoda u ponudi.",
+    "ALL_PRODUCTS": "Prikaži sve",
+    "NO_PRODUCTS": "Trenutno nema igara u ponudi.",
     "CTA_TITLE": "Spremni za kupovinu?",
     "CTA_TEXT": "Prijavite se da biste naručili i pratili svoje narudžbe.",
     "CTA_BUTTON": "Prijavite se"
@@ -198,10 +208,22 @@
     "HOME": {
       "TITLE": "Dobrodošli",
       "LOGGED_IN_AS": "Prijavljeni ste kao {{email}}.",
-      "DESCRIPTION": "Pregledajte svoje narudžbe ili ponudu proizvoda.",
-      "SEARCH_PRODUCTS": "Pretraga proizvoda",
-      "LOGOUT": "Odjava",
-      "MY_ORDERS": "Moje narudžbe"
+      "DESCRIPTION": "Vaš GameVault početni ekran. Otvorite narudžbe ili katalog; dodatni widgeti dolaze kasnije.",
+      "COMING_SOON": "Uskoro",
+      "CARDS": {
+        "ORDERS": {
+          "TITLE": "Moje narudžbe",
+          "DESCRIPTION": "Pregled historije kupovina i statusa narudžbi."
+        },
+        "CATALOG": {
+          "TITLE": "Pregled igara",
+          "DESCRIPTION": "Istražite objavljene digitalne igre u katalogu."
+        },
+        "PAYMENTS": {
+          "TITLE": "Plaćanja",
+          "DESCRIPTION": "Ovdje će biti historija plaćanja i povrata."
+        }
+      }
     },
     "ORDERS": {
       "TITLE": "Moje narudžbe",
@@ -219,12 +241,11 @@
     "TITLE": "Admin Panel",
     "ROLES": {
       "ADMIN": "Administrator",
-      "MANAGER": "Menadžer",
-      "EMPLOYEE": "Zaposlenik"
+      "CUSTOMER": "Kupac"
     },
     "MENU": {
+      "DASHBOARD": "Kontrolna tabla",
       "CATALOG": "KATALOG",
-      "CATEGORIES": "Kategorije Proizvoda",
       "PRODUCTS": "Proizvodi",
       "ORDERS_SECTION": "NARUDŽBE",
       "ORDERS": "Pregled Narudžbi",
@@ -232,63 +253,133 @@
       "SETTINGS": "Postavke",
       "MY_PROFILE": "Moj profil",
       "LOGOUT": "Odjava",
-      "PROMOTIONS": "Promocije",
       "EXCHANGE_RATES": "Kursna lista"
+    }
+  },
+  "ADMIN_DASHBOARD": {
+    "TITLE": "Kontrolna tabla",
+    "SUBTITLE": "Pregled GameVault modula. Kartice s linkom otvaraju postojeće stranice; ostale su placeholderi.",
+    "OPEN": "Otvori",
+    "COMING_SOON": "Uskoro",
+    "CARDS": {
+      "ORDERS": {
+        "TITLE": "Narudžbe",
+        "DESCRIPTION": "Pregled i upravljanje narudžbama kupaca."
+      },
+      "PAYMENTS": {
+        "TITLE": "Plaćanja",
+        "DESCRIPTION": "Ovdje će biti transakcije i Stripe aktivnost."
+      },
+      "CATALOG": {
+        "TITLE": "Katalog",
+        "DESCRIPTION": "Pregled i uređivanje digitalnih igara u katalogu."
+      },
+      "ACQUISITIONS": {
+        "TITLE": "Nabavke",
+        "DESCRIPTION": "Zahtjevi za nabavku i prijem (acquisition flow)."
+      },
+      "LICENSES": {
+        "TITLE": "Licence",
+        "DESCRIPTION": "Inventar digitalnih licenci i dostupnost."
+      },
+      "APPROVALS": {
+        "TITLE": "Odobrenja",
+        "DESCRIPTION": "Zahtjevi na čekanju za nabavku i objavu."
+      }
     }
   },
   "ADMIN_SETTINGS": {
     "TITLE": "Postavke",
-    "EMPTY": "Ovdje dolaze postavke aplikacije (npr. podaci o firmi, podrazumijevana valuta, pravila poslovanja). Lični podaci i lozinka su na stranici „Moj profil”."
-  },
-  "PRODUCT_CATEGORIES": {
-    "TITLE": "Kategorije Proizvoda",
-    "SUBTITLE": "Upravljanje kategorijama proizvoda",
-    "SEARCH_PLACEHOLDER": "Pretraži kategorije",
-    "SEARCH_INPUT_PLACEHOLDER": "Unesite naziv kategorije...",
-    "ONLY_ENABLED": "Samo Aktivne",
-    "NEW_CATEGORY": "Nova Kategorija",
-    "ADD_NEW": "Dodaj Kategoriju",
-    "LOADING": "Učitavanje kategorija...",
-    "NO_DATA": "Nema kategorija za prikaz",
-    "NO_DATA_FILTER": "Nema rezultata za pretragu",
-    "TABLE": {
-      "NAME": "Naziv",
-      "STATUS": "Status",
-      "ENABLED": "Aktivna",
-      "DISABLED": "Neaktivna",
-      "ACTIONS": "Akcije"
+    "SUBTITLE": "Zajedničke admin postavke. Sekcije su stubovi dok featurei ne uvedu persistenciju.",
+    "STUB_BANNER": "Stub UI — vrijednosti se još ne snimaju na server.",
+    "STUB_SAVED": "Postavke su lokalno zadržane (persistencija dolazi kasnije).",
+    "SAVE": "Sačuvaj",
+    "NAV": {
+      "GENERAL": "Opšte",
+      "CATALOG": "Katalog",
+      "APPROVAL": "Odobrenja",
+      "ACQUISITION": "Nabavka",
+      "NOTIFICATIONS": "Notifikacije",
+      "DISPLAY": "Prikaz",
+      "SALES": "Prodaja"
     },
-    "ACTIONS": {
-      "EDIT_TOOLTIP": "Uredi kategoriju",
-      "DELETE_TOOLTIP": "Obriši kategoriju"
+    "GENERAL": {
+      "TITLE": "Opšte",
+      "DESCRIPTION": "Jezik, timezone i format datuma za admin iskustvo.",
+      "LANGUAGE": "Jezik",
+      "LANG_EN": "Engleski",
+      "LANG_BS": "Bosanski",
+      "TIMEZONE": "Vremenska zona",
+      "TZ_SARAJEVO": "Europe/Sarajevo",
+      "TZ_UTC": "UTC",
+      "TZ_BERLIN": "Europe/Berlin",
+      "DATE_FORMAT": "Format datuma",
+      "DATE_DMY": "dd.MM.yyyy",
+      "DATE_YMD": "yyyy-MM-dd",
+      "DATE_MDY": "MM/dd/yyyy"
     },
-    "FORM": {
-      "NAME": "Naziv Kategorije",
-      "NAME_PLACEHOLDER": "Unesite naziv kategorije",
-      "LOADING": "Učitavanje...",
-      "CANCEL": "Otkaži",
-      "SAVE": "Sačuvaj",
-      "UPDATE": "Ažuriraj",
-      "CREATE_TITLE": "Nova kategorija",
-      "EDIT_TITLE": "Uredi kategoriju",
-      "IS_ENABLED": "Aktivna (vidljiva kupcima)"
+    "CATALOG": {
+      "TITLE": "Katalog",
+      "DESCRIPTION": "Podrazumijevane opcije za digitalni katalog i listu proizvoda.",
+      "PAGE_SIZE": "Podrazumijevana veličina stranice",
+      "SHOW_DRAFTS": "Prikaži nacrte u admin listi",
+      "REQUIRE_COVER": "Zahtijevaj cover sliku prije objave"
     },
-    "DIALOGS": {
-      "DELETE_TITLE": "Brisanje Kategorije",
-      "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati kategoriju \"{{name}}\"? Ovo će također obrisati sve proizvode u ovoj kategoriji.",
-      "CONFIRM_ENABLE": "Da li ste sigurni da želite aktivirati kategoriju \"{{name}}\"?",
-      "CONFIRM_DISABLE": "Da li ste sigurni da želite deaktivirati kategoriju \"{{name}}\"?",
-      "SUCCESS_CREATE": "Kategorija uspješno kreirana.",
-      "SUCCESS_UPDATE": "Kategorija uspješno ažurirana.",
-      "SUCCESS_DELETE": "Kategorija uspješno obrisana.",
-      "SUCCESS_ENABLE": "Kategorija \"{{name}}\" je uspješno aktivirana.",
-      "SUCCESS_DISABLE": "Kategorija \"{{name}}\" je uspješno deaktivirana.",
-      "ERROR_CREATE": "Greška pri kreiranju kategorije.",
-      "ERROR_UPDATE": "Greška pri ažuriranju kategorije.",
-      "ERROR_DELETE": "Greška pri brisanju kategorije.",
-      "ERROR_TOGGLE": "Greška pri promjeni statusa kategorije \"{{name}}\".",
-      "ERROR_LOAD": "Greška pri učitavanju kategorije.",
-      "ERROR_LOAD_LIST": "Greška pri učitavanju kategorija."
+    "APPROVAL": {
+      "TITLE": "Odobrenja",
+      "DESCRIPTION": "Pravila za objavu proizvoda i odobrenje nabavke.",
+      "REQUIRE_PUBLISH": "Zahtijevaj odobrenje prije objave proizvoda",
+      "REQUIRE_ACQUISITION": "Zahtijevaj odobrenje za zahtjeve nabavke",
+      "AUTO_APPROVE_BELOW": "Automatski odobri nabavku ispod",
+      "AUTO_APPROVE_HINT": "Ostavi prazno da isključiš auto-odobrenje po iznosu."
+    },
+    "ACQUISITION": {
+      "TITLE": "Nabavka",
+      "DESCRIPTION": "Podrazumijevane vrijednosti za dobavljače i pakete licenci.",
+      "LEAD_TIME": "Podrazumijevani lead time (dani)",
+      "LEAD_TIME_HINT": "Očekivani dani od zahtjeva do isporuke licenci.",
+      "MIN_BATCH": "Minimalna veličina paketa licenci",
+      "PARTIAL": "Dozvoli djelimično ispunjenje zahtjeva"
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Notifikacije",
+      "DESCRIPTION": "Obavještenja za odobrenja, niske licence i in-app poruke.",
+      "EMAIL_APPROVAL": "Email kada stavka čeka odobrenje",
+      "EMAIL_LICENSES": "Email kada je broj licenci nizak",
+      "LOW_THRESHOLD": "Prag niskih licenci",
+      "IN_APP": "Prikaži in-app notifikacije"
+    },
+    "DISPLAY": {
+      "TITLE": "Prikaz",
+      "DESCRIPTION": "Gustina admin UI-a i preferencije prikaza kataloga.",
+      "COMPACT_TABLES": "Kompaktni redovi u tabelama",
+      "THUMBNAILS": "Prikaži thumbnailove proizvoda u listama",
+      "STICKY_HEADER": "Lijepljenje headera na admin stranicama"
+    },
+    "SALES": {
+      "TITLE": "Prodaja",
+      "DESCRIPTION": "Valuta, plaćanje i pravila povrata za sales flow. Uz svaku transakciju čuvaju se iznos, valuta i kurs.",
+      "BASE_CURRENCY": "Osnovna valuta",
+      "BASE_CURRENCY_HINT": "Cijene u katalogu su u BAM. Konverzija u EUR koristi kursnu listu.",
+      "SUPPORTED_CURRENCIES": "Podržane valute plaćanja",
+      "SUPPORTED_CURRENCIES_HINT": "BAM je uvijek dostupan. EUR se može ponuditi na checkoutu prije plaćanja.",
+      "CURRENCY_BAM": "BAM (KM)",
+      "CURRENCY_EUR": "EUR",
+      "ROUNDING": "Zaokruživanje pri konverziji",
+      "ROUND_TWO": "Dvije decimale (half up)",
+      "ROUND_BANKERS": "Bankarsko zaokruživanje (half to even)",
+      "ROUNDING_HINT": "Primjenjuje se pri pretvaranju BAM cijena u EUR na checkoutu.",
+      "ALLOW_CURRENCY_CHANGE": "Dozvoli promjenu valute prije plaćanja",
+      "ALLOW_CURRENCY_CHANGE_HINT": "Nakon uspješnog plaćanja originalni iznos, valuta i kurs ostaju nepromijenjeni.",
+      "PAYMENT_METHODS": "Načini plaćanja",
+      "PAYMENT_STRIPE": "Stripe kartično plaćanje",
+      "PAYMENT_METHODS_HINT": "Naplata ide preko Stripe test/live ključeva koji su van repozitorija.",
+      "REFUND_WINDOW": "Rok za povrat (dani)",
+      "REFUND_WINDOW_HINT": "Kupac može zatražiti povrat u ovom broju dana od kupovine (podrazumijevano 14).",
+      "FULL_REFUND_ONLY": "Samo potpuni povrat",
+      "FULL_REFUND_ONLY_HINT": "Djelimični povrati nisu dozvoljeni. Povrat ide u originalnoj valuti i kursu.",
+      "BLOCK_DUPLICATE_REFUND": "Blokiraj novi zahtjev ako već postoji aktivan ili uspješan",
+      "BLOCK_DUPLICATE_REFUND_HINT": "Sprječava drugi zahtjev za povrat za istu plaćenu narudžbu."
     }
   },
   "PRODUCTS": {
@@ -303,11 +394,17 @@
     "NO_DATA_FILTER": "Nema rezultata za pretragu",
     "TABLE": {
       "NAME": "Naziv",
-      "CATEGORY": "Kategorija",
-      "PRICE": "Cijena (KM)",
-      "STOCK": "Zaliha",
-      "ACTIVE": "Aktivan",
+      "PRICE": "Cijena (BAM)",
+      "STATUS": "Status",
+      "PUBLISHED": "Objavljeno",
       "ACTIONS": "Akcije"
+    },
+    "STATUS": {
+      "DRAFT": "Nacrt",
+      "PENDING_APPROVAL": "Čeka odobrenje",
+      "PUBLISHED": "Objavljeno",
+      "SUSPENDED": "Suspendovano",
+      "WITHDRAWN": "Povučeno"
     },
     "ACTIONS": {
       "EDIT_TOOLTIP": "Uredi proizvod",
@@ -326,15 +423,20 @@
       "NAME_PLACEHOLDER": "Unesite naziv proizvoda",
       "DESCRIPTION": "Opis",
       "DESCRIPTION_PLACEHOLDER": "Unesite opis proizvoda",
-      "PRICE": "Cijena",
+      "RELEASE_DATE": "Datum izlaska",
+      "PUBLISHER": "Izdavač",
+      "STUDIO": "Developer studio",
+      "NONE": "— Nije odabrano —",
+      "STATUS": "Status",
+      "AVAILABLE_LICENSES": "Dostupne licence",
+      "GENRES": "Žanrovi",
+      "GENRES_HINT": "Odaberite jedan ili više žanrova (ProductGenres).",
+      "PRICE": "Cijena (BAM)",
       "PRICE_PLACEHOLDER": "0.00",
-      "CATEGORY": "Kategorija",
-      "STOCK": "Zaliha",
-      "STOCK_PLACEHOLDER": "0",
       "CANCEL": "Otkaži",
       "SAVE": "Sačuvaj",
       "UPDATE": "Ažuriraj",
-      "IS_ENABLED": "Aktivan (vidljiv kupcima)",
+      "IS_PUBLISHED": "Objavljeno (vidljivo u katalogu)",
       "NAME_CHECKING": "Provjera naziva...",
       "NAME_TAKEN": "Proizvod sa ovim nazivom već postoji."
     },
@@ -351,8 +453,8 @@
       "CONFIRM_CANCEL": "Da li želite otkazati izmjene i vratiti se nazad?",
       "ERROR_LOAD": "Proizvod nije pronađen ili se ne može učitati.",
       "ERROR_LOAD_LIST": "Greška pri učitavanju proizvoda.",
-      "ERROR_LOAD_CATEGORIES": "Greška pri učitavanju kategorija.",
-      "SUCCESS_CREATE_ADD_IMAGE": "Proizvod je kreiran. Sada mu možete dodati sliku."
+      "ERROR_LOAD_LOOKUPS": "Nije moguće učitati izdavače, studije ili žanrove.",
+      "SUCCESS_CREATE_ADD_IMAGE": "Proizvod je kreiran. Sada mu možete dodati cover sliku."
     },
     "IMAGE": {
       "TITLE": "Slika proizvoda",
@@ -368,33 +470,6 @@
       "DELETED": "Slika je obrisana.",
       "DELETE_TITLE": "Brisanje slike",
       "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati sliku proizvoda?"
-    }
-  },
-  "PROMOTIONS": {
-    "TITLE": "Promocije",
-    "SEARCH": "Pretraži po naslovu",
-    "FILTER_ACTIVE": "Status",
-    "ACTIVE": "Aktivne",
-    "INACTIVE": "Neaktivne",
-    "NEW": "Nova promocija",
-    "PERIOD": "Period",
-    "NO_DATA": "Nema promocija za prikaz",
-    "ADD_TITLE": "Nova promocija",
-    "EDIT_TITLE": "Uredi promociju",
-    "SAVED": "Promocija je sačuvana.",
-    "DELETED": "Promocija je obrisana.",
-    "FORM": {
-      "TITLE": "Naslov",
-      "IMAGE_URL": "URL slike",
-      "IMAGE_URL_HINT": "Apsolutna adresa slike (https://...)",
-      "TARGET_URL": "Odredište (opciono)",
-      "TARGET_URL_HINT": "Ruta aplikacije (/search?categoryId=1) ili https:// adresa",
-      "STARTS_AT": "Početak",
-      "ENDS_AT": "Kraj",
-      "DATE_OPTIONAL": "Prazno = bez ograničenja",
-      "SORT_ORDER": "Redoslijed",
-      "SORT_ORDER_HINT": "Manji broj se prikazuje prije",
-      "IS_ACTIVE": "Aktivna (prikazuje se na početnoj stranici)"
     }
   },
   "ORDERS": {

@@ -22,9 +22,9 @@ import { ToasterService } from '../services/toaster.service';
  * - Re-throws errors so components can handle them
  */
 export const errorLoggingInterceptor: HttpInterceptorFn = (req, next) => {
-  // ToasterService/TranslateService uzimamo tek kad zatrebaju, ne odmah:
-  // TranslateService i sam koristi HttpClient (učitava /i18n/*.json), pa bi ga rani
-  // inject() u interceptoru mogao uvesti u kružnu zavisnost (NG0200).
+  // ToasterService/TranslateService are taken only when needed, not immediately:
+  // TranslateService itself uses HttpClient (it loads /i18n/*.json), so an early
+  // inject() in the interceptor could pull it into a circular dependency (NG0200).
   const injector = inject(Injector);
 
   return next(req).pipe(

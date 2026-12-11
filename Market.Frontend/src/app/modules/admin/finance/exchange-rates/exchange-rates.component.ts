@@ -23,16 +23,16 @@ import { DialogButton, DialogType } from '../../../shared/models/dialog-config.m
 
 interface ExchangeRateForm {
   currencyCode: FormControl<string | null>;
-  /** koliko KM vrijedi 1 jedinica valute; > 0, najviše 6 decimala */
+  /** how many KM one unit of the currency is worth; > 0, at most 6 decimals */
   rateToBase: FormControl<number | null>;
   validFromUtc: FormControl<Date | null>;
 }
 
 /**
- * Kursna lista (/admin/exchange-rates): istorija kurseva, ručni unos, brisanje i
- * preuzimanje kurseva sa ECB-a (POST /Currencies/rates/refresh).
+ * Exchange rates (/admin/exchange-rates): rate history, manual entry, delete, and
+ * fetching rates from the ECB (POST /Currencies/rates/refresh).
  *
- * Kursevi se ne mijenjaju: novi kurs važi od svog datuma, a stari ostaje za konverzije u prošlosti.
+ * Rates are not edited: a new rate applies from its date, and the old one stays for conversions in the past.
  */
 @Component({
   selector: 'app-exchange-rates',
@@ -53,7 +53,7 @@ export class ExchangeRatesComponent
 
   readonly displayedColumns = ['currencyCode', 'rateToBase', 'validFromUtc', 'source', 'actions'];
 
-  /** valute koje mogu imati kurs (sve osim bazne KM), i one koje još nemaju kurs */
+  /** currencies that can have a rate (everything except the base KM), including those that do not have a rate yet */
   currencies: ListCurrenciesQueryDto[] = [];
 
   readonly currencyFilter = new FormControl<string | null>(null);
@@ -62,7 +62,7 @@ export class ExchangeRatesComponent
     currencyCode: new FormControl<string | null>(null, [Validators.required]),
     rateToBase: new FormControl<number | null>(null, [
       Validators.required,
-      // najmanji pozitivan broj sa 6 decimala
+      // smallest positive number with 6 decimals
       Validators.min(0.000001),
       AppValidators.maxDecimals(6)
     ]),
@@ -107,8 +107,8 @@ export class ExchangeRatesComponent
   }
 
   /**
-   * FormGroupDirective (iz templatea) je potreban za resetForm(): reset() same forme ne briše
-   * "submitted" stanje, pa bi prazna obavezna polja odmah bila crvena.
+   * FormGroupDirective (from the template) is needed for resetForm(): reset() of the form alone does not clear
+   * the "submitted" state, so empty required fields would turn red immediately.
    */
   addRate(formDirective: FormGroupDirective): void {
     if (this.rateForm.invalid || this.isSavingRate) {
@@ -120,7 +120,7 @@ export class ExchangeRatesComponent
     const command: CreateExchangeRateCommand = {
       currencyCode: value.currencyCode ?? '',
       rateToBase: value.rateToBase ?? 0,
-      // kalendarski dan kao UTC ponoć (core/forms/utc-date.ts)
+      // calendar day as UTC midnight (core/forms/utc-date.ts)
       validFromUtc: toUtcDateIso(value.validFromUtc) ?? ''
     };
 
@@ -131,7 +131,7 @@ export class ExchangeRatesComponent
       next: () => {
         this.isSavingRate = false;
         this.toaster.success(this.translate.instant('EXCHANGE_RATES.SAVED'));
-        // ista valuta ostaje odabrana (često se unosi više kurseva iste valute)
+        // the same currency stays selected (several rates for the same currency are often entered)
         formDirective.resetForm({
           currencyCode: value.currencyCode,
           rateToBase: null,
@@ -168,7 +168,7 @@ export class ExchangeRatesComponent
       });
   }
 
-  /** "Osvježi s ECB": backend preuzme kurseve; 409 = izvor kurseva nije uključen u konfiguraciji. */
+  /** "Osvježi s ECB": the backend fetches the rates; 409 = the rate source is not enabled in configuration. */
   refreshFromProvider(): void {
     this.isRefreshing = true;
 
@@ -192,7 +192,7 @@ export class ExchangeRatesComponent
       },
       error: (err: HttpErrorResponse) => {
         this.isRefreshing = false;
-        // poruka sa backenda kaže kako se izvor uključuje (appsettings)
+        // the message from the backend says how the source is enabled (appsettings)
         this.dialogHelper
           .open({
             type: err.status === 409 ? DialogType.WARNING : DialogType.ERROR,
@@ -207,7 +207,7 @@ export class ExchangeRatesComponent
 
   private onRatesChanged(): void {
     this.loadPagedData();
-    // javni dio (pipe "money", konvertor) treba nove kurseve
+    // the public area (the "money" pipe, the converter) needs the new rates
     this.currencyService.reload();
   }
 

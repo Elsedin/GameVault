@@ -12,7 +12,7 @@ export interface LoginCommand {
 
 /**
  * Response for POST /api/auth/login
- * Corresponds to: LoginCommandDto.cs (isti oblik kao odgovor na refresh)
+ * Corresponds to: LoginCommandDto.cs (same shape as the refresh response)
  */
 export interface LoginCommandDto {
   accessToken: string;
@@ -63,29 +63,29 @@ export interface LogoutCommand {
 }
 
 /**
- * Command for POST /api/auth/register (anonimno)
+ * Command for POST /api/auth/register (anonymous)
  * Corresponds to: RegisterCommand.cs
- * Novi korisnik je kupac (bez uloga). Greške po polju: email ("Email je već registrovan."), password, ...
+ * The new user is a customer (no roles). Per-field errors: email ("Email je već registrovan."), password, ...
  */
 export interface RegisterCommand {
   firstname: string;
   lastname: string;
   email: string;
-  /** najmanje 8 znakova, bar jedno slovo i jedna cifra (AppValidators.password) */
+  /** at least 8 characters, at least one letter and one digit (AppValidators.password) */
   password: string;
   address?: string | null;
   city?: string | null;
 }
 
 /**
- * Response for POST /api/auth/register → 201 + tokeni (korisnik je odmah prijavljen).
- * Isti oblik kao odgovor na login.
+ * Response for POST /api/auth/register → 201 + tokens (the user is signed in immediately).
+ * Same shape as the login response.
  */
 export type RegisterCommandDto = LoginCommandDto;
 
 /**
- * Command for POST /api/auth/forgot-password (anonimno) → uvijek 204,
- * i kad nalog ne postoji (odgovor ne otkriva koji emailovi su registrovani).
+ * Command for POST /api/auth/forgot-password (anonymous) → always 204,
+ * even when the account does not exist (the response does not reveal which emails are registered).
  * Corresponds to: ForgotPasswordCommand.cs
  */
 export interface ForgotPasswordCommand {
@@ -93,9 +93,9 @@ export interface ForgotPasswordCommand {
 }
 
 /**
- * Command for POST /api/auth/reset-password (anonimno) → 204.
- * email i token dolaze iz linka u emailu (/auth/reset-password?email=...&token=...).
- * Nevažeći/istekao/iskorišten token → 400 sa greškom na polju "token".
+ * Command for POST /api/auth/reset-password (anonymous) → 204.
+ * email and token come from the link in the email (/auth/reset-password?email=...&token=...).
+ * An invalid, expired, or already used token → 400 with an error on the "token" field.
  * Corresponds to: ResetPasswordCommand.cs
  */
 export interface ResetPasswordCommand {
@@ -105,7 +105,7 @@ export interface ResetPasswordCommand {
 }
 
 /**
- * Response for GET /api/auth/me – profil prijavljenog korisnika.
+ * Response for GET /api/auth/me – profile of the signed-in user.
  * Corresponds to: GetMeQueryDto.cs
  */
 export interface GetMeQueryDto {
@@ -113,16 +113,14 @@ export interface GetMeQueryDto {
   email: string;
   firstname: string;
   lastname: string;
-  /** null = korisnik još nije unio adresu */
+  /** null = the user has not entered an address yet */
   address: string | null;
   city: string | null;
   isAdmin: boolean;
-  isManager: boolean;
-  isEmployee: boolean;
 }
 
 /**
- * Command for PUT /api/auth/me → 204. Email se ovdje ne mijenja.
+ * Command for PUT /api/auth/me → 204. Email is not changed here.
  * Corresponds to: UpdateMeCommand.cs
  */
 export interface UpdateMeCommand {
@@ -133,8 +131,8 @@ export interface UpdateMeCommand {
 }
 
 /**
- * Command for POST /api/auth/change-password → 200 + NOVI tokeni.
- * Pogrešna trenutna lozinka → 400 na polju "currentPassword".
+ * Command for POST /api/auth/change-password → 200 + NEW tokens.
+ * A wrong current password → 400 on the "currentPassword" field.
  * Corresponds to: ChangePasswordCommand.cs
  */
 export interface ChangePasswordCommand {
@@ -143,7 +141,7 @@ export interface ChangePasswordCommand {
 }
 
 /**
- * Response for POST /api/auth/change-password: novi par tokena za trenutnu sesiju
- * (server je opozvao sve ostale sesije). Isti oblik kao odgovor na refresh.
+ * Response for POST /api/auth/change-password: a new token pair for the current session
+ * (the server revoked all other sessions). Same shape as the refresh response.
  */
 export type ChangePasswordCommandDto = RefreshTokenCommandDto;
