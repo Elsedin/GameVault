@@ -543,3 +543,6 @@ http-client.private.env.json
 
 # Lokalne projektne upute (ne idu u repo)
 /upute
+
+# Accidental local dump of source comments (not part of the app)
+/comment-scan.txt
