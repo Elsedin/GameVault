@@ -16,14 +16,13 @@ interface SettingsNavItem {
   id: SettingsSectionId;
   labelKey: string;
   icon: string;
-  /** Elsedin's Sales stub — shown but not owned by Adel */
-  isSalesStub?: boolean;
 }
 
 /**
  * Shared admin Settings shell (/admin/settings).
- * Adel sections: General, Catalog, Approval, Acquisition, Notifications, Display (stub UI).
- * Sales: placeholder for Elsedin. Persistence comes later with feature work.
+ * Adel: General, Catalog, Approval, Acquisition, Notifications, Display (stub UI).
+ * Elsedin: Sales (stub UI — currencies, payment, refund rules).
+ * Persistence comes later with feature work.
  */
 @Component({
   selector: 'app-admin-settings',
@@ -44,7 +43,12 @@ export class AdminSettingsComponent {
     { id: 'acquisition', labelKey: 'ADMIN_SETTINGS.NAV.ACQUISITION', icon: 'local_shipping' },
     { id: 'notifications', labelKey: 'ADMIN_SETTINGS.NAV.NOTIFICATIONS', icon: 'notifications' },
     { id: 'display', labelKey: 'ADMIN_SETTINGS.NAV.DISPLAY', icon: 'display_settings' },
-    { id: 'sales', labelKey: 'ADMIN_SETTINGS.NAV.SALES', icon: 'point_of_sale', isSalesStub: true },
+    { id: 'sales', labelKey: 'ADMIN_SETTINGS.NAV.SALES', icon: 'point_of_sale' },
+  ];
+
+  readonly roundingModes = [
+    { value: 'twoDecimals', labelKey: 'ADMIN_SETTINGS.SALES.ROUND_TWO' },
+    { value: 'bankers', labelKey: 'ADMIN_SETTINGS.SALES.ROUND_BANKERS' },
   ];
 
   readonly languages = [
@@ -99,6 +103,24 @@ export class AdminSettingsComponent {
     compactTables: new FormControl(false, { nonNullable: true }),
     showProductThumbnails: new FormControl(true, { nonNullable: true }),
     stickyAdminHeader: new FormControl(true, { nonNullable: true }),
+  });
+
+  /**
+   * Sales rules from the project brief:
+   * base BAM, supported BAM+EUR, currency change only before payment,
+   * Stripe payment, refund within 14 days, full refund only,
+   * no new refund if an active/successful one already exists.
+   */
+  readonly salesForm = new FormGroup({
+    baseCurrency: new FormControl({ value: 'BAM', disabled: true }, { nonNullable: true }),
+    supportBam: new FormControl({ value: true, disabled: true }, { nonNullable: true }),
+    supportEur: new FormControl(true, { nonNullable: true }),
+    roundingMode: new FormControl<string>('twoDecimals', { nonNullable: true }),
+    allowCurrencyChangeBeforePayment: new FormControl(true, { nonNullable: true }),
+    stripeCardEnabled: new FormControl(true, { nonNullable: true }),
+    refundWindowDays: new FormControl<number>(14, { nonNullable: true }),
+    fullRefundOnly: new FormControl({ value: true, disabled: true }, { nonNullable: true }),
+    blockDuplicateRefundRequests: new FormControl(true, { nonNullable: true }),
   });
 
   selectSection(id: SettingsSectionId): void {

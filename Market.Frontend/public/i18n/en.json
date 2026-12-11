@@ -290,7 +290,7 @@
   },
   "ADMIN_SETTINGS": {
     "TITLE": "Settings",
-    "SUBTITLE": "Shared admin settings shell. Adel sections are stubs for now; Sales belongs to Elsedin.",
+    "SUBTITLE": "Shared admin settings. Section values are stubs until each feature persists them.",
     "STUB_BANNER": "Stub UI — values are not persisted to the server yet.",
     "STUB_SAVED": "Settings kept locally for now (persistence comes later).",
     "SAVE": "Save",
@@ -358,8 +358,28 @@
     },
     "SALES": {
       "TITLE": "Sales",
-      "DESCRIPTION": "Orders, payments, and storefront sales settings — owned by Elsedin.",
-      "COMING_SOON": "Coming soon (Elsedin)"
+      "DESCRIPTION": "Currency, payment, and refund rules for the sales flow. Amount, currency, and exchange rate are stored with each transaction.",
+      "BASE_CURRENCY": "Base currency",
+      "BASE_CURRENCY_HINT": "Catalog prices are stored in BAM. Conversion to EUR uses the exchange-rate list.",
+      "SUPPORTED_CURRENCIES": "Supported payment currencies",
+      "SUPPORTED_CURRENCIES_HINT": "BAM is always available. EUR can be offered at checkout before payment.",
+      "CURRENCY_BAM": "BAM (KM)",
+      "CURRENCY_EUR": "EUR",
+      "ROUNDING": "Conversion rounding",
+      "ROUND_TWO": "Two decimal places (half up)",
+      "ROUND_BANKERS": "Banker's rounding (half to even)",
+      "ROUNDING_HINT": "Applied when converting BAM prices to EUR at checkout.",
+      "ALLOW_CURRENCY_CHANGE": "Allow currency change before payment",
+      "ALLOW_CURRENCY_CHANGE_HINT": "After a successful payment the original amount, currency, and rate stay fixed.",
+      "PAYMENT_METHODS": "Payment methods",
+      "PAYMENT_STRIPE": "Stripe card payments",
+      "PAYMENT_METHODS_HINT": "Card charges go through Stripe test/live keys configured outside the repository.",
+      "REFUND_WINDOW": "Refund window (days)",
+      "REFUND_WINDOW_HINT": "Customer may request a refund within this many days after purchase (default 14).",
+      "FULL_REFUND_ONLY": "Full refund only",
+      "FULL_REFUND_ONLY_HINT": "Partial refunds are not allowed. Refund uses the original currency and rate.",
+      "BLOCK_DUPLICATE_REFUND": "Block new refund if one is already active or successful",
+      "BLOCK_DUPLICATE_REFUND_HINT": "Prevents a second refund request for the same paid order."
     }
   },
   "PRODUCTS": {

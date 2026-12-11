@@ -18,7 +18,6 @@
           type="button"
           class="nav-item"
           [class.is-active]="activeSection === item.id"
-          [class.is-sales]="item.isSalesStub"
           (click)="selectSection(item.id)"
         >
           <mat-icon>{{ item.icon }}</mat-icon>
@@ -257,15 +256,88 @@
         </div>
       }
 
-      <!-- SALES (Elsedin stub) -->
+      <!-- SALES (Elsedin) -->
       @if (activeSection === 'sales') {
-        <div class="section-card sales-stub">
+        <div class="section-card">
           <h2>{{ 'ADMIN_SETTINGS.SALES.TITLE' | translate }}</h2>
           <p class="section-desc">{{ 'ADMIN_SETTINGS.SALES.DESCRIPTION' | translate }}</p>
-          <div class="coming-soon">
-            <mat-icon>hourglass_empty</mat-icon>
-            <span>{{ 'ADMIN_SETTINGS.SALES.COMING_SOON' | translate }}</span>
-          </div>
+
+          <form [formGroup]="salesForm" (ngSubmit)="saveStub('sales')" class="settings-form">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'ADMIN_SETTINGS.SALES.BASE_CURRENCY' | translate }}</mat-label>
+              <input matInput formControlName="baseCurrency" />
+              <mat-hint>{{ 'ADMIN_SETTINGS.SALES.BASE_CURRENCY_HINT' | translate }}</mat-hint>
+            </mat-form-field>
+
+            <div class="field-group">
+              <span class="field-group-label">{{ 'ADMIN_SETTINGS.SALES.SUPPORTED_CURRENCIES' | translate }}</span>
+              <div class="toggle-row">
+                <mat-slide-toggle formControlName="supportBam">
+                  {{ 'ADMIN_SETTINGS.SALES.CURRENCY_BAM' | translate }}
+                </mat-slide-toggle>
+              </div>
+              <div class="toggle-row">
+                <mat-slide-toggle formControlName="supportEur">
+                  {{ 'ADMIN_SETTINGS.SALES.CURRENCY_EUR' | translate }}
+                </mat-slide-toggle>
+              </div>
+              <p class="field-hint">{{ 'ADMIN_SETTINGS.SALES.SUPPORTED_CURRENCIES_HINT' | translate }}</p>
+            </div>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'ADMIN_SETTINGS.SALES.ROUNDING' | translate }}</mat-label>
+              <mat-select formControlName="roundingMode">
+                @for (mode of roundingModes; track mode.value) {
+                  <mat-option [value]="mode.value">{{ mode.labelKey | translate }}</mat-option>
+                }
+              </mat-select>
+              <mat-hint>{{ 'ADMIN_SETTINGS.SALES.ROUNDING_HINT' | translate }}</mat-hint>
+            </mat-form-field>
+
+            <div class="toggle-row">
+              <mat-slide-toggle formControlName="allowCurrencyChangeBeforePayment">
+                {{ 'ADMIN_SETTINGS.SALES.ALLOW_CURRENCY_CHANGE' | translate }}
+              </mat-slide-toggle>
+            </div>
+            <p class="field-hint">{{ 'ADMIN_SETTINGS.SALES.ALLOW_CURRENCY_CHANGE_HINT' | translate }}</p>
+
+            <div class="field-group">
+              <span class="field-group-label">{{ 'ADMIN_SETTINGS.SALES.PAYMENT_METHODS' | translate }}</span>
+              <div class="toggle-row">
+                <mat-slide-toggle formControlName="stripeCardEnabled">
+                  {{ 'ADMIN_SETTINGS.SALES.PAYMENT_STRIPE' | translate }}
+                </mat-slide-toggle>
+              </div>
+              <p class="field-hint">{{ 'ADMIN_SETTINGS.SALES.PAYMENT_METHODS_HINT' | translate }}</p>
+            </div>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'ADMIN_SETTINGS.SALES.REFUND_WINDOW' | translate }}</mat-label>
+              <input matInput type="number" formControlName="refundWindowDays" min="1" step="1" />
+              <mat-hint>{{ 'ADMIN_SETTINGS.SALES.REFUND_WINDOW_HINT' | translate }}</mat-hint>
+            </mat-form-field>
+
+            <div class="toggle-row">
+              <mat-slide-toggle formControlName="fullRefundOnly">
+                {{ 'ADMIN_SETTINGS.SALES.FULL_REFUND_ONLY' | translate }}
+              </mat-slide-toggle>
+            </div>
+            <p class="field-hint">{{ 'ADMIN_SETTINGS.SALES.FULL_REFUND_ONLY_HINT' | translate }}</p>
+
+            <div class="toggle-row">
+              <mat-slide-toggle formControlName="blockDuplicateRefundRequests">
+                {{ 'ADMIN_SETTINGS.SALES.BLOCK_DUPLICATE_REFUND' | translate }}
+              </mat-slide-toggle>
+            </div>
+            <p class="field-hint">{{ 'ADMIN_SETTINGS.SALES.BLOCK_DUPLICATE_REFUND_HINT' | translate }}</p>
+
+            <div class="form-actions">
+              <button type="submit" mat-raised-button color="primary">
+                <mat-icon>save</mat-icon>
+                {{ 'ADMIN_SETTINGS.SAVE' | translate }}
+              </button>
+            </div>
+          </form>
         </div>
       }
     </section>

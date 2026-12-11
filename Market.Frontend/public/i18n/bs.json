@@ -290,7 +290,7 @@
   },
   "ADMIN_SETTINGS": {
     "TITLE": "Postavke",
-    "SUBTITLE": "Zajednički Settings shell. Adelove sekcije su stubovi; Sales pripada Elsedinu.",
+    "SUBTITLE": "Zajedničke admin postavke. Sekcije su stubovi dok featurei ne uvedu persistenciju.",
     "STUB_BANNER": "Stub UI — vrijednosti se još ne snimaju na server.",
     "STUB_SAVED": "Postavke su lokalno zadržane (persistencija dolazi kasnije).",
     "SAVE": "Sačuvaj",
@@ -358,8 +358,28 @@
     },
     "SALES": {
       "TITLE": "Prodaja",
-      "DESCRIPTION": "Narudžbe, plaćanja i sales postavke — Elsedinov dio.",
-      "COMING_SOON": "Uskoro (Elsedin)"
+      "DESCRIPTION": "Valuta, plaćanje i pravila povrata za sales flow. Uz svaku transakciju čuvaju se iznos, valuta i kurs.",
+      "BASE_CURRENCY": "Osnovna valuta",
+      "BASE_CURRENCY_HINT": "Cijene u katalogu su u BAM. Konverzija u EUR koristi kursnu listu.",
+      "SUPPORTED_CURRENCIES": "Podržane valute plaćanja",
+      "SUPPORTED_CURRENCIES_HINT": "BAM je uvijek dostupan. EUR se može ponuditi na checkoutu prije plaćanja.",
+      "CURRENCY_BAM": "BAM (KM)",
+      "CURRENCY_EUR": "EUR",
+      "ROUNDING": "Zaokruživanje pri konverziji",
+      "ROUND_TWO": "Dvije decimale (half up)",
+      "ROUND_BANKERS": "Bankarsko zaokruživanje (half to even)",
+      "ROUNDING_HINT": "Primjenjuje se pri pretvaranju BAM cijena u EUR na checkoutu.",
+      "ALLOW_CURRENCY_CHANGE": "Dozvoli promjenu valute prije plaćanja",
+      "ALLOW_CURRENCY_CHANGE_HINT": "Nakon uspješnog plaćanja originalni iznos, valuta i kurs ostaju nepromijenjeni.",
+      "PAYMENT_METHODS": "Načini plaćanja",
+      "PAYMENT_STRIPE": "Stripe kartično plaćanje",
+      "PAYMENT_METHODS_HINT": "Naplata ide preko Stripe test/live ključeva koji su van repozitorija.",
+      "REFUND_WINDOW": "Rok za povrat (dani)",
+      "REFUND_WINDOW_HINT": "Kupac može zatražiti povrat u ovom broju dana od kupovine (podrazumijevano 14).",
+      "FULL_REFUND_ONLY": "Samo potpuni povrat",
+      "FULL_REFUND_ONLY_HINT": "Djelimični povrati nisu dozvoljeni. Povrat ide u originalnoj valuti i kursu.",
+      "BLOCK_DUPLICATE_REFUND": "Blokiraj novi zahtjev ako već postoji aktivan ili uspješan",
+      "BLOCK_DUPLICATE_REFUND_HINT": "Sprječava drugi zahtjev za povrat za istu plaćenu narudžbu."
     }
   },
   "PRODUCTS": {
