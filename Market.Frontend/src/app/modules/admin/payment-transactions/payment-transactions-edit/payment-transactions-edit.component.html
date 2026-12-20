@@ -1,0 +1,137 @@
+<div class="container">
+  <div class="header-card mat-elevation-z2">
+    <h1>{{ 'PAYMENT_TRANSACTIONS.EDIT.TITLE' | translate }}</h1>
+  </div>
+
+  <div class="form-card mat-elevation-z2">
+    @if (form) {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div *ngIf="errorMessage" class="error-banner">
+          <mat-icon>error</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+
+        <div *ngIf="moneyLocked" class="error-banner">
+          <mat-icon>lock</mat-icon>
+          <span>{{ 'PAYMENT_TRANSACTIONS.FORM.MONEY_LOCKED' | translate }}</span>
+        </div>
+
+        <div *ngIf="form.hasError('bamRate') && (form.touched || form.controls.exchangeRateUsed.dirty || form.controls.currencyCode.dirty)" class="error-banner">
+          <mat-icon>error</mat-icon>
+          <span>{{ 'PAYMENT_TRANSACTIONS.FORM.BAM_RATE' | translate }}</span>
+        </div>
+        <div *ngIf="form.hasError('eurAmountBam') && (form.touched || form.controls.amountBam.dirty || form.controls.currencyCode.dirty)" class="error-banner">
+          <mat-icon>error</mat-icon>
+          <span>{{ 'PAYMENT_TRANSACTIONS.FORM.EUR_AMOUNT_BAM' | translate }}</span>
+        </div>
+        <div *ngIf="form.hasError('bamAmountBam') && (form.touched || form.controls.amountBam.dirty || form.controls.amount.dirty || form.controls.currencyCode.dirty)" class="error-banner">
+          <mat-icon>error</mat-icon>
+          <span>{{ 'PAYMENT_TRANSACTIONS.FORM.BAM_AMOUNT_BAM' | translate }}</span>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'PAYMENT_TRANSACTIONS.FORM.ORDER' | translate }}</mat-label>
+          <mat-select formControlName="orderId">
+            @for (order of orders; track order.id) {
+              <mat-option [value]="order.id">{{ order.referenceNumber }} (#{{ order.id }})</mat-option>
+            }
+          </mat-select>
+          <mat-error><app-fit-field-error [control]="form.controls.orderId" /></mat-error>
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'PAYMENT_TRANSACTIONS.FORM.PROVIDER' | translate }}</mat-label>
+            <input matInput formControlName="provider" [maxlength]="formService.providerMaxLength" />
+            <mat-error><app-fit-field-error [control]="form.controls.provider" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'PAYMENT_TRANSACTIONS.FORM.PROVIDER_PAYMENT_ID' | translate }}</mat-label>
+            <input matInput formControlName="providerPaymentId" [maxlength]="formService.providerPaymentIdMaxLength" />
+            <mat-error><app-fit-field-error [control]="form.controls.providerPaymentId" /></mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'PAYMENT_TRANSACTIONS.FORM.STATUS' | translate }}</mat-label>
+            <mat-select formControlName="status">
+              @for (opt of formService.statusOptions; track opt.value) {
+                <mat-option [value]="opt.value">{{ opt.labelKey | translate }}</mat-option>
+              }
+            </mat-select>
+            <mat-error><app-fit-field-error [control]="form.controls.status" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'PAYMENT_TRANSACTIONS.FORM.CURRENCY' | translate }}</mat-label>
+            <mat-select formControlName="currencyCode" (selectionChange)="onCurrencyChange()">
+              @for (code of formService.currencyOptions; track code) {
+                <mat-option [value]="code">{{ code }}</mat-option>
+              }
+            </mat-select>
+            <mat-error><app-fit-field-error [control]="form.controls.currencyCode" /></mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'PAYMENT_TRANSACTIONS.FORM.AMOUNT' | translate }}</mat-label>
+            <input matInput type="number" formControlName="amount" step="0.01" (change)="onAmountChange()" />
+            <mat-error><app-fit-field-error [control]="form.controls.amount" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'PAYMENT_TRANSACTIONS.FORM.RATE' | translate }}</mat-label>
+            <input matInput type="number" formControlName="exchangeRateUsed" step="0.000001" />
+            <mat-hint>{{ 'PAYMENT_TRANSACTIONS.FORM.RATE_HINT' | translate }}</mat-hint>
+            <mat-error><app-fit-field-error [control]="form.controls.exchangeRateUsed" /></mat-error>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'PAYMENT_TRANSACTIONS.FORM.AMOUNT_BAM' | translate }}</mat-label>
+          <input matInput type="number" formControlName="amountBam" step="0.01" />
+          <span matTextPrefix>BAM&nbsp;</span>
+          <mat-hint>{{ 'PAYMENT_TRANSACTIONS.FORM.AMOUNT_BAM_HINT' | translate }}</mat-hint>
+          <mat-error><app-fit-field-error [control]="form.controls.amountBam" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'PAYMENT_TRANSACTIONS.FORM.FAILURE_REASON' | translate }}</mat-label>
+          <textarea matInput formControlName="failureReason" rows="3" [maxlength]="formService.failureReasonMaxLength"></textarea>
+          <mat-error><app-fit-field-error [control]="form.controls.failureReason" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'PAYMENT_TRANSACTIONS.FORM.COMPLETED_AT' | translate }}</mat-label>
+          <input matInput type="datetime-local" formControlName="completedAtUtc" />
+          <mat-error><app-fit-field-error [control]="form.controls.completedAtUtc" /></mat-error>
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button type="button" mat-stroked-button (click)="onCancel()" [disabled]="isLoading">
+            <mat-icon>close</mat-icon>
+            {{ 'PAYMENT_TRANSACTIONS.FORM.CANCEL' | translate }}
+          </button>
+
+          <button
+            type="submit"
+            mat-raised-button
+            color="primary"
+            [disabled]="form.invalid || isLoading"
+          >
+            <mat-icon>save</mat-icon>
+            {{ 'PAYMENT_TRANSACTIONS.FORM.UPDATE' | translate }}
+          </button>
+        </div>
+      </form>
+    }
+
+    <div *ngIf="isLoading && !form" class="loading-overlay">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>{{ 'PAYMENT_TRANSACTIONS.EDIT.LOADING' | translate }}</p>
+    </div>
+  </div>
+</div>
