@@ -249,6 +249,7 @@
       "PRODUCTS": "Products",
       "ORDERS_SECTION": "ORDERS",
       "ORDERS": "Orders Overview",
+      "PAYMENT_TRANSACTIONS": "Payment transactions",
       "SYSTEM": "SYSTEM",
       "SETTINGS": "Settings",
       "MY_PROFILE": "My profile",
@@ -268,7 +269,7 @@
       },
       "PAYMENTS": {
         "TITLE": "Payments",
-        "DESCRIPTION": "Payment transactions and Stripe activity will appear here."
+        "DESCRIPTION": "Review payment transactions, amounts, currencies, and exchange rates."
       },
       "CATALOG": {
         "TITLE": "Catalog",
@@ -470,6 +471,79 @@
       "DELETED": "The image was deleted.",
       "DELETE_TITLE": "Delete image",
       "DELETE_MESSAGE": "Are you sure you want to delete the product image?"
+    }
+  },
+  "PAYMENT_TRANSACTIONS": {
+    "TITLE": "Payment transactions",
+    "SEARCH_PLACEHOLDER": "Search transactions",
+    "SEARCH_INPUT_PLACEHOLDER": "Order number or provider payment id...",
+    "FILTER_STATUS": "Status",
+    "FILTER_CURRENCY": "Currency",
+    "ALL_STATUSES": "All statuses",
+    "ALL_CURRENCIES": "All currencies",
+    "CLEAR_FILTERS": "Clear filters",
+    "NEW": "New transaction",
+    "LOADING": "Loading payment transactions...",
+    "NO_DATA": "No payment transactions to display",
+    "NO_DATA_FILTER": "No payment transactions match your filters",
+    "TABLE": {
+      "ORDER": "Order",
+      "CUSTOMER": "Customer",
+      "STATUS": "Status",
+      "AMOUNT": "Amount",
+      "RATE": "Rate",
+      "AMOUNT_BAM": "Amount (BAM)",
+      "CREATED": "Created",
+      "ACTIONS": "Actions"
+    },
+    "STATUS": {
+      "PENDING": "Pending",
+      "SUCCEEDED": "Succeeded",
+      "FAILED": "Failed",
+      "CANCELLED": "Cancelled"
+    },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Edit transaction",
+      "DELETE_TOOLTIP": "Delete transaction"
+    },
+    "ADD": {
+      "TITLE": "Add payment transaction",
+      "SAVING": "Saving transaction..."
+    },
+    "EDIT": {
+      "TITLE": "Edit payment transaction",
+      "LOADING": "Loading transaction..."
+    },
+    "FORM": {
+      "ORDER": "Order",
+      "PROVIDER": "Provider",
+      "PROVIDER_PAYMENT_ID": "Provider payment id",
+      "STATUS": "Status",
+      "CURRENCY": "Currency",
+      "AMOUNT": "Amount",
+      "RATE": "Exchange rate used",
+      "RATE_HINT": "BAM must use rate 1.",
+      "AMOUNT_BAM": "Amount in BAM",
+      "AMOUNT_BAM_HINT": "For BAM this equals the charged amount. For EUR enter the BAM equivalent.",
+      "FAILURE_REASON": "Failure reason",
+      "COMPLETED_AT": "Completed at",
+      "CANCEL": "Cancel",
+      "SAVE": "Save",
+      "UPDATE": "Update",
+      "BAM_RATE": "BAM transactions must use exchange rate 1.",
+      "EUR_AMOUNT_BAM": "EUR transactions need an amount in BAM greater than 0.",
+      "BAM_AMOUNT_BAM": "For BAM, the BAM amount must equal the charged amount.",
+      "MONEY_LOCKED": "A succeeded payment cannot change amount, currency, exchange rate, or order."
+    },
+    "DIALOGS": {
+      "DELETE_MESSAGE": "Are you sure you want to delete payment transaction \"{{name}}\"?",
+      "SUCCESS_CREATE": "Payment transaction created successfully.",
+      "SUCCESS_UPDATE": "Payment transaction updated successfully.",
+      "SUCCESS_DELETE": "Payment transaction deleted successfully.",
+      "ERROR_DELETE": "Error deleting payment transaction.",
+      "ERROR_LOAD": "The payment transaction was not found or could not be loaded.",
+      "ERROR_LOAD_LIST": "Error loading payment transactions.",
+      "ERROR_LOAD_ORDERS": "Could not load orders."
     }
   },
   "ORDERS": {

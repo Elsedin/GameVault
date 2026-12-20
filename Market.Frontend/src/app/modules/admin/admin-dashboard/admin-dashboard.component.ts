@@ -30,7 +30,7 @@ export class AdminDashboardComponent {
       titleKey: 'ADMIN_DASHBOARD.CARDS.PAYMENTS.TITLE',
       descriptionKey: 'ADMIN_DASHBOARD.CARDS.PAYMENTS.DESCRIPTION',
       icon: 'payments',
-      link: null,
+      link: '/admin/payment-transactions',
     },
     {
       titleKey: 'ADMIN_DASHBOARD.CARDS.CATALOG.TITLE',

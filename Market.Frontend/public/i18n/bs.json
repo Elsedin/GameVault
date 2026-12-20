@@ -249,6 +249,7 @@
       "PRODUCTS": "Proizvodi",
       "ORDERS_SECTION": "NARUDŽBE",
       "ORDERS": "Pregled Narudžbi",
+      "PAYMENT_TRANSACTIONS": "Platne transakcije",
       "SYSTEM": "SISTEM",
       "SETTINGS": "Postavke",
       "MY_PROFILE": "Moj profil",
@@ -268,7 +269,7 @@
       },
       "PAYMENTS": {
         "TITLE": "Plaćanja",
-        "DESCRIPTION": "Ovdje će biti transakcije i Stripe aktivnost."
+        "DESCRIPTION": "Pregled platnih transakcija, iznosa, valuta i kurseva."
       },
       "CATALOG": {
         "TITLE": "Katalog",
@@ -470,6 +471,79 @@
       "DELETED": "Slika je obrisana.",
       "DELETE_TITLE": "Brisanje slike",
       "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati sliku proizvoda?"
+    }
+  },
+  "PAYMENT_TRANSACTIONS": {
+    "TITLE": "Platne transakcije",
+    "SEARCH_PLACEHOLDER": "Pretraži transakcije",
+    "SEARCH_INPUT_PLACEHOLDER": "Broj narudžbe ili provider payment id...",
+    "FILTER_STATUS": "Status",
+    "FILTER_CURRENCY": "Valuta",
+    "ALL_STATUSES": "Svi statusi",
+    "ALL_CURRENCIES": "Sve valute",
+    "CLEAR_FILTERS": "Očisti filtere",
+    "NEW": "Nova transakcija",
+    "LOADING": "Učitavanje platnih transakcija...",
+    "NO_DATA": "Nema platnih transakcija za prikaz",
+    "NO_DATA_FILTER": "Nema transakcija koje odgovaraju filterima",
+    "TABLE": {
+      "ORDER": "Narudžba",
+      "CUSTOMER": "Kupac",
+      "STATUS": "Status",
+      "AMOUNT": "Iznos",
+      "RATE": "Kurs",
+      "AMOUNT_BAM": "Iznos (BAM)",
+      "CREATED": "Kreirano",
+      "ACTIONS": "Akcije"
+    },
+    "STATUS": {
+      "PENDING": "Na čekanju",
+      "SUCCEEDED": "Uspješno",
+      "FAILED": "Neuspješno",
+      "CANCELLED": "Otkazano"
+    },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Uredi transakciju",
+      "DELETE_TOOLTIP": "Obriši transakciju"
+    },
+    "ADD": {
+      "TITLE": "Dodaj platnu transakciju",
+      "SAVING": "Snimanje transakcije..."
+    },
+    "EDIT": {
+      "TITLE": "Uredi platnu transakciju",
+      "LOADING": "Učitavanje transakcije..."
+    },
+    "FORM": {
+      "ORDER": "Narudžba",
+      "PROVIDER": "Provider",
+      "PROVIDER_PAYMENT_ID": "Provider payment id",
+      "STATUS": "Status",
+      "CURRENCY": "Valuta",
+      "AMOUNT": "Iznos",
+      "RATE": "Korišteni kurs",
+      "RATE_HINT": "BAM mora koristiti kurs 1.",
+      "AMOUNT_BAM": "Iznos u BAM",
+      "AMOUNT_BAM_HINT": "Za BAM ovo je jednako naplaćenom iznosu. Za EUR unesi BAM protuvrijednost.",
+      "FAILURE_REASON": "Razlog neuspjeha",
+      "COMPLETED_AT": "Završeno",
+      "CANCEL": "Odustani",
+      "SAVE": "Snimi",
+      "UPDATE": "Ažuriraj",
+      "BAM_RATE": "BAM transakcije moraju koristiti kurs 1.",
+      "EUR_AMOUNT_BAM": "EUR transakcije trebaju iznos u BAM veći od 0.",
+      "BAM_AMOUNT_BAM": "Za BAM, iznos u BAM mora biti jednak naplaćenom iznosu.",
+      "MONEY_LOCKED": "Uspješno plaćanje ne može mijenjati iznos, valutu, kurs ni narudžbu."
+    },
+    "DIALOGS": {
+      "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati platnu transakciju \"{{name}}\"?",
+      "SUCCESS_CREATE": "Platna transakcija je uspješno kreirana.",
+      "SUCCESS_UPDATE": "Platna transakcija je uspješno ažurirana.",
+      "SUCCESS_DELETE": "Platna transakcija je uspješno obrisana.",
+      "ERROR_DELETE": "Greška pri brisanju platne transakcije.",
+      "ERROR_LOAD": "Platna transakcija nije pronađena ili se nije mogla učitati.",
+      "ERROR_LOAD_LIST": "Greška pri učitavanju platnih transakcija.",
+      "ERROR_LOAD_ORDERS": "Narudžbe se nisu mogle učitati."
     }
   },
   "ORDERS": {

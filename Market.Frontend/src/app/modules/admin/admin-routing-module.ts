@@ -12,6 +12,9 @@ import {AdminSettingsComponent} from './admin-settings/admin-settings.component'
 import {OrderEditComponent} from './orders/order-edit/order-edit.component';
 import {ExchangeRatesComponent} from './finance/exchange-rates/exchange-rates.component';
 import {unsavedChangesGuard} from '../shared/guards/unsaved-changes.guard';
+import { PaymentTransactionsComponent } from './payment-transactions/payment-transactions.component';
+import { PaymentTransactionsAddComponent } from './payment-transactions/payment-transactions-add/payment-transactions-add.component';
+import { PaymentTransactionsEditComponent } from './payment-transactions/payment-transactions-edit/payment-transactions-edit.component';
 
 const routes: Routes = [
   {
@@ -48,6 +51,20 @@ const routes: Routes = [
         path: 'orders/:id/edit',
         component: OrderEditComponent,
         canDeactivate: [unsavedChangesGuard],
+      },
+
+      // PAYMENT TRANSACTIONS
+      {
+        path: 'payment-transactions',
+        component: PaymentTransactionsComponent,
+      },
+      {
+        path: 'payment-transactions/add',
+        component: PaymentTransactionsAddComponent,
+      },
+      {
+        path: 'payment-transactions/:id/edit',
+        component: PaymentTransactionsEditComponent,
       },
 
       // FINANCE
