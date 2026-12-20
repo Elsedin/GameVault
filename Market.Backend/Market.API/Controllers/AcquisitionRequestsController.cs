@@ -1,3 +1,4 @@
+using Market.Application.Modules.Acquisition.AcquisitionRequests.Commands.Create;
 using Market.Application.Modules.Acquisition.AcquisitionRequests.Queries.GetById;
 using Market.Application.Modules.Acquisition.AcquisitionRequests.Queries.List;
 using Market.Shared.Constants;
@@ -5,13 +6,21 @@ using Market.Shared.Constants;
 namespace Market.API.Controllers;
 
 /// <summary>
-/// Acquisition requests (admin). Read endpoints for list and details.
+/// Acquisition requests (admin). Create, list and details.
 /// </summary>
 [ApiController]
 [Route("[controller]")]
 [Authorize(Policy = PolicyNames.Admin)]
 public class AcquisitionRequestsController(ISender sender) : ControllerBase
 {
+    [HttpPost]
+    public async Task<ActionResult<int>> Create(CreateAcquisitionRequestCommand command, CancellationToken ct)
+    {
+        int id = await sender.Send(command, ct);
+
+        return CreatedAtAction(nameof(GetById), new { id }, new { id });
+    }
+
     [HttpGet("{id:int}")]
     public async Task<GetAcquisitionRequestByIdQueryDto> GetById(int id, CancellationToken ct)
     {
