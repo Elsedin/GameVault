@@ -555,6 +555,7 @@
     "FILTER_STATUS": "Status",
     "ALL_STATUSES": "Svi statusi",
     "CLEAR_FILTERS": "Očisti filtere",
+    "NEW": "Novi zahtjev",
     "LOADING": "Učitavanje zahtjeva za nabavku...",
     "NO_DATA": "Nema zahtjeva za nabavku za prikaz",
     "NO_DATA_FILTER": "Nema zahtjeva koji odgovaraju filterima",
@@ -565,7 +566,8 @@
       "LICENSES": "Licence",
       "COST": "Procijenjeni trošak",
       "STATUS": "Status",
-      "CREATED": "Kreirano"
+      "CREATED": "Kreirano",
+      "ACTIONS": "Akcije"
     },
     "STATUS": {
       "DRAFT": "Nacrt",
@@ -575,8 +577,50 @@
       "RETURNED_FOR_EDIT": "Vraćeno na izmjenu",
       "COMPLETED": "Završeno"
     },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Uredi zahtjev",
+      "DELETE_TOOLTIP": "Obriši zahtjev",
+      "DRAFT_ONLY": "Samo Draft zahtjevi se mogu mijenjati ili brisati"
+    },
+    "ADD": {
+      "TITLE": "Dodaj zahtjev za nabavku",
+      "SAVING": "Snimanje zahtjeva..."
+    },
+    "EDIT": {
+      "TITLE": "Uredi zahtjev za nabavku",
+      "LOADING": "Učitavanje zahtjeva..."
+    },
+    "FORM": {
+      "PRODUCT_NAME": "Naziv proizvoda",
+      "DESCRIPTION": "Opis",
+      "RELEASE_DATE": "Datum izlaska",
+      "PUBLISHER": "Izdavač",
+      "STUDIO": "Studio",
+      "SUPPLIER": "Dobavljač",
+      "NONE": "— Nema —",
+      "LICENSES": "Količina licenci",
+      "COST": "Procijenjeni trošak",
+      "ITEMS": "Stavke",
+      "ADD_ITEM": "Dodaj stavku",
+      "REMOVE_ITEM": "Ukloni stavku",
+      "ITEM_PRODUCT": "Proizvod",
+      "ITEM_TITLE": "Naziv",
+      "ITEM_QTY": "Količina",
+      "ITEM_COST": "Jedinična cijena",
+      "CANCEL": "Odustani",
+      "SAVE": "Snimi",
+      "UPDATE": "Ažuriraj",
+      "NOT_DRAFT": "Samo Draft zahtjevi se mogu mijenjati."
+    },
     "DIALOGS": {
-      "ERROR_LOAD_LIST": "Greška pri učitavanju zahtjeva za nabavku."
+      "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati zahtjev za nabavku \"{{name}}\"?",
+      "SUCCESS_CREATE": "Zahtjev za nabavku je uspješno kreiran.",
+      "SUCCESS_UPDATE": "Zahtjev za nabavku je uspješno ažuriran.",
+      "SUCCESS_DELETE": "Zahtjev za nabavku je uspješno obrisan.",
+      "ERROR_DELETE": "Greška pri brisanju zahtjeva za nabavku.",
+      "ERROR_LOAD": "Zahtjev za nabavku nije pronađen ili se nije mogao učitati.",
+      "ERROR_LOAD_LIST": "Greška pri učitavanju zahtjeva za nabavku.",
+      "ERROR_LOAD_LOOKUPS": "Podaci za formu se nisu mogli učitati."
     }
   },
   "ORDERS": {
