@@ -19,6 +19,7 @@ import { AdminSettingsComponent } from './admin-settings/admin-settings.componen
 import { PaymentTransactionsComponent } from './payment-transactions/payment-transactions.component';
 import { PaymentTransactionsAddComponent } from './payment-transactions/payment-transactions-add/payment-transactions-add.component';
 import { PaymentTransactionsEditComponent } from './payment-transactions/payment-transactions-edit/payment-transactions-edit.component';
+import { AcquisitionRequestsComponent } from './acquisition-requests/acquisition-requests.component';
 
 
 @NgModule({
@@ -39,6 +40,7 @@ import { PaymentTransactionsEditComponent } from './payment-transactions/payment
     PaymentTransactionsComponent,
     PaymentTransactionsAddComponent,
     PaymentTransactionsEditComponent,
+    AcquisitionRequestsComponent,
   ],
   imports: [
     AdminRoutingModule,

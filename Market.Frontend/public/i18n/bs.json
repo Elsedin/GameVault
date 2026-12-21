@@ -250,6 +250,8 @@
       "ORDERS_SECTION": "NARUDŽBE",
       "ORDERS": "Pregled Narudžbi",
       "PAYMENT_TRANSACTIONS": "Platne transakcije",
+      "ACQUISITION": "NABAVKA",
+      "ACQUISITION_REQUESTS": "Zahtjevi za nabavku",
       "SYSTEM": "SISTEM",
       "SETTINGS": "Postavke",
       "MY_PROFILE": "Moj profil",
@@ -544,6 +546,37 @@
       "ERROR_LOAD": "Platna transakcija nije pronađena ili se nije mogla učitati.",
       "ERROR_LOAD_LIST": "Greška pri učitavanju platnih transakcija.",
       "ERROR_LOAD_ORDERS": "Narudžbe se nisu mogle učitati."
+    }
+  },
+  "ACQUISITION_REQUESTS": {
+    "TITLE": "Zahtjevi za nabavku",
+    "SEARCH_PLACEHOLDER": "Pretraži zahtjeve",
+    "SEARCH_INPUT_PLACEHOLDER": "Broj zahtjeva ili naziv proizvoda...",
+    "FILTER_STATUS": "Status",
+    "ALL_STATUSES": "Svi statusi",
+    "CLEAR_FILTERS": "Očisti filtere",
+    "LOADING": "Učitavanje zahtjeva za nabavku...",
+    "NO_DATA": "Nema zahtjeva za nabavku za prikaz",
+    "NO_DATA_FILTER": "Nema zahtjeva koji odgovaraju filterima",
+    "TABLE": {
+      "NUMBER": "Broj zahtjeva",
+      "PRODUCT": "Proizvod",
+      "SUPPLIER": "Dobavljač",
+      "LICENSES": "Licence",
+      "COST": "Procijenjeni trošak",
+      "STATUS": "Status",
+      "CREATED": "Kreirano"
+    },
+    "STATUS": {
+      "DRAFT": "Nacrt",
+      "PENDING": "Na čekanju",
+      "APPROVED": "Odobreno",
+      "REJECTED": "Odbijeno",
+      "RETURNED_FOR_EDIT": "Vraćeno na izmjenu",
+      "COMPLETED": "Završeno"
+    },
+    "DIALOGS": {
+      "ERROR_LOAD_LIST": "Greška pri učitavanju zahtjeva za nabavku."
     }
   },
   "ORDERS": {

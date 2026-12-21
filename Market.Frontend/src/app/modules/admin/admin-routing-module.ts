@@ -15,6 +15,7 @@ import {unsavedChangesGuard} from '../shared/guards/unsaved-changes.guard';
 import { PaymentTransactionsComponent } from './payment-transactions/payment-transactions.component';
 import { PaymentTransactionsAddComponent } from './payment-transactions/payment-transactions-add/payment-transactions-add.component';
 import { PaymentTransactionsEditComponent } from './payment-transactions/payment-transactions-edit/payment-transactions-edit.component';
+import { AcquisitionRequestsComponent } from './acquisition-requests/acquisition-requests.component';
 
 const routes: Routes = [
   {
@@ -65,6 +66,12 @@ const routes: Routes = [
       {
         path: 'payment-transactions/:id/edit',
         component: PaymentTransactionsEditComponent,
+      },
+
+      // ACQUISITION REQUESTS
+      {
+        path: 'acquisition-requests',
+        component: AcquisitionRequestsComponent,
       },
 
       // FINANCE
