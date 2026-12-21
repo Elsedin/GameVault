@@ -1,4 +1,6 @@
 using Market.Application.Modules.Acquisition.AcquisitionRequests.Commands.Create;
+using Market.Application.Modules.Acquisition.AcquisitionRequests.Commands.Delete;
+using Market.Application.Modules.Acquisition.AcquisitionRequests.Commands.Update;
 using Market.Application.Modules.Acquisition.AcquisitionRequests.Queries.GetById;
 using Market.Application.Modules.Acquisition.AcquisitionRequests.Queries.List;
 using Market.Shared.Constants;
@@ -6,7 +8,7 @@ using Market.Shared.Constants;
 namespace Market.API.Controllers;
 
 /// <summary>
-/// Acquisition requests (admin). Create, list and details.
+/// Acquisition requests (admin). Create, update, delete, list and details.
 /// </summary>
 [ApiController]
 [Route("[controller]")]
@@ -21,7 +23,21 @@ public class AcquisitionRequestsController(ISender sender) : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, new { id });
     }
 
+    [HttpPut("{id:int}")]
+    public async Task Update(int id, UpdateAcquisitionRequestCommand command, CancellationToken ct)
+    {
+        command.Id = id;
+        await sender.Send(command, ct);
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task Delete(int id, CancellationToken ct)
+    {
+        await sender.Send(new DeleteAcquisitionRequestCommand { Id = id }, ct);
+    }
+
     [HttpGet("{id:int}")]
+
     public async Task<GetAcquisitionRequestByIdQueryDto> GetById(int id, CancellationToken ct)
     {
         var dto = await sender.Send(new GetAcquisitionRequestByIdQuery { Id = id }, ct);
