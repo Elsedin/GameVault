@@ -555,6 +555,7 @@
     "FILTER_STATUS": "Status",
     "ALL_STATUSES": "All statuses",
     "CLEAR_FILTERS": "Clear filters",
+    "NEW": "New request",
     "LOADING": "Loading acquisition requests...",
     "NO_DATA": "No acquisition requests to display",
     "NO_DATA_FILTER": "No acquisition requests match your filters",
@@ -565,7 +566,8 @@
       "LICENSES": "Licenses",
       "COST": "Estimated cost",
       "STATUS": "Status",
-      "CREATED": "Created"
+      "CREATED": "Created",
+      "ACTIONS": "Actions"
     },
     "STATUS": {
       "DRAFT": "Draft",
@@ -575,8 +577,50 @@
       "RETURNED_FOR_EDIT": "Returned for edit",
       "COMPLETED": "Completed"
     },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Edit request",
+      "DELETE_TOOLTIP": "Delete request",
+      "DRAFT_ONLY": "Only Draft requests can be edited or deleted"
+    },
+    "ADD": {
+      "TITLE": "Add acquisition request",
+      "SAVING": "Saving request..."
+    },
+    "EDIT": {
+      "TITLE": "Edit acquisition request",
+      "LOADING": "Loading request..."
+    },
+    "FORM": {
+      "PRODUCT_NAME": "Product name",
+      "DESCRIPTION": "Description",
+      "RELEASE_DATE": "Release date",
+      "PUBLISHER": "Publisher",
+      "STUDIO": "Developer studio",
+      "SUPPLIER": "Supplier",
+      "NONE": "— None —",
+      "LICENSES": "License quantity",
+      "COST": "Estimated cost",
+      "ITEMS": "Items",
+      "ADD_ITEM": "Add item",
+      "REMOVE_ITEM": "Remove item",
+      "ITEM_PRODUCT": "Product",
+      "ITEM_TITLE": "Title",
+      "ITEM_QTY": "Quantity",
+      "ITEM_COST": "Unit cost",
+      "CANCEL": "Cancel",
+      "SAVE": "Save",
+      "UPDATE": "Update",
+      "NOT_DRAFT": "Only Draft requests can be edited."
+    },
     "DIALOGS": {
-      "ERROR_LOAD_LIST": "Error loading acquisition requests."
+      "DELETE_MESSAGE": "Are you sure you want to delete acquisition request \"{{name}}\"?",
+      "SUCCESS_CREATE": "Acquisition request created successfully.",
+      "SUCCESS_UPDATE": "Acquisition request updated successfully.",
+      "SUCCESS_DELETE": "Acquisition request deleted successfully.",
+      "ERROR_DELETE": "Error deleting acquisition request.",
+      "ERROR_LOAD": "The acquisition request was not found or could not be loaded.",
+      "ERROR_LOAD_LIST": "Error loading acquisition requests.",
+      "ERROR_LOAD_LOOKUPS": "Could not load form lookups."
     }
   },
   "ORDERS": {

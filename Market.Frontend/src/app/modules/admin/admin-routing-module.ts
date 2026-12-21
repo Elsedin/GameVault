@@ -16,6 +16,8 @@ import { PaymentTransactionsComponent } from './payment-transactions/payment-tra
 import { PaymentTransactionsAddComponent } from './payment-transactions/payment-transactions-add/payment-transactions-add.component';
 import { PaymentTransactionsEditComponent } from './payment-transactions/payment-transactions-edit/payment-transactions-edit.component';
 import { AcquisitionRequestsComponent } from './acquisition-requests/acquisition-requests.component';
+import { AcquisitionRequestsAddComponent } from './acquisition-requests/acquisition-requests-add/acquisition-requests-add.component';
+import { AcquisitionRequestsEditComponent } from './acquisition-requests/acquisition-requests-edit/acquisition-requests-edit.component';
 
 const routes: Routes = [
   {
@@ -72,6 +74,14 @@ const routes: Routes = [
       {
         path: 'acquisition-requests',
         component: AcquisitionRequestsComponent,
+      },
+      {
+        path: 'acquisition-requests/add',
+        component: AcquisitionRequestsAddComponent,
+      },
+      {
+        path: 'acquisition-requests/:id/edit',
+        component: AcquisitionRequestsEditComponent,
       },
 
       // FINANCE

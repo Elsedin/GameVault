@@ -30,3 +30,59 @@ export interface ListAcquisitionRequestsQueryDto {
 }
 
 export type ListAcquisitionRequestsResponse = PageResult<ListAcquisitionRequestsQueryDto>;
+
+export interface GetAcquisitionRequestByIdQueryDtoItem {
+  id: number;
+  productId: number | null;
+  title: string;
+  quantity: number;
+  estimatedUnitCostBam: number;
+  lineEstimatedCostBam: number;
+}
+
+export interface GetAcquisitionRequestByIdQueryDto {
+  id: number;
+  requestNumber: string;
+  createdByUserId: number;
+  createdByUserName: string;
+  supplierId: number | null;
+  supplierName: string | null;
+  proposedProductName: string;
+  description: string | null;
+  releaseDate: string | null;
+  publisherId: number | null;
+  publisherName: string | null;
+  developerStudioId: number | null;
+  developerStudioName: string | null;
+  proposedLicenseQty: number;
+  estimatedCostBam: number;
+  status: AcquisitionRequestStatus;
+  createdAtUtc: string;
+  submittedAtUtc: string | null;
+  decisionByUserId: number | null;
+  decisionByUserName: string | null;
+  decisionAtUtc: string | null;
+  decisionComment: string | null;
+  items: GetAcquisitionRequestByIdQueryDtoItem[];
+}
+
+export interface AcquisitionRequestCommandItem {
+  productId?: number | null;
+  title: string;
+  quantity: number;
+  estimatedUnitCostBam: number;
+}
+
+export interface CreateAcquisitionRequestCommand {
+  proposedProductName: string;
+  description?: string | null;
+  releaseDate?: string | null;
+  publisherId?: number | null;
+  developerStudioId?: number | null;
+  supplierId?: number | null;
+  proposedLicenseQty: number;
+  estimatedCostBam: number;
+  items: AcquisitionRequestCommandItem[];
+}
+
+export type UpdateAcquisitionRequestCommand = CreateAcquisitionRequestCommand;

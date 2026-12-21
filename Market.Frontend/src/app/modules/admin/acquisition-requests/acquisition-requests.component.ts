@@ -1,4 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import {
   AcquisitionRequestStatus,
@@ -7,6 +8,8 @@ import {
 } from '../../../api-services/acquisition-requests/acquisition-requests-api.models';
 import { AcquisitionRequestsApiService } from '../../../api-services/acquisition-requests/acquisition-requests-api.service';
 import { BaseListPagedComponent } from '../../../core/components/base-classes/base-list-paged-component';
+import { DialogButton } from '../../shared/models/dialog-config.model';
+import { DialogHelperService } from '../../shared/services/dialog-helper.service';
 
 const STATUS_LABEL_KEYS: Record<AcquisitionRequestStatus, string> = {
   [AcquisitionRequestStatus.Draft]: 'ACQUISITION_REQUESTS.STATUS.DRAFT',
@@ -28,6 +31,8 @@ export class AcquisitionRequestsComponent
   implements OnInit
 {
   private api = inject(AcquisitionRequestsApiService);
+  private router = inject(Router);
+  private dialogHelper = inject(DialogHelperService);
   private translate = inject(TranslateService);
 
   displayedColumns: string[] = [
@@ -37,10 +42,12 @@ export class AcquisitionRequestsComponent
     'proposedLicenseQty',
     'estimatedCostBam',
     'status',
-    'createdAtUtc'
+    'createdAtUtc',
+    'actions'
   ];
 
   statusFilter: AcquisitionRequestStatus | null = null;
+  readonly draftStatus = AcquisitionRequestStatus.Draft;
 
   readonly statusOptions: { value: AcquisitionRequestStatus; labelKey: string }[] = [
     { value: AcquisitionRequestStatus.Draft, labelKey: 'ACQUISITION_REQUESTS.STATUS.DRAFT' },
@@ -75,6 +82,49 @@ export class AcquisitionRequestsComponent
       error: (err) => {
         this.stopLoading(this.translate.instant('ACQUISITION_REQUESTS.DIALOGS.ERROR_LOAD_LIST'));
         console.error('Load acquisition requests error:', err);
+      }
+    });
+  }
+
+  onCreate(): void {
+    this.router.navigate(['/admin/acquisition-requests/add']);
+  }
+
+  onEdit(item: ListAcquisitionRequestsQueryDto): void {
+    this.router.navigate(['/admin/acquisition-requests', item.id, 'edit']);
+  }
+
+  onDelete(item: ListAcquisitionRequestsQueryDto): void {
+    if (item.status !== AcquisitionRequestStatus.Draft) {
+      return;
+    }
+
+    const name = item.requestNumber || `#${item.id}`;
+    this.dialogHelper.confirmDelete(name, 'ACQUISITION_REQUESTS.DIALOGS.DELETE_MESSAGE').subscribe(result => {
+      if (result && result.button === DialogButton.DELETE) {
+        this.performDelete(item);
+      }
+    });
+  }
+
+  private performDelete(item: ListAcquisitionRequestsQueryDto): void {
+    this.startLoading();
+
+    this.api.delete(item.id).subscribe({
+      next: () => {
+        this.dialogHelper.showSuccess(
+          'DIALOGS.TITLES.SUCCESS',
+          'ACQUISITION_REQUESTS.DIALOGS.SUCCESS_DELETE'
+        ).subscribe();
+        this.loadPagedData();
+      },
+      error: (err) => {
+        this.stopLoading();
+        this.dialogHelper.showError(
+          'DIALOGS.TITLES.ERROR',
+          'ACQUISITION_REQUESTS.DIALOGS.ERROR_DELETE'
+        ).subscribe();
+        console.error('Delete acquisition request error:', err);
       }
     });
   }
