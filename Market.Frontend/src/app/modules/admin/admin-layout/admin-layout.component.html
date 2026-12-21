@@ -66,6 +66,18 @@
 
       <mat-divider></mat-divider>
 
+      <!-- ACQUISITION SECTION -->
+      <div class="nav-section-title">
+        {{ 'ADMIN_PANEL.MENU.ACQUISITION' | translate }}
+      </div>
+
+      <a mat-list-item routerLink="/admin/acquisition-requests" routerLinkActive="active">
+        <mat-icon matListItemIcon>local_shipping</mat-icon>
+        <span matListItemTitle>{{ 'ADMIN_PANEL.MENU.ACQUISITION_REQUESTS' | translate }}</span>
+      </a>
+
+      <mat-divider></mat-divider>
+
       <!-- SYSTEM SECTION -->
       <div class="nav-section-title">
         {{ 'ADMIN_PANEL.MENU.SYSTEM' | translate }}
