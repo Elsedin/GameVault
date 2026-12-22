@@ -13,6 +13,8 @@ export class ListPaymentTransactionsRequest extends BasePagedQuery {
   search?: string | null;
   status?: PaymentTransactionStatus | null;
   currencyCode?: string | null;
+  sortBy?: string | null;
+  sortDesc?: boolean | null;
 }
 
 export interface ListPaymentTransactionsQueryDto {

@@ -200,6 +200,16 @@ $hover-bg: rgba(73, 118, 181, 0.04);
           color: $primary-color;
         }
       }
+
+      &.mat-mdc-header-cell {
+        .mat-sort-header-container {
+          align-items: center;
+        }
+
+        .mat-sort-header-arrow {
+          color: $primary-dark;
+        }
+      }
     }
 
     td {

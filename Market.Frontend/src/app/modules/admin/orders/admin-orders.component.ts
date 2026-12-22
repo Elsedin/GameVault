@@ -1,5 +1,6 @@
 import {Component, inject, OnDestroy, OnInit} from '@angular/core';
 import {MatDialog} from '@angular/material/dialog';
+import {Sort} from '@angular/material/sort';
 import {Subject} from 'rxjs';
 import {debounceTime, distinctUntilChanged, takeUntil} from 'rxjs/operators';
 import {FormControl} from '@angular/forms';
@@ -112,6 +113,20 @@ export class AdminOrdersComponent
     this.request.status = status;
     this.request.paging.page = 1;
     this.loadPagedData();
+  }
+
+  onSortChange(sort: Sort): void {
+    this.request.sortBy = sort.active || null;
+    this.request.sortDesc = sort.direction === 'desc';
+    this.request.paging.page = 1;
+    this.loadPagedData();
+  }
+
+  get sortDirection(): 'asc' | 'desc' | '' {
+    if (!this.request.sortBy) {
+      return '';
+    }
+    return this.request.sortDesc ? 'desc' : 'asc';
   }
 
   clearFilters(): void {

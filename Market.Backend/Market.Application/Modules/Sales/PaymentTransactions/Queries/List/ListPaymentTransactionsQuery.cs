@@ -24,4 +24,14 @@ public sealed class ListPaymentTransactionsQuery : BasePagedQuery<ListPaymentTra
 
     /// <summary>Created at or before this UTC instant. (optional)</summary>
     public DateTime? CreatedToUtc { get; init; }
+
+    /// <summary>
+    /// Column to sort by: orderNumber, userEmail, status, amount, exchangeRateUsed,
+    /// amountBam, createdAtUtc. (optional)
+    /// Empty keeps the default newest-first order.
+    /// </summary>
+    public string? SortBy { get; init; }
+
+    /// <summary>True sorts descending. Used only when SortBy is set.</summary>
+    public bool SortDesc { get; init; }
 }

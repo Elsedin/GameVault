@@ -33,6 +33,8 @@ export class ListOrdersRequest extends BasePagedQuery {
    * null/undefined → the parameter is not sent (all orders).
    */
   status?: OrderStatusType | null;
+  sortBy?: string | null;
+  sortDesc?: boolean | null;
   // Future filters: dateFrom?, dateTo?, userId?
   constructor() {
     super();
