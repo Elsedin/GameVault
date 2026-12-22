@@ -556,6 +556,16 @@
     "ALL_STATUSES": "All statuses",
     "CLEAR_FILTERS": "Clear filters",
     "NEW": "New request",
+    "REPORT": {
+      "EXPORT": "Export PDF",
+      "TITLE": "Acquisition request PDF report",
+      "HINT": "Enter a request ID, or a start date and end date.",
+      "ID": "Request ID",
+      "DATE_FROM": "Start date",
+      "DATE_TO": "End date",
+      "DOWNLOAD": "Download PDF",
+      "DATE_RANGE": "End date cannot be before start date"
+    },
     "LOADING": "Loading acquisition requests...",
     "NO_DATA": "No acquisition requests to display",
     "NO_DATA_FILTER": "No acquisition requests match your filters",
@@ -620,7 +630,9 @@
       "ERROR_DELETE": "Error deleting acquisition request.",
       "ERROR_LOAD": "The acquisition request was not found or could not be loaded.",
       "ERROR_LOAD_LIST": "Error loading acquisition requests.",
-      "ERROR_LOAD_LOOKUPS": "Could not load form lookups."
+      "ERROR_LOAD_LOOKUPS": "Could not load form lookups.",
+      "SUCCESS_REPORT": "PDF report downloaded.",
+      "ERROR_REPORT": "Could not generate the PDF report."
     }
   },
   "ORDERS": {

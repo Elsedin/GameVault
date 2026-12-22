@@ -88,3 +88,9 @@ export interface CreateAcquisitionRequestCommand {
 }
 
 export type UpdateAcquisitionRequestCommand = CreateAcquisitionRequestCommand;
+
+export interface AcquisitionRequestReportRequest {
+  id?: number | null;
+  dateFrom?: string | null;
+  dateTo?: string | null;
+}

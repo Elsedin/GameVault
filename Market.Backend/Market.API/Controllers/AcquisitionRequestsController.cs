@@ -3,12 +3,13 @@ using Market.Application.Modules.Acquisition.AcquisitionRequests.Commands.Delete
 using Market.Application.Modules.Acquisition.AcquisitionRequests.Commands.Update;
 using Market.Application.Modules.Acquisition.AcquisitionRequests.Queries.GetById;
 using Market.Application.Modules.Acquisition.AcquisitionRequests.Queries.List;
+using Market.Application.Modules.Acquisition.AcquisitionRequests.Queries.Report;
 using Market.Shared.Constants;
 
 namespace Market.API.Controllers;
 
 /// <summary>
-/// Acquisition requests (admin). Create, update, delete, list and details.
+/// Acquisition requests (admin). Create, update, delete, list, details and PDF report.
 /// </summary>
 [ApiController]
 [Route("[controller]")]
@@ -37,11 +38,19 @@ public class AcquisitionRequestsController(ISender sender) : ControllerBase
     }
 
     [HttpGet("{id:int}")]
-
     public async Task<GetAcquisitionRequestByIdQueryDto> GetById(int id, CancellationToken ct)
     {
         var dto = await sender.Send(new GetAcquisitionRequestByIdQuery { Id = id }, ct);
         return dto;
+    }
+
+    [HttpGet("report")]
+    public async Task<IActionResult> Report(
+        [FromQuery] GetAcquisitionRequestReportQuery query,
+        CancellationToken ct)
+    {
+        var file = await sender.Send(query, ct);
+        return File(file.Content, file.ContentType, file.FileName);
     }
 
     [HttpGet]
