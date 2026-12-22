@@ -241,6 +241,16 @@ $hover-bg: rgba(73, 118, 181, 0.04);
       font-size: 13px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+
+      &.mat-mdc-header-cell {
+        .mat-sort-header-container {
+          align-items: center;
+        }
+
+        .mat-sort-header-arrow {
+          color: $primary-dark;
+        }
+      }
     }
 
     td {

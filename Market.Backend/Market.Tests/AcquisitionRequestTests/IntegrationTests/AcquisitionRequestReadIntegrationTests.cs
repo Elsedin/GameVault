@@ -67,6 +67,35 @@ public class AcquisitionRequestReadIntegrationTests
     }
 
     [Fact]
+    public async Task Get_List_Admin_SortsByColumn_AndKeepsSearchFilter()
+    {
+        var admin = await _factory.GetAuthenticatedClientAsync();
+        var token = Guid.NewGuid().ToString("N")[..8];
+        await SeedRequestsAsync(
+            ($"AR-{token}-C", $"Gamma {token}", AcquisitionRequestStatus.Draft),
+            ($"AR-{token}-A", $"Alpha {token}", AcquisitionRequestStatus.Draft),
+            ($"AR-{token}-B", $"Beta {token}", AcquisitionRequestStatus.Pending));
+
+        var asc = await admin.GetFromJsonAsync<PageResult<ListAcquisitionRequestsQueryDto>>(
+            $"/AcquisitionRequests?search={token}&sortBy=proposedProductName&sortDesc=false");
+        var desc = await admin.GetFromJsonAsync<PageResult<ListAcquisitionRequestsQueryDto>>(
+            $"/AcquisitionRequests?search={token}&sortBy=proposedProductName&sortDesc=true");
+        var invalid = await admin.GetAsync("/AcquisitionRequests?sortBy=unknownColumn");
+
+        Assert.NotNull(asc);
+        Assert.Equal(
+            [$"Alpha {token}", $"Beta {token}", $"Gamma {token}"],
+            asc!.Items.Select(x => x.ProposedProductName).ToArray());
+
+        Assert.NotNull(desc);
+        Assert.Equal(
+            [$"Gamma {token}", $"Beta {token}", $"Alpha {token}"],
+            desc!.Items.Select(x => x.ProposedProductName).ToArray());
+
+        Assert.Equal(HttpStatusCode.BadRequest, invalid.StatusCode);
+    }
+
+    [Fact]
     public async Task Get_ById_Admin_ReturnsDtoWithItems_UnknownId_ReturnsNotFound()
     {
         var admin = await _factory.GetAuthenticatedClientAsync();

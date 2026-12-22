@@ -14,6 +14,8 @@ export enum AcquisitionRequestStatus {
 export class ListAcquisitionRequestsRequest extends BasePagedQuery {
   search?: string | null;
   status?: AcquisitionRequestStatus | null;
+  sortBy?: string | null;
+  sortDesc?: boolean | null;
 }
 
 export interface ListAcquisitionRequestsQueryDto {
