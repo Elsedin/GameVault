@@ -123,6 +123,52 @@ public class PaymentTransactionCrudIntegrationTests
         Assert.Contains(error!.Errors!, e => e.Field == "currencyCode");
     }
 
+    [Fact]
+    public async Task Get_List_Admin_SortsByColumn_AndKeepsSearchFilter()
+    {
+        var admin = await _factory.GetAuthenticatedClientAsync();
+        var orderId = await GetFirstOrderIdAsync(admin);
+        var token = Guid.NewGuid().ToString("N")[..8];
+
+        await CreateBamTransactionAsync(admin, orderId, $"demo-{token}-c", 30m);
+        await CreateBamTransactionAsync(admin, orderId, $"demo-{token}-a", 10m);
+        await CreateBamTransactionAsync(admin, orderId, $"demo-{token}-b", 20m);
+
+        var asc = await admin.GetFromJsonAsync<PageResult<ListPaymentTransactionsQueryDto>>(
+            $"/PaymentTransactions?search={token}&sortBy=amount&sortDesc=false");
+        var desc = await admin.GetFromJsonAsync<PageResult<ListPaymentTransactionsQueryDto>>(
+            $"/PaymentTransactions?search={token}&sortBy=amount&sortDesc=true");
+        var invalid = await admin.GetAsync("/PaymentTransactions?sortBy=unknownColumn");
+
+        Assert.NotNull(asc);
+        Assert.Equal([10m, 20m, 30m], asc!.Items.Select(x => x.Amount).ToArray());
+
+        Assert.NotNull(desc);
+        Assert.Equal([30m, 20m, 10m], desc!.Items.Select(x => x.Amount).ToArray());
+
+        Assert.Equal(HttpStatusCode.BadRequest, invalid.StatusCode);
+    }
+
+    private static async Task CreateBamTransactionAsync(
+        HttpClient admin,
+        int orderId,
+        string providerPaymentId,
+        decimal amount)
+    {
+        var response = await admin.PostAsJsonAsync("/PaymentTransactions", new
+        {
+            OrderId = orderId,
+            Provider = "Demo",
+            ProviderPaymentId = providerPaymentId,
+            Status = (int)PaymentTransactionStatus.Pending,
+            CurrencyCode = "BAM",
+            Amount = amount,
+            ExchangeRateUsed = 1m,
+            AmountBam = amount
+        });
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+    }
+
     private static async Task<int> GetFirstOrderIdAsync(HttpClient admin)
     {
         var orders = await admin.GetFromJsonAsync<PageResult<ListOrdersQueryDto>>(

@@ -24,28 +24,66 @@ public sealed class ListOrdersQueryHandler(IAppDbContext ctx, IAppCurrentUser cu
             q = q.Where(x => x.Status == request.Status);
         }
 
-        // Newest orders first; ThenByDescending(Id) makes the order stable (OrderedAtUtc is not unique),
-        // so paging never skips or repeats rows.
-        var projectedQuery = q.OrderByDescending(x => x.OrderedAtUtc)
-            .ThenByDescending(x => x.Id)
-            .Select(x => new ListOrdersQueryDto
+        var projectedQuery = q.Select(x => new ListOrdersQueryDto
+        {
+            Id = x.Id,
+            ReferenceNumber = x.OrderNumber,
+            User = new ListOrdersQueryDtoUser
             {
-                Id = x.Id,
-                ReferenceNumber = x.OrderNumber,
-                User = new ListOrdersQueryDtoUser
-                {
-                    UserFirstname = x.User!.Firstname,
-                    UserLastname = x.User!.Lastname,
-                    UserAddress = x.User!.Address,
-                    UserCity = x.User!.City,
-                },
-                OrderedAtUtc = x.OrderedAtUtc,
-                PaidAtUtc = x.PaidAtUtc,
-                Status = x.Status,
-                TotalAmount = x.TotalAmount,
-                Note = x.Note,
-            });
+                UserFirstname = x.User!.Firstname,
+                UserLastname = x.User!.Lastname,
+                UserAddress = x.User!.Address,
+                UserCity = x.User!.City,
+            },
+            OrderedAtUtc = x.OrderedAtUtc,
+            PaidAtUtc = x.PaidAtUtc,
+            Status = x.Status,
+            TotalAmount = x.TotalAmount,
+            Note = x.Note,
+        });
+
+        projectedQuery = ApplySort(projectedQuery, request);
 
         return await PageResult<ListOrdersQueryDto>.FromQueryableAsync(projectedQuery, request.Paging, ct);
+    }
+
+    private static IQueryable<ListOrdersQueryDto> ApplySort(
+        IQueryable<ListOrdersQueryDto> query,
+        ListOrdersQuery request)
+    {
+        if (string.IsNullOrWhiteSpace(request.SortBy))
+        {
+            // Newest first; ThenByDescending(Id) keeps paging stable.
+            return query
+                .OrderByDescending(x => x.OrderedAtUtc)
+                .ThenByDescending(x => x.Id);
+        }
+
+        var sortBy = request.SortBy.Trim();
+        var desc = request.SortDesc;
+
+        IOrderedQueryable<ListOrdersQueryDto> ordered = sortBy.ToLowerInvariant() switch
+        {
+            "referencenumber" => desc
+                ? query.OrderByDescending(x => x.ReferenceNumber)
+                : query.OrderBy(x => x.ReferenceNumber),
+            "customer" => desc
+                ? query.OrderByDescending(x => x.User.UserLastname).ThenByDescending(x => x.User.UserFirstname)
+                : query.OrderBy(x => x.User.UserLastname).ThenBy(x => x.User.UserFirstname),
+            "orderedat" => desc
+                ? query.OrderByDescending(x => x.OrderedAtUtc)
+                : query.OrderBy(x => x.OrderedAtUtc),
+            "totalamount" => desc
+                ? query.OrderByDescending(x => x.TotalAmount)
+                : query.OrderBy(x => x.TotalAmount),
+            "status" => desc
+                ? query.OrderByDescending(x => x.Status)
+                : query.OrderBy(x => x.Status),
+            _ => query.OrderByDescending(x => x.OrderedAtUtc)
+        };
+
+        return desc
+            ? ordered.ThenByDescending(x => x.Id)
+            : ordered.ThenBy(x => x.Id);
     }
 }

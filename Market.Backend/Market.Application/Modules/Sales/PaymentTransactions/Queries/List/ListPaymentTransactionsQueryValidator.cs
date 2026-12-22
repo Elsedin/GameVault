@@ -2,11 +2,27 @@ namespace Market.Application.Modules.Sales.PaymentTransactions.Queries.List;
 
 public sealed class ListPaymentTransactionsQueryValidator : AbstractValidator<ListPaymentTransactionsQuery>
 {
+    private static readonly HashSet<string> AllowedSortColumns = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "orderNumber",
+        "userEmail",
+        "status",
+        "amount",
+        "exchangeRateUsed",
+        "amountBam",
+        "createdAtUtc"
+    };
+
     public ListPaymentTransactionsQueryValidator()
     {
         RuleFor(x => x.Status)
             .IsInEnum()
             .When(x => x.Status.HasValue);
+
+        RuleFor(x => x.SortBy)
+            .Must(sortBy => AllowedSortColumns.Contains(sortBy!))
+            .When(x => !string.IsNullOrWhiteSpace(x.SortBy))
+            .WithMessage("SortBy nije podržana kolona.");
 
         RuleFor(x => x.OrderId)
             .GreaterThan(0)

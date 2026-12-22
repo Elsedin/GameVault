@@ -1,4 +1,7 @@
+using Market.Application.Common;
 using Market.Application.Modules.Sales.Orders.Queries.GetById;
+using Market.Application.Modules.Sales.Orders.Queries.List;
+using Market.Domain.Entities.Sales;
 using System.Net;
 using System.Net.Http.Json;
 
@@ -94,5 +97,38 @@ public class OrderIntegrationTests
 
         // Assert
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Get_List_Admin_SortsByColumn_AndKeepsStatusFilter()
+    {
+        var admin = await _factory.GetAuthenticatedClientAsync();
+        var cheapProductId = await CreateProductAsync(admin, price: 10m);
+        var midProductId = await CreateProductAsync(admin, price: 20m);
+        var expensiveProductId = await CreateProductAsync(admin, price: 30m);
+
+        var cheap = await CreateOrderAsync(admin, cheapProductId);
+        var mid = await CreateOrderAsync(admin, midProductId);
+        var expensive = await CreateOrderAsync(admin, expensiveProductId);
+        var ids = new[] { cheap.OrderId, mid.OrderId, expensive.OrderId };
+
+        var asc = await admin.GetFromJsonAsync<PageResult<ListOrdersQueryDto>>(
+            "/Orders?status=1&sortBy=totalAmount&sortDesc=false&paging.page=1&paging.pageSize=200");
+        var desc = await admin.GetFromJsonAsync<PageResult<ListOrdersQueryDto>>(
+            "/Orders?status=1&sortBy=totalAmount&sortDesc=true&paging.page=1&paging.pageSize=200");
+        var invalid = await admin.GetAsync("/Orders?sortBy=unknownColumn");
+
+        Assert.NotNull(asc);
+        Assert.Equal(
+            [20m, 40m, 60m],
+            asc!.Items.Where(x => ids.Contains(x.Id)).Select(x => x.TotalAmount).ToArray());
+        Assert.All(asc.Items, x => Assert.Equal(OrderStatusType.Draft, x.Status));
+
+        Assert.NotNull(desc);
+        Assert.Equal(
+            [60m, 40m, 20m],
+            desc!.Items.Where(x => ids.Contains(x.Id)).Select(x => x.TotalAmount).ToArray());
+
+        Assert.Equal(HttpStatusCode.BadRequest, invalid.StatusCode);
     }
 }

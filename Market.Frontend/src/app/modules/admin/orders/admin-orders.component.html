@@ -77,11 +77,20 @@
 
   <!-- Table Card -->
   <div class="table-card" *ngIf="!isLoading && !errorMessage">
-    <table mat-table [dataSource]="items" class="orders-table">
+    <table
+      mat-table
+      [dataSource]="items"
+      class="orders-table"
+      matSort
+      matSortDisableClear
+      [matSortActive]="request.sortBy || ''"
+      [matSortDirection]="sortDirection"
+      (matSortChange)="onSortChange($event)"
+    >
 
       <!-- Reference Number Column -->
       <ng-container matColumnDef="referenceNumber">
-        <th mat-header-cell *matHeaderCellDef>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="referenceNumber">
           <div class="header-cell">
             <mat-icon class="header-icon">confirmation_number</mat-icon>
             {{ 'ORDERS.TABLE.ORDER_NUMBER' | translate }}
@@ -94,7 +103,7 @@
 
       <!-- Customer Column -->
       <ng-container matColumnDef="customer">
-        <th mat-header-cell *matHeaderCellDef>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="customer">
           <div class="header-cell">
             <mat-icon class="header-icon">person</mat-icon>
             {{ 'ORDERS.TABLE.CUSTOMER' | translate }}
@@ -110,7 +119,7 @@
 
       <!-- Ordered At Column -->
       <ng-container matColumnDef="orderedAt">
-        <th mat-header-cell *matHeaderCellDef>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="orderedAt">
           <div class="header-cell">
             <mat-icon class="header-icon">schedule</mat-icon>
             {{ 'ORDERS.TABLE.ORDER_DATE' | translate }}
@@ -126,7 +135,7 @@
 
       <!-- Total Amount Column -->
       <ng-container matColumnDef="totalAmount">
-        <th mat-header-cell *matHeaderCellDef>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="totalAmount">
           <div class="header-cell">
             <mat-icon class="header-icon">payments</mat-icon>
             {{ 'ORDERS.TABLE.TOTAL_AMOUNT' | translate }}
@@ -139,7 +148,7 @@
 
       <!-- Status Column -->
       <ng-container matColumnDef="status">
-        <th mat-header-cell *matHeaderCellDef>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="status">
           <div class="header-cell">
             <mat-icon class="header-icon">flag</mat-icon>
             {{ 'ORDERS.TABLE.STATUS' | translate }}

@@ -1,4 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { Sort } from '@angular/material/sort';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import {
@@ -115,6 +116,20 @@ export class PaymentTransactionsComponent
         console.error('Delete payment transaction error:', err);
       }
     });
+  }
+
+  onSortChange(sort: Sort): void {
+    this.request.sortBy = sort.active || null;
+    this.request.sortDesc = sort.direction === 'desc';
+    this.request.paging.page = 1;
+    this.loadPagedData();
+  }
+
+  get sortDirection(): 'asc' | 'desc' | '' {
+    if (!this.request.sortBy) {
+      return '';
+    }
+    return this.request.sortDesc ? 'desc' : 'asc';
   }
 
   onSearch(): void {
