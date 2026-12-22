@@ -556,6 +556,16 @@
     "ALL_STATUSES": "Svi statusi",
     "CLEAR_FILTERS": "Očisti filtere",
     "NEW": "Novi zahtjev",
+    "REPORT": {
+      "EXPORT": "Izvezi PDF",
+      "TITLE": "PDF izvještaj zahtjeva za nabavku",
+      "HINT": "Unesite ID zahtjeva, ili početni i krajnji datum.",
+      "ID": "ID zahtjeva",
+      "DATE_FROM": "Početni datum",
+      "DATE_TO": "Krajnji datum",
+      "DOWNLOAD": "Preuzmi PDF",
+      "DATE_RANGE": "Krajnji datum ne može biti prije početnog"
+    },
     "LOADING": "Učitavanje zahtjeva za nabavku...",
     "NO_DATA": "Nema zahtjeva za nabavku za prikaz",
     "NO_DATA_FILTER": "Nema zahtjeva koji odgovaraju filterima",
@@ -620,7 +630,9 @@
       "ERROR_DELETE": "Greška pri brisanju zahtjeva za nabavku.",
       "ERROR_LOAD": "Zahtjev za nabavku nije pronađen ili se nije mogao učitati.",
       "ERROR_LOAD_LIST": "Greška pri učitavanju zahtjeva za nabavku.",
-      "ERROR_LOAD_LOOKUPS": "Podaci za formu se nisu mogli učitati."
+      "ERROR_LOAD_LOOKUPS": "Podaci za formu se nisu mogli učitati.",
+      "SUCCESS_REPORT": "PDF izvještaj je preuzet.",
+      "ERROR_REPORT": "PDF izvještaj se nije mogao generisati."
     }
   },
   "ORDERS": {

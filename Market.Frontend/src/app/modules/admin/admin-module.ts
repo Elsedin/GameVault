@@ -22,6 +22,7 @@ import { PaymentTransactionsEditComponent } from './payment-transactions/payment
 import { AcquisitionRequestsComponent } from './acquisition-requests/acquisition-requests.component';
 import { AcquisitionRequestsAddComponent } from './acquisition-requests/acquisition-requests-add/acquisition-requests-add.component';
 import { AcquisitionRequestsEditComponent } from './acquisition-requests/acquisition-requests-edit/acquisition-requests-edit.component';
+import { AcquisitionRequestReportDialogComponent } from './acquisition-requests/acquisition-request-report-dialog/acquisition-request-report-dialog.component';
 
 
 @NgModule({
@@ -45,6 +46,7 @@ import { AcquisitionRequestsEditComponent } from './acquisition-requests/acquisi
     AcquisitionRequestsComponent,
     AcquisitionRequestsAddComponent,
     AcquisitionRequestsEditComponent,
+    AcquisitionRequestReportDialogComponent,
   ],
   imports: [
     AdminRoutingModule,

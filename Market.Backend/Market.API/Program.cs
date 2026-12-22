@@ -73,7 +73,8 @@ public partial class Program
                             .WithOrigins(allowedOrigins)
                             .AllowAnyHeader()
                             .AllowAnyMethod()
-                            .AllowCredentials();
+                            .AllowCredentials()
+                            .WithExposedHeaders("Content-Disposition");
                     });
             });
 

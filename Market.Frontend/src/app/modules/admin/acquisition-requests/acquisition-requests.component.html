@@ -33,6 +33,11 @@
           {{ 'ACQUISITION_REQUESTS.CLEAR_FILTERS' | translate }}
         </button>
 
+        <button mat-stroked-button type="button" (click)="onExportPdf()">
+          <mat-icon>picture_as_pdf</mat-icon>
+          {{ 'ACQUISITION_REQUESTS.REPORT.EXPORT' | translate }}
+        </button>
+
         <button mat-raised-button color="primary" (click)="onCreate()">
           <mat-icon>add</mat-icon>
           {{ 'ACQUISITION_REQUESTS.NEW' | translate }}

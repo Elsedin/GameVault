@@ -4,7 +4,9 @@ using Market.Infrastructure.Caching;
 using Market.Infrastructure.Common;
 using Market.Infrastructure.Database;
 using Market.Infrastructure.Email;
+using Market.Infrastructure.Reports;
 using Market.Shared.Constants;
+using QuestPDF.Infrastructure;
 using Market.Shared.Options;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -61,6 +63,10 @@ public static class DependencyInjection
 
         // Uploaded files (product images) in wwwroot/uploads
         services.AddSingleton<IFileStorage, LocalFileStorage>();
+
+        // PDF reports (QuestPDF community license is free for this student project)
+        QuestPDF.Settings.License = LicenseType.Community;
+        services.AddSingleton<IAcquisitionRequestPdfGenerator, AcquisitionRequestPdfGenerator>();
 
         AddCaching(services, configuration);
         AddExchangeRateProvider(services, configuration);
