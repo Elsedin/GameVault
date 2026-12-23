@@ -485,6 +485,16 @@
     "ALL_CURRENCIES": "Sve valute",
     "CLEAR_FILTERS": "Očisti filtere",
     "NEW": "Nova transakcija",
+    "REPORT": {
+      "EXPORT": "Izvezi PDF",
+      "TITLE": "PDF izvještaj platne transakcije",
+      "HINT": "Unesite ID transakcije, ili početni i krajnji datum.",
+      "ID": "ID transakcije",
+      "DATE_FROM": "Početni datum",
+      "DATE_TO": "Krajnji datum",
+      "DOWNLOAD": "Preuzmi PDF",
+      "DATE_RANGE": "Krajnji datum ne može biti prije početnog"
+    },
     "LOADING": "Učitavanje platnih transakcija...",
     "NO_DATA": "Nema platnih transakcija za prikaz",
     "NO_DATA_FILTER": "Nema transakcija koje odgovaraju filterima",
@@ -545,7 +555,9 @@
       "ERROR_DELETE": "Greška pri brisanju platne transakcije.",
       "ERROR_LOAD": "Platna transakcija nije pronađena ili se nije mogla učitati.",
       "ERROR_LOAD_LIST": "Greška pri učitavanju platnih transakcija.",
-      "ERROR_LOAD_ORDERS": "Narudžbe se nisu mogle učitati."
+      "ERROR_LOAD_ORDERS": "Narudžbe se nisu mogle učitati.",
+      "SUCCESS_REPORT": "PDF izvještaj je preuzet.",
+      "ERROR_REPORT": "PDF izvještaj se nije mogao generisati."
     }
   },
   "ACQUISITION_REQUESTS": {
