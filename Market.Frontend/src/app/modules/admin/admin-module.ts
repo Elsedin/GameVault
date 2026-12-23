@@ -23,6 +23,7 @@ import { AcquisitionRequestsComponent } from './acquisition-requests/acquisition
 import { AcquisitionRequestsAddComponent } from './acquisition-requests/acquisition-requests-add/acquisition-requests-add.component';
 import { AcquisitionRequestsEditComponent } from './acquisition-requests/acquisition-requests-edit/acquisition-requests-edit.component';
 import { AcquisitionRequestReportDialogComponent } from './acquisition-requests/acquisition-request-report-dialog/acquisition-request-report-dialog.component';
+import { AcquisitionRequestFormWizardComponent } from './acquisition-requests/acquisition-request-form-wizard/acquisition-request-form-wizard.component';
 
 
 @NgModule({
@@ -47,6 +48,7 @@ import { AcquisitionRequestReportDialogComponent } from './acquisition-requests/
     AcquisitionRequestsAddComponent,
     AcquisitionRequestsEditComponent,
     AcquisitionRequestReportDialogComponent,
+    AcquisitionRequestFormWizardComponent,
   ],
   imports: [
     AdminRoutingModule,

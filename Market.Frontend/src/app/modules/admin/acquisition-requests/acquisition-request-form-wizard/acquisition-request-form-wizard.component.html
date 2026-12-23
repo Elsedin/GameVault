@@ -1,0 +1,250 @@
+<form [formGroup]="form" (ngSubmit)="onSave()">
+  <div *ngIf="errorMessage" class="error-banner">
+    <mat-icon>error</mat-icon>
+    <span>{{ errorMessage }}</span>
+  </div>
+
+  <div *ngIf="notDraft" class="error-banner">
+    <mat-icon>lock</mat-icon>
+    <span>{{ 'ACQUISITION_REQUESTS.FORM.NOT_DRAFT' | translate }}</span>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-overlay">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>{{ savingLabelKey | translate }}</p>
+  </div>
+
+  <mat-stepper linear labelPosition="bottom">
+    <mat-step [completed]="detailsStepValid">
+      <ng-template matStepLabel>{{ 'ACQUISITION_REQUESTS.WIZARD.STEP_DETAILS' | translate }}</ng-template>
+
+      <div class="step-body">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'ACQUISITION_REQUESTS.FORM.PRODUCT_NAME' | translate }}</mat-label>
+          <input matInput formControlName="proposedProductName" [maxlength]="formService.productNameMaxLength" />
+          <mat-error><app-fit-field-error [control]="form.controls.proposedProductName" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'ACQUISITION_REQUESTS.FORM.DESCRIPTION' | translate }}</mat-label>
+          <textarea matInput formControlName="description" rows="4" [maxlength]="formService.descriptionMaxLength"></textarea>
+          <mat-error><app-fit-field-error [control]="form.controls.description" /></mat-error>
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'ACQUISITION_REQUESTS.FORM.RELEASE_DATE' | translate }}</mat-label>
+            <input matInput [matDatepicker]="releasePicker" formControlName="releaseDate" />
+            <mat-datepicker-toggle matIconSuffix [for]="releasePicker"></mat-datepicker-toggle>
+            <mat-datepicker #releasePicker></mat-datepicker>
+            <mat-error><app-fit-field-error [control]="form.controls.releaseDate" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'ACQUISITION_REQUESTS.FORM.SUPPLIER' | translate }}</mat-label>
+            <mat-select formControlName="supplierId">
+              <mat-option [value]="null">{{ 'ACQUISITION_REQUESTS.FORM.NONE' | translate }}</mat-option>
+              @if (model?.supplierId && model?.supplierName) {
+                <mat-option [value]="model!.supplierId">{{ model!.supplierName }}</mat-option>
+              }
+            </mat-select>
+            <mat-error><app-fit-field-error [control]="form.controls.supplierId" /></mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'ACQUISITION_REQUESTS.FORM.PUBLISHER' | translate }}</mat-label>
+            <mat-select formControlName="publisherId">
+              <mat-option [value]="null">{{ 'ACQUISITION_REQUESTS.FORM.NONE' | translate }}</mat-option>
+              @for (p of publishers; track p.id) {
+                <mat-option [value]="p.id">{{ p.name }}</mat-option>
+              }
+            </mat-select>
+            <mat-error><app-fit-field-error [control]="form.controls.publisherId" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'ACQUISITION_REQUESTS.FORM.STUDIO' | translate }}</mat-label>
+            <mat-select formControlName="developerStudioId">
+              <mat-option [value]="null">{{ 'ACQUISITION_REQUESTS.FORM.NONE' | translate }}</mat-option>
+              @for (s of studios; track s.id) {
+                <mat-option [value]="s.id">{{ s.name }}</mat-option>
+              }
+            </mat-select>
+            <mat-error><app-fit-field-error [control]="form.controls.developerStudioId" /></mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'ACQUISITION_REQUESTS.FORM.LICENSES' | translate }}</mat-label>
+            <input matInput type="number" formControlName="proposedLicenseQty" step="1" min="1" />
+            <mat-error><app-fit-field-error [control]="form.controls.proposedLicenseQty" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>{{ 'ACQUISITION_REQUESTS.FORM.COST' | translate }}</mat-label>
+            <input matInput type="number" formControlName="estimatedCostBam" step="0.01" min="0" />
+            <span matTextPrefix>BAM&nbsp;</span>
+            <mat-error><app-fit-field-error [control]="form.controls.estimatedCostBam" /></mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" mat-stroked-button (click)="cancel.emit()" [disabled]="isLoading">
+          <mat-icon>close</mat-icon>
+          {{ 'ACQUISITION_REQUESTS.FORM.CANCEL' | translate }}
+        </button>
+        <button type="button" mat-raised-button color="primary" matStepperNext (click)="onNextDetails()" [disabled]="isLoading">
+          {{ 'ACQUISITION_REQUESTS.WIZARD.NEXT' | translate }}
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+    </mat-step>
+
+    <mat-step [completed]="itemsStepValid">
+      <ng-template matStepLabel>{{ 'ACQUISITION_REQUESTS.WIZARD.STEP_ITEMS' | translate }}</ng-template>
+
+      <div class="step-body">
+        <div class="items-header">
+          <h2>{{ 'ACQUISITION_REQUESTS.FORM.ITEMS' | translate }}</h2>
+          <button mat-stroked-button color="primary" type="button" (click)="addItem.emit()" [disabled]="notDraft">
+            <mat-icon>add</mat-icon>
+            {{ 'ACQUISITION_REQUESTS.FORM.ADD_ITEM' | translate }}
+          </button>
+        </div>
+
+        <div formArrayName="items">
+          @for (item of items.controls; track item; let i = $index) {
+            <div class="item-row" [formGroupName]="i">
+              <mat-form-field appearance="outline">
+                <mat-label>{{ 'ACQUISITION_REQUESTS.FORM.ITEM_PRODUCT' | translate }}</mat-label>
+                <mat-select formControlName="productId" (selectionChange)="productSelected.emit(item)">
+                  <mat-option [value]="null">{{ 'ACQUISITION_REQUESTS.FORM.NONE' | translate }}</mat-option>
+                  @for (p of products; track p.id) {
+                    <mat-option [value]="p.id">{{ p.name }}</mat-option>
+                  }
+                </mat-select>
+                <mat-error><app-fit-field-error [control]="item.controls.productId" /></mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="item-title">
+                <mat-label>{{ 'ACQUISITION_REQUESTS.FORM.ITEM_TITLE' | translate }}</mat-label>
+                <input matInput formControlName="title" [maxlength]="formService.itemTitleMaxLength" />
+                <mat-error><app-fit-field-error [control]="item.controls.title" /></mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>{{ 'ACQUISITION_REQUESTS.FORM.ITEM_QTY' | translate }}</mat-label>
+                <input matInput type="number" formControlName="quantity" step="1" min="1" />
+                <mat-error><app-fit-field-error [control]="item.controls.quantity" /></mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>{{ 'ACQUISITION_REQUESTS.FORM.ITEM_COST' | translate }}</mat-label>
+                <input matInput type="number" formControlName="estimatedUnitCostBam" step="0.01" min="0" />
+                <span matTextPrefix>BAM&nbsp;</span>
+                <mat-error><app-fit-field-error [control]="item.controls.estimatedUnitCostBam" /></mat-error>
+              </mat-form-field>
+
+              <button
+                mat-icon-button
+                color="warn"
+                type="button"
+                (click)="removeItem.emit(i)"
+                [disabled]="notDraft"
+                [matTooltip]="'ACQUISITION_REQUESTS.FORM.REMOVE_ITEM' | translate"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          }
+        </div>
+
+        @if (items.length === 0) {
+          <p class="empty-items">{{ 'ACQUISITION_REQUESTS.WIZARD.NO_ITEMS' | translate }}</p>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button type="button" mat-stroked-button matStepperPrevious [disabled]="isLoading">
+          <mat-icon>arrow_back</mat-icon>
+          {{ 'ACQUISITION_REQUESTS.WIZARD.BACK' | translate }}
+        </button>
+        <button type="button" mat-raised-button color="primary" matStepperNext (click)="onNextItems()" [disabled]="isLoading">
+          {{ 'ACQUISITION_REQUESTS.WIZARD.NEXT' | translate }}
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+    </mat-step>
+
+    <mat-step>
+      <ng-template matStepLabel>{{ 'ACQUISITION_REQUESTS.WIZARD.STEP_REVIEW' | translate }}</ng-template>
+
+      <div class="step-body">
+        <dl class="summary">
+          <dt>{{ 'ACQUISITION_REQUESTS.FORM.PRODUCT_NAME' | translate }}</dt>
+          <dd>{{ form.controls.proposedProductName.value }}</dd>
+
+          <dt>{{ 'ACQUISITION_REQUESTS.FORM.DESCRIPTION' | translate }}</dt>
+          <dd>{{ form.controls.description.value || '–' }}</dd>
+
+          <dt>{{ 'ACQUISITION_REQUESTS.FORM.RELEASE_DATE' | translate }}</dt>
+          <dd>{{ form.controls.releaseDate.value ? (form.controls.releaseDate.value | date : 'dd.MM.yyyy') : '–' }}</dd>
+
+          <dt>{{ 'ACQUISITION_REQUESTS.FORM.SUPPLIER' | translate }}</dt>
+          <dd>{{ supplierLabel() || ('ACQUISITION_REQUESTS.FORM.NONE' | translate) }}</dd>
+
+          <dt>{{ 'ACQUISITION_REQUESTS.FORM.PUBLISHER' | translate }}</dt>
+          <dd>{{ lookupName(publishers, form.controls.publisherId.value) || ('ACQUISITION_REQUESTS.FORM.NONE' | translate) }}</dd>
+
+          <dt>{{ 'ACQUISITION_REQUESTS.FORM.STUDIO' | translate }}</dt>
+          <dd>{{ lookupName(studios, form.controls.developerStudioId.value) || ('ACQUISITION_REQUESTS.FORM.NONE' | translate) }}</dd>
+
+          <dt>{{ 'ACQUISITION_REQUESTS.FORM.LICENSES' | translate }}</dt>
+          <dd>{{ form.controls.proposedLicenseQty.value }}</dd>
+
+          <dt>{{ 'ACQUISITION_REQUESTS.FORM.COST' | translate }}</dt>
+          <dd>{{ form.controls.estimatedCostBam.value | number : '1.2-2' }} BAM</dd>
+        </dl>
+
+        <h2 class="review-items-title">{{ 'ACQUISITION_REQUESTS.FORM.ITEMS' | translate }}</h2>
+        @if (items.length === 0) {
+          <p class="empty-items">{{ 'ACQUISITION_REQUESTS.WIZARD.NO_ITEMS' | translate }}</p>
+        } @else {
+          <ul class="review-items">
+            @for (item of items.controls; track item) {
+              <li>
+                <strong>{{ item.controls.title.value }}</strong>
+                <span>
+                  {{ item.controls.quantity.value }} × {{ item.controls.estimatedUnitCostBam.value | number : '1.2-2' }} BAM
+                  @if (item.controls.productId.value) {
+                    · {{ productName(item.controls.productId.value) }}
+                  }
+                </span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button type="button" mat-stroked-button matStepperPrevious [disabled]="isLoading">
+          <mat-icon>arrow_back</mat-icon>
+          {{ 'ACQUISITION_REQUESTS.WIZARD.BACK' | translate }}
+        </button>
+        <button
+          type="submit"
+          mat-raised-button
+          color="primary"
+          [disabled]="form.invalid || isLoading || notDraft || !lookupsLoaded"
+        >
+          <mat-icon>save</mat-icon>
+          {{ (isEditMode ? 'ACQUISITION_REQUESTS.FORM.UPDATE' : 'ACQUISITION_REQUESTS.FORM.SAVE') | translate }}
+        </button>
+      </div>
+    </mat-step>
+  </mat-stepper>
+</form>

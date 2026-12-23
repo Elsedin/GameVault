@@ -598,7 +598,16 @@
     },
     "EDIT": {
       "TITLE": "Uredi zahtjev za nabavku",
-      "LOADING": "Učitavanje zahtjeva..."
+      "LOADING": "Učitavanje zahtjeva...",
+      "SAVING": "Ažuriranje zahtjeva..."
+    },
+    "WIZARD": {
+      "STEP_DETAILS": "Podaci o igri",
+      "STEP_ITEMS": "Stavke",
+      "STEP_REVIEW": "Pregled",
+      "NEXT": "Dalje",
+      "BACK": "Nazad",
+      "NO_ITEMS": "Nema dodanih stavki."
     },
     "FORM": {
       "PRODUCT_NAME": "Naziv proizvoda",

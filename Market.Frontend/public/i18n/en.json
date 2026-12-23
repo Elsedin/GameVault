@@ -598,7 +598,16 @@
     },
     "EDIT": {
       "TITLE": "Edit acquisition request",
-      "LOADING": "Loading request..."
+      "LOADING": "Loading request...",
+      "SAVING": "Updating request..."
+    },
+    "WIZARD": {
+      "STEP_DETAILS": "Game data",
+      "STEP_ITEMS": "Items",
+      "STEP_REVIEW": "Review",
+      "NEXT": "Next",
+      "BACK": "Back",
+      "NO_ITEMS": "No items added."
     },
     "FORM": {
       "PRODUCT_NAME": "Product name",
