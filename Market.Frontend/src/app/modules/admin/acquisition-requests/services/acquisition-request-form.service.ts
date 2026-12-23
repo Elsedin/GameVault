@@ -84,6 +84,38 @@ export class AcquisitionRequestFormService {
     });
   }
 
+  isDetailsStepValid(form: FormGroup<AcquisitionRequestForm>): boolean {
+    const controls = form.controls;
+    return controls.proposedProductName.valid
+      && controls.description.valid
+      && controls.releaseDate.valid
+      && controls.publisherId.valid
+      && controls.developerStudioId.valid
+      && controls.supplierId.valid
+      && controls.proposedLicenseQty.valid
+      && controls.estimatedCostBam.valid;
+  }
+
+  isItemsStepValid(form: FormGroup<AcquisitionRequestForm>): boolean {
+    return form.controls.items.valid;
+  }
+
+  markDetailsStepTouched(form: FormGroup<AcquisitionRequestForm>): void {
+    const controls = form.controls;
+    controls.proposedProductName.markAsTouched();
+    controls.description.markAsTouched();
+    controls.releaseDate.markAsTouched();
+    controls.publisherId.markAsTouched();
+    controls.developerStudioId.markAsTouched();
+    controls.supplierId.markAsTouched();
+    controls.proposedLicenseQty.markAsTouched();
+    controls.estimatedCostBam.markAsTouched();
+  }
+
+  markItemsStepTouched(form: FormGroup<AcquisitionRequestForm>): void {
+    form.controls.items.markAllAsTouched();
+  }
+
   toCommand(form: FormGroup<AcquisitionRequestForm>): CreateAcquisitionRequestCommand {
     const value = form.getRawValue();
     return {

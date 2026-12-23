@@ -1,0 +1,266 @@
+@use 'sass:color';
+
+$primary-color: #4976b5;
+$primary-light: #6b96d1;
+$primary-lighter: #e8f0f9;
+$primary-dark: #3a5e91;
+$text-primary: #2c3e50;
+$text-secondary: #546e7a;
+$text-disabled: #90a4ae;
+$error-color: #ef5350;
+$border-color: rgba(73, 118, 181, 0.15);
+$hover-bg: rgba(73, 118, 181, 0.04);
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #ffebee;
+  border: 1px solid #ef9a9a;
+  border-radius: 12px;
+  color: #c62828;
+  font-weight: 500;
+
+  mat-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    color: $error-color;
+  }
+}
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+
+  mat-spinner {
+    ::ng-deep circle {
+      stroke: $primary-color;
+    }
+  }
+
+  p {
+    color: $text-secondary;
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+.step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.half-width {
+  flex: 1;
+  min-width: 0;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+mat-form-field.mat-mdc-form-field-appearance-outline {
+  ::ng-deep {
+    .mat-mdc-text-field-wrapper {
+      background-color: $primary-lighter;
+      border-radius: 12px;
+    }
+
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: $border-color !important;
+    }
+
+    .mat-mdc-floating-label {
+      color: $text-secondary;
+      font-weight: 500;
+    }
+
+    input,
+    textarea,
+    .mat-mdc-select {
+      color: $text-primary;
+      font-size: 15px;
+    }
+  }
+}
+
+.items-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: $text-primary;
+  }
+}
+
+.item-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  padding-top: 8px;
+  border-bottom: 1px solid $border-color;
+
+  mat-form-field {
+    flex: 1 1 160px;
+    min-width: 140px;
+  }
+
+  .item-title {
+    flex: 2 1 220px;
+  }
+}
+
+.empty-items {
+  margin: 0;
+  color: $text-secondary;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+  margin: 0;
+
+  dt {
+    color: $text-secondary;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: $text-primary;
+    font-weight: 500;
+  }
+}
+
+.review-items-title {
+  margin: 8px 0 0;
+  font-size: 18px;
+  color: $text-primary;
+}
+
+.review-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid $border-color;
+    border-radius: 10px;
+    background: $primary-lighter;
+  }
+
+  span {
+    color: $text-secondary;
+    font-size: 14px;
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 16px;
+  margin-top: 8px;
+  border-top: 1px solid $border-color;
+
+  button {
+    min-width: 140px;
+    height: 44px;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 10px;
+
+    mat-icon {
+      margin-right: 8px;
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+
+    &[mat-stroked-button] {
+      border: 2px solid $border-color;
+      color: $text-secondary;
+    }
+
+    &[mat-raised-button] {
+      background: linear-gradient(135deg, $primary-color 0%, $primary-light 100%);
+      color: white;
+
+      mat-icon {
+        color: white;
+      }
+
+      &[disabled] {
+        background: $border-color;
+        color: $text-disabled;
+        box-shadow: none;
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    flex-direction: column-reverse;
+
+    button {
+      width: 100%;
+    }
+  }
+}
+
+::ng-deep .mat-stepper-horizontal,
+::ng-deep .mat-stepper-vertical {
+  background: transparent;
+}
+
+::ng-deep .mat-horizontal-stepper-header-container {
+  margin-bottom: 8px;
+}
