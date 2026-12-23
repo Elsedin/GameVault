@@ -1,16 +1,21 @@
+import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
 import { Component, inject, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { Sort } from '@angular/material/sort';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import {
   ListPaymentTransactionsQueryDto,
   ListPaymentTransactionsRequest,
+  PaymentTransactionReportRequest,
   PaymentTransactionStatus
 } from '../../../api-services/payment-transactions/payment-transactions-api.models';
 import { PaymentTransactionsApiService } from '../../../api-services/payment-transactions/payment-transactions-api.service';
 import { BaseListPagedComponent } from '../../../core/components/base-classes/base-list-paged-component';
+import { ToasterService } from '../../../core/services/toaster.service';
 import { DialogButton } from '../../shared/models/dialog-config.model';
 import { DialogHelperService } from '../../shared/services/dialog-helper.service';
+import { PaymentTransactionReportDialogComponent } from './payment-transaction-report-dialog/payment-transaction-report-dialog.component';
 import { PaymentTransactionFormService } from './services/payment-transaction-form.service';
 
 const STATUS_LABEL_KEYS: Record<PaymentTransactionStatus, string> = {
@@ -33,7 +38,9 @@ export class PaymentTransactionsComponent
 
   private api = inject(PaymentTransactionsApiService);
   private router = inject(Router);
+  private dialog = inject(MatDialog);
   private dialogHelper = inject(DialogHelperService);
+  private toaster = inject(ToasterService);
   private translate = inject(TranslateService);
   readonly formService = inject(PaymentTransactionFormService);
 
@@ -81,6 +88,66 @@ export class PaymentTransactionsComponent
 
   onCreate(): void {
     this.router.navigate(['/admin/payment-transactions/add']);
+  }
+
+  onExportPdf(): void {
+    const dialogRef = this.dialog.open(PaymentTransactionReportDialogComponent, {
+      width: '560px',
+      maxWidth: '95vw'
+    });
+
+    dialogRef.afterClosed().subscribe((params: PaymentTransactionReportRequest | undefined) => {
+      if (!params) {
+        return;
+      }
+      this.downloadReport(params);
+    });
+  }
+
+  private downloadReport(params: PaymentTransactionReportRequest): void {
+    this.api.downloadReport(params).subscribe({
+      next: (response) => this.savePdf(response),
+      error: (err: HttpErrorResponse) => {
+        void this.showReportError(err);
+      }
+    });
+  }
+
+  private savePdf(response: HttpResponse<Blob>): void {
+    const blob = response.body;
+    if (!blob) {
+      this.toaster.error(this.translate.instant('PAYMENT_TRANSACTIONS.DIALOGS.ERROR_REPORT'));
+      return;
+    }
+
+    const fileName = fileNameFromDisposition(response.headers.get('content-disposition'))
+      ?? 'payment-transactions-report.pdf';
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    link.click();
+    URL.revokeObjectURL(url);
+    this.toaster.success(this.translate.instant('PAYMENT_TRANSACTIONS.DIALOGS.SUCCESS_REPORT'));
+  }
+
+  private async showReportError(err: HttpErrorResponse): Promise<void> {
+    const fallback = this.translate.instant('PAYMENT_TRANSACTIONS.DIALOGS.ERROR_REPORT');
+    let message = fallback;
+
+    if (err.error instanceof Blob) {
+      try {
+        const text = await err.error.text();
+        const json = JSON.parse(text) as { message?: string };
+        if (json.message) {
+          message = json.message;
+        }
+      } catch {
+        message = fallback;
+      }
+    }
+
+    this.toaster.error(message);
   }
 
   onEdit(item: ListPaymentTransactionsQueryDto): void {
@@ -164,4 +231,18 @@ export class PaymentTransactionsComponent
   get hasFilters(): boolean {
     return !!(this.request.search || this.statusFilter || this.currencyFilter);
   }
+}
+
+function fileNameFromDisposition(header: string | null): string | null {
+  if (!header) {
+    return null;
+  }
+
+  const utfMatch = /filename\*=UTF-8''([^;]+)/i.exec(header);
+  if (utfMatch?.[1]) {
+    return decodeURIComponent(utfMatch[1]);
+  }
+
+  const match = /filename="?([^"]+)"?/i.exec(header);
+  return match?.[1] ?? null;
 }

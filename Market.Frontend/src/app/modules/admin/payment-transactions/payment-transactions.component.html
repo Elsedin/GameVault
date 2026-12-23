@@ -43,6 +43,11 @@
           {{ 'PAYMENT_TRANSACTIONS.CLEAR_FILTERS' | translate }}
         </button>
 
+        <button mat-stroked-button type="button" (click)="onExportPdf()">
+          <mat-icon>picture_as_pdf</mat-icon>
+          {{ 'PAYMENT_TRANSACTIONS.REPORT.EXPORT' | translate }}
+        </button>
+
         <button mat-raised-button color="primary" (click)="onCreate()">
           <mat-icon>add</mat-icon>
           {{ 'PAYMENT_TRANSACTIONS.NEW' | translate }}

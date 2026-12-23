@@ -485,6 +485,16 @@
     "ALL_CURRENCIES": "All currencies",
     "CLEAR_FILTERS": "Clear filters",
     "NEW": "New transaction",
+    "REPORT": {
+      "EXPORT": "Export PDF",
+      "TITLE": "Payment transaction PDF report",
+      "HINT": "Enter a transaction ID, or a start date and end date.",
+      "ID": "Transaction ID",
+      "DATE_FROM": "Start date",
+      "DATE_TO": "End date",
+      "DOWNLOAD": "Download PDF",
+      "DATE_RANGE": "End date cannot be before start date"
+    },
     "LOADING": "Loading payment transactions...",
     "NO_DATA": "No payment transactions to display",
     "NO_DATA_FILTER": "No payment transactions match your filters",
@@ -545,7 +555,9 @@
       "ERROR_DELETE": "Error deleting payment transaction.",
       "ERROR_LOAD": "The payment transaction was not found or could not be loaded.",
       "ERROR_LOAD_LIST": "Error loading payment transactions.",
-      "ERROR_LOAD_ORDERS": "Could not load orders."
+      "ERROR_LOAD_ORDERS": "Could not load orders.",
+      "SUCCESS_REPORT": "PDF report downloaded.",
+      "ERROR_REPORT": "Could not generate the PDF report."
     }
   },
   "ACQUISITION_REQUESTS": {

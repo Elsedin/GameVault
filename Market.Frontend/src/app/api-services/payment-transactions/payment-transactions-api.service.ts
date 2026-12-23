@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { buildHttpParams } from '../../core/models/build-http-params';
@@ -9,6 +9,7 @@ import {
   GetPaymentTransactionByIdQueryDto,
   ListPaymentTransactionsRequest,
   ListPaymentTransactionsResponse,
+  PaymentTransactionReportRequest,
   UpdatePaymentTransactionCommand
 } from './payment-transactions-api.models';
 
@@ -38,5 +39,14 @@ export class PaymentTransactionsApiService {
 
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
+  }
+
+  downloadReport(request: PaymentTransactionReportRequest): Observable<HttpResponse<Blob>> {
+    const params = buildHttpParams(request as any);
+    return this.http.get(`${this.baseUrl}/report`, {
+      params,
+      responseType: 'blob',
+      observe: 'response'
+    });
   }
 }

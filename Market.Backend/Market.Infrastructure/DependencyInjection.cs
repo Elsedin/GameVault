@@ -67,6 +67,7 @@ public static class DependencyInjection
         // PDF reports (QuestPDF community license is free for this student project)
         QuestPDF.Settings.License = LicenseType.Community;
         services.AddSingleton<IAcquisitionRequestPdfGenerator, AcquisitionRequestPdfGenerator>();
+        services.AddSingleton<IPaymentTransactionPdfGenerator, PaymentTransactionPdfGenerator>();
 
         AddCaching(services, configuration);
         AddExchangeRateProvider(services, configuration);

@@ -1,0 +1,58 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <div class="header-left">
+      <mat-icon class="header-icon">picture_as_pdf</mat-icon>
+      <h2 mat-dialog-title>{{ 'PAYMENT_TRANSACTIONS.REPORT.TITLE' | translate }}</h2>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onConfirm()">
+    <div mat-dialog-content class="dialog-content">
+      <p class="hint">{{ 'PAYMENT_TRANSACTIONS.REPORT.HINT' | translate }}</p>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'PAYMENT_TRANSACTIONS.REPORT.ID' | translate }}</mat-label>
+        <input matInput type="number" formControlName="id" min="1" step="1" />
+        <mat-error><app-fit-field-error [control]="form.controls.id" /></mat-error>
+      </mat-form-field>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>{{ 'PAYMENT_TRANSACTIONS.REPORT.DATE_FROM' | translate }}</mat-label>
+          <input matInput [matDatepicker]="fromPicker" formControlName="dateFrom" />
+          <mat-datepicker-toggle matIconSuffix [for]="fromPicker"></mat-datepicker-toggle>
+          <mat-datepicker #fromPicker></mat-datepicker>
+          <mat-error><app-fit-field-error [control]="form.controls.dateFrom" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>{{ 'PAYMENT_TRANSACTIONS.REPORT.DATE_TO' | translate }}</mat-label>
+          <input
+            matInput
+            [matDatepicker]="toPicker"
+            formControlName="dateTo"
+            [errorStateMatcher]="dateRangeMatcher"
+          />
+          <mat-datepicker-toggle matIconSuffix [for]="toPicker"></mat-datepicker-toggle>
+          <mat-datepicker #toPicker></mat-datepicker>
+          <mat-error>
+            @if (form.hasError('dateRangeInclusive') && form.controls.dateTo.touched) {
+              {{ 'PAYMENT_TRANSACTIONS.REPORT.DATE_RANGE' | translate }}
+            } @else {
+              <app-fit-field-error [control]="form.controls.dateTo" />
+            }
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div mat-dialog-actions class="dialog-actions">
+      <button mat-button type="button" (click)="onCancel()">
+        {{ 'COMMON.CANCEL' | translate }}
+      </button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+        {{ 'PAYMENT_TRANSACTIONS.REPORT.DOWNLOAD' | translate }}
+      </button>
+    </div>
+  </form>
+</div>

@@ -68,3 +68,9 @@ export interface UpdatePaymentTransactionCommand {
   failureReason?: string | null;
   completedAtUtc?: string | null;
 }
+
+export interface PaymentTransactionReportRequest {
+  id?: number | null;
+  dateFrom?: string | null;
+  dateTo?: string | null;
+}

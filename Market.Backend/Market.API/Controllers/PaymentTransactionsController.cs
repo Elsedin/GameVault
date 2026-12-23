@@ -3,6 +3,7 @@ using Market.Application.Modules.Sales.PaymentTransactions.Commands.Delete;
 using Market.Application.Modules.Sales.PaymentTransactions.Commands.Update;
 using Market.Application.Modules.Sales.PaymentTransactions.Queries.GetById;
 using Market.Application.Modules.Sales.PaymentTransactions.Queries.List;
+using Market.Application.Modules.Sales.PaymentTransactions.Queries.Report;
 using Market.Shared.Constants;
 
 namespace Market.API.Controllers;
@@ -24,6 +25,15 @@ public class PaymentTransactionsController(ISender sender) : ControllerBase
     public async Task<GetPaymentTransactionByIdQueryDto> GetById(int id, CancellationToken ct)
     {
         return await sender.Send(new GetPaymentTransactionByIdQuery { Id = id }, ct);
+    }
+
+    [HttpGet("report")]
+    public async Task<IActionResult> Report(
+        [FromQuery] GetPaymentTransactionReportQuery query,
+        CancellationToken ct)
+    {
+        var file = await sender.Send(query, ct);
+        return File(file.Content, file.ContentType, file.FileName);
     }
 
     [HttpPost]
