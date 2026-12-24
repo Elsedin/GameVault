@@ -28,4 +28,7 @@ public class CreateProductCommand : IRequest<int>
 
     /// <summary>Genre ids to link via ProductGenres.</summary>
     public List<int> GenreIds { get; set; } = [];
+
+    /// <summary>Optional reason stored on the initial status history row.</summary>
+    public string? StatusChangeReason { get; set; }
 }
