@@ -28,4 +28,7 @@ public sealed class UpdateProductCommand : IRequest<Unit>
 
     /// <summary>Replaces the product's genre links.</summary>
     public List<int> GenreIds { get; set; } = [];
+
+    /// <summary>Optional reason stored when the product status changes.</summary>
+    public string? StatusChangeReason { get; set; }
 }

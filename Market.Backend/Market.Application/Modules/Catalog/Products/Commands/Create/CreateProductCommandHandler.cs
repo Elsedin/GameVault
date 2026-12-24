@@ -1,10 +1,15 @@
-﻿namespace Market.Application.Modules.Catalog.Products.Commands.Create;
+﻿using Market.Application.Modules.Catalog.ProductStatusHistories;
 
-public class CreateProductCommandHandler(IAppDbContext ctx)
+namespace Market.Application.Modules.Catalog.Products.Commands.Create;
+
+public class CreateProductCommandHandler(IAppDbContext ctx, IAppCurrentUser currentUser)
     : IRequestHandler<CreateProductCommand, int>
 {
     public async Task<int> Handle(CreateProductCommand request, CancellationToken ct)
     {
+        var userId = currentUser.UserId
+            ?? throw new MarketUnauthorizedException("Korisnik nije prijavljen.");
+
         var name = request.Name.Trim();
         var normalized = name.ToLower();
         if (await ctx.Products.AnyAsync(p => p.Name.ToLower() == normalized, ct))
@@ -32,6 +37,15 @@ public class CreateProductCommandHandler(IAppDbContext ctx)
 
         ctx.Products.Add(product);
         await ctx.SaveChangesAsync(ct);
+
+        // Initial status is stored as From = To because there is no previous status.
+        ctx.ProductStatusHistories.Add(ProductStatusHistoryWriter.Create(
+            product.Id,
+            status,
+            status,
+            request.StatusChangeReason,
+            userId,
+            DateTime.UtcNow));
 
         await ReplaceGenresAsync(product.Id, request.GenreIds, ct);
         await ctx.SaveChangesAsync(ct);
