@@ -112,6 +112,7 @@ export interface CreateProductCommand {
   availableLicenseCount: number;
   isPublished: boolean;
   genreIds: number[];
+  statusChangeReason?: string | null;
 }
 
 /**
@@ -129,4 +130,5 @@ export interface UpdateProductCommand {
   availableLicenseCount: number;
   isPublished: boolean;
   genreIds: number[];
+  statusChangeReason?: string | null;
 }

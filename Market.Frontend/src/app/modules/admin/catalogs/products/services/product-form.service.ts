@@ -20,6 +20,7 @@ export interface ProductForm {
   availableLicenseCount: FormControl<number | null>;
   isPublished: FormControl<boolean>;
   genreIds: FormControl<number[]>;
+  statusChangeReason: FormControl<string>;
 }
 
 /**
@@ -34,6 +35,7 @@ export class ProductFormService {
   /** the same as ProductEntity.Constraints on the backend */
   readonly nameMaxLength = 150;
   readonly descriptionMaxLength = 1000;
+  readonly statusChangeReasonMaxLength = 1000;
 
   readonly statusOptions: { value: ProductStatus; labelKey: string }[] = [
     { value: ProductStatus.Draft, labelKey: 'PRODUCTS.STATUS.DRAFT' },
@@ -81,6 +83,10 @@ export class ProductFormService {
       isPublished: new FormControl(product?.isPublished ?? false, { nonNullable: true }),
       genreIds: new FormControl<number[]>(product?.genreIds ? [...product.genreIds] : [], {
         nonNullable: true
+      }),
+      statusChangeReason: new FormControl('', {
+        nonNullable: true,
+        validators: [Validators.maxLength(this.statusChangeReasonMaxLength)]
       })
     });
   }

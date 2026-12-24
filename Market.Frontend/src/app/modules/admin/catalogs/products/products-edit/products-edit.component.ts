@@ -97,7 +97,8 @@ export class ProductsEditComponent
       status: value.status,
       availableLicenseCount: value.availableLicenseCount ?? 0,
       isPublished: value.isPublished,
-      genreIds: value.genreIds ?? []
+      genreIds: value.genreIds ?? [],
+      statusChangeReason: value.statusChangeReason.trim() || null
     };
 
     this.api.update(this.productId, command).subscribe({

@@ -18,6 +18,7 @@ import { PaymentTransactionsEditComponent } from './payment-transactions/payment
 import { AcquisitionRequestsComponent } from './acquisition-requests/acquisition-requests.component';
 import { AcquisitionRequestsAddComponent } from './acquisition-requests/acquisition-requests-add/acquisition-requests-add.component';
 import { AcquisitionRequestsEditComponent } from './acquisition-requests/acquisition-requests-edit/acquisition-requests-edit.component';
+import { ProductStatusHistoriesComponent } from './product-status-histories/product-status-histories.component';
 
 const routes: Routes = [
   {
@@ -42,6 +43,10 @@ const routes: Routes = [
       {
         path: 'products/:id/edit',
         component: ProductsEditComponent,
+      },
+      {
+        path: 'product-status-histories',
+        component: ProductStatusHistoriesComponent,
       },
 
       // ORDERS
