@@ -1,10 +1,15 @@
-﻿namespace Market.Application.Modules.Catalog.Products.Commands.Update;
+﻿using Market.Application.Modules.Catalog.ProductStatusHistories;
 
-public sealed class UpdateProductCommandHandler(IAppDbContext ctx)
+namespace Market.Application.Modules.Catalog.Products.Commands.Update;
+
+public sealed class UpdateProductCommandHandler(IAppDbContext ctx, IAppCurrentUser currentUser)
             : IRequestHandler<UpdateProductCommand, Unit>
 {
     public async Task<Unit> Handle(UpdateProductCommand request, CancellationToken ct)
     {
+        var userId = currentUser.UserId
+            ?? throw new MarketUnauthorizedException("Korisnik nije prijavljen.");
+
         var entity = await ctx.Products
             .Where(x => x.Id == request.Id)
             .FirstOrDefaultAsync(ct);
@@ -18,6 +23,8 @@ public sealed class UpdateProductCommandHandler(IAppDbContext ctx)
             throw new MarketConflictException("Proizvod sa ovim nazivom već postoji.");
 
         await ValidateLookupsAsync(request.PublisherId, request.DeveloperStudioId, request.GenreIds, ct);
+
+        var previousStatus = entity.Status;
 
         entity.Name = name;
         entity.Description = request.Description?.Trim();
@@ -38,6 +45,17 @@ public sealed class UpdateProductCommandHandler(IAppDbContext ctx)
                 entity.Status = ProductStatus.Published;
             if (!request.IsPublished && entity.Status == ProductStatus.Published)
                 entity.Status = ProductStatus.Suspended;
+        }
+
+        if (entity.Status != previousStatus)
+        {
+            ctx.ProductStatusHistories.Add(ProductStatusHistoryWriter.Create(
+                entity.Id,
+                previousStatus,
+                entity.Status,
+                request.StatusChangeReason,
+                userId,
+                DateTime.UtcNow));
         }
 
         await ReplaceGenresAsync(entity.Id, request.GenreIds, ct);

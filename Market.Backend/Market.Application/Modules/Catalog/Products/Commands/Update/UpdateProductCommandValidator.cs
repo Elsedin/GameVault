@@ -35,5 +35,9 @@ public sealed class UpdateProductCommandValidator : AbstractValidator<UpdateProd
 
         RuleForEach(x => x.GenreIds)
             .GreaterThan(0);
+
+        RuleFor(x => x.StatusChangeReason)
+            .MaximumLength(ProductStatusHistoryEntity.Constraints.ReasonMaxLength)
+            .WithMessage($"Razlog može imati najviše {ProductStatusHistoryEntity.Constraints.ReasonMaxLength} znakova.");
     }
 }
