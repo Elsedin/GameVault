@@ -164,7 +164,9 @@
     "ITEMS_COUNT": "Broj artikala",
     "TOTAL_QUANTITY": "Ukupna količina",
     "TOTAL": "Ukupno",
-    "PRICE_NOTE": "Cijene u korpi su informativne; konačan iznos (sa popustima) računa se pri narudžbi."
+    "PRICE_NOTE": "Cijene u korpi su informativne; konačan iznos (sa popustima) računa se pri narudžbi.",
+    "LOADING": "Učitavanje korpe...",
+    "UPDATE_ERROR": "Korpa nije mogla biti ažurirana."
   },
   "CHECKOUT": {
     "TITLE": "Narudžba",

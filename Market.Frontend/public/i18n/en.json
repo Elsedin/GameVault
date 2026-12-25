@@ -164,7 +164,9 @@
     "ITEMS_COUNT": "Items",
     "TOTAL_QUANTITY": "Total quantity",
     "TOTAL": "Total",
-    "PRICE_NOTE": "Cart prices are for information only; the final amount (with discounts) is calculated when you order."
+    "PRICE_NOTE": "Cart prices are for information only; the final amount (with discounts) is calculated when you order.",
+    "LOADING": "Loading cart...",
+    "UPDATE_ERROR": "The cart could not be updated."
   },
   "CHECKOUT": {
     "TITLE": "Checkout",

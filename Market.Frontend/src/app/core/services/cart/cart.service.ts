@@ -1,39 +1,71 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { computed, inject, Injectable, signal } from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { TranslateService } from '@ngx-translate/core';
+import { forkJoin } from 'rxjs';
+import { CartItemsApiService } from '../../../api-services/cart-items/cart-items-api.service';
+import { ListCartItemsQueryDto } from '../../../api-services/cart-items/cart-items-api.models';
+import { getErrorMessage } from '../../interceptors/error-logging-interceptor.service';
+import { AuthFacadeService } from '../auth/auth-facade.service';
+import { ToasterService } from '../toaster.service';
 import { CART_MAX_QUANTITY, CartItem, CartProduct } from './cart.models';
 
 /**
- * Customer cart: state in a signal, a copy in localStorage (survives a refresh).
+ * Customer cart.
+ *
+ * Guest: signal + localStorage.
+ * Signed-in: GET/POST/PUT/DELETE /CartItems. Guest merge after login is the next commit.
  *
  * Components read the signals (items(), itemCount(), total()) and change the cart only through
- * this service's methods. State is never mutated in place – a new array is always set,
- * so the signal notifies everyone who reads it (header badge, cart page, checkout).
+ * this service's methods.
  */
 @Injectable({ providedIn: 'root' })
 export class CartService {
   private readonly STORAGE_KEY = 'market_cart_v1';
 
-  private readonly _items = signal<CartItem[]>(this.readStorage());
+  private api = inject(CartItemsApiService);
+  private auth = inject(AuthFacadeService);
+  private toaster = inject(ToasterService);
+  private translate = inject(TranslateService);
 
-  /** cart items (readonly) */
+  private readonly _items = signal<CartItem[]>([]);
+  private readonly _isLoading = signal(false);
+
   readonly items = this._items.asReadonly();
+  readonly isLoading = this._isLoading.asReadonly();
 
-  /** number of distinct products (header badge) */
   readonly itemCount = computed(() => this._items().length);
 
-  /** total quantity of all items */
   readonly totalQuantity = computed(() =>
     this._items().reduce((sum, item) => sum + item.quantity, 0)
   );
 
-  /** total in KM at cart prices (informational – the server calculates the final amount) */
   readonly total = computed(() =>
     this._items().reduce((sum, item) => sum + item.price * item.quantity, 0)
   );
 
   readonly isEmpty = computed(() => this._items().length === 0);
 
-  /** Adds a product; if it is already in the cart, increases the quantity. */
+  constructor() {
+    toObservable(this.auth.isAuthenticated).subscribe((signedIn) => {
+      if (signedIn) {
+        this.loadFromServer(true);
+      } else {
+        this._isLoading.set(false);
+        this._items.set(this.readStorage());
+      }
+    });
+  }
+
   add(product: CartProduct, quantity = 1): void {
+    if (this.auth.isAuthenticated()) {
+      this.api.add({ productId: product.id, quantity: clampQuantity(quantity) }).subscribe({
+        next: () => this.loadFromServer(),
+        error: (err) => this.showError(err)
+      });
+      return;
+    }
+
     const existing = this._items().find((i) => i.productId === product.id);
 
     if (existing) {
@@ -41,7 +73,7 @@ export class CartService {
       return;
     }
 
-    this.update([
+    this.updateLocal([
       ...this._items(),
       {
         productId: product.id,
@@ -53,24 +85,88 @@ export class CartService {
     ]);
   }
 
-  /** Sets the exact quantity (1..999). */
   setQuantity(productId: number, quantity: number): void {
-    this.update(
+    const nextQuantity = clampQuantity(quantity);
+
+    if (this.auth.isAuthenticated()) {
+      const item = this._items().find((i) => i.productId === productId);
+      if (!item?.id) {
+        return;
+      }
+
+      this.api.update(item.id, { quantity: nextQuantity }).subscribe({
+        next: () => this.loadFromServer(),
+        error: (err) => this.showError(err)
+      });
+      return;
+    }
+
+    this.updateLocal(
       this._items().map((item) =>
-        item.productId === productId ? { ...item, quantity: clampQuantity(quantity) } : item
+        item.productId === productId ? { ...item, quantity: nextQuantity } : item
       )
     );
   }
 
   remove(productId: number): void {
-    this.update(this._items().filter((item) => item.productId !== productId));
+    if (this.auth.isAuthenticated()) {
+      const item = this._items().find((i) => i.productId === productId);
+      if (!item?.id) {
+        return;
+      }
+
+      this.api.delete(item.id).subscribe({
+        next: () => this.loadFromServer(),
+        error: (err) => this.showError(err)
+      });
+      return;
+    }
+
+    this.updateLocal(this._items().filter((item) => item.productId !== productId));
   }
 
   clear(): void {
-    this.update([]);
+    if (this.auth.isAuthenticated()) {
+      const ids = this._items()
+        .map((item) => item.id)
+        .filter((id): id is number => id != null);
+
+      if (ids.length === 0) {
+        this._items.set([]);
+        return;
+      }
+
+      forkJoin(ids.map((id) => this.api.delete(id))).subscribe({
+        next: () => this._items.set([]),
+        error: (err) => this.showError(err)
+      });
+      return;
+    }
+
+    this.updateLocal([]);
   }
 
-  private update(items: CartItem[]): void {
+  private loadFromServer(showLoading = false): void {
+    if (showLoading) {
+      this._isLoading.set(true);
+    }
+
+    this.api.list().subscribe({
+      next: (rows) => {
+        this._items.set(rows.map(mapServerItem));
+        this._isLoading.set(false);
+      },
+      error: (err) => {
+        this._isLoading.set(false);
+        if (showLoading) {
+          this._items.set([]);
+        }
+        this.showError(err);
+      }
+    });
+  }
+
+  private updateLocal(items: CartItem[]): void {
     this._items.set(items);
     try {
       localStorage.setItem(this.STORAGE_KEY, JSON.stringify(items));
@@ -79,10 +175,6 @@ export class CartService {
     }
   }
 
-  /**
-   * localStorage can contain anything (an old app version, a manual edit),
-   * so we keep only valid items.
-   */
   private readStorage(): CartItem[] {
     try {
       const parsed: unknown = JSON.parse(localStorage.getItem(this.STORAGE_KEY) ?? '[]');
@@ -103,6 +195,25 @@ export class CartService {
       return [];
     }
   }
+
+  private showError(error: unknown): void {
+    const message =
+      error instanceof HttpErrorResponse
+        ? getErrorMessage(error)
+        : this.translate.instant('CART.UPDATE_ERROR');
+    this.toaster.error(message);
+  }
+}
+
+function mapServerItem(row: ListCartItemsQueryDto): CartItem {
+  return {
+    id: row.id,
+    productId: row.productId,
+    name: row.name,
+    price: row.price,
+    quantity: row.quantity,
+    imageUrl: row.imageUrl
+  };
 }
 
 function clampQuantity(quantity: number): number {
