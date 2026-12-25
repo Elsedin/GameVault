@@ -25,6 +25,8 @@ import { AcquisitionRequestsAddComponent } from './acquisition-requests/acquisit
 import { AcquisitionRequestsEditComponent } from './acquisition-requests/acquisition-requests-edit/acquisition-requests-edit.component';
 import { AcquisitionRequestReportDialogComponent } from './acquisition-requests/acquisition-request-report-dialog/acquisition-request-report-dialog.component';
 import { AcquisitionRequestFormWizardComponent } from './acquisition-requests/acquisition-request-form-wizard/acquisition-request-form-wizard.component';
+import { ProductStatusHistoriesComponent } from './product-status-histories/product-status-histories.component';
+import { ProductStatusHistoryDetailsDialogComponent } from './product-status-histories/product-status-history-details-dialog/product-status-history-details-dialog.component';
 
 
 @NgModule({
@@ -51,6 +53,8 @@ import { AcquisitionRequestFormWizardComponent } from './acquisition-requests/ac
     AcquisitionRequestsEditComponent,
     AcquisitionRequestReportDialogComponent,
     AcquisitionRequestFormWizardComponent,
+    ProductStatusHistoriesComponent,
+    ProductStatusHistoryDetailsDialogComponent,
   ],
   imports: [
     AdminRoutingModule,

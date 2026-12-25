@@ -1,0 +1,59 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <div class="header-left">
+      <mat-icon class="header-icon">history</mat-icon>
+      <h2 mat-dialog-title>{{ 'PRODUCT_STATUS_HISTORIES.DETAILS.TITLE' | translate }}</h2>
+    </div>
+    <button mat-icon-button type="button" (click)="onClose()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p>{{ 'PRODUCT_STATUS_HISTORIES.DETAILS.LOADING' | translate }}</p>
+  </div>
+
+  <div *ngIf="!isLoading && errorMessage" class="error-container">
+    <mat-icon>error_outline</mat-icon>
+    <div>
+      <p>{{ errorMessage }}</p>
+      <button mat-stroked-button color="primary" type="button" (click)="retry()">
+        {{ 'PRODUCT_STATUS_HISTORIES.DETAILS.RETRY' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <div mat-dialog-content *ngIf="!isLoading && !errorMessage && entry" class="dialog-content">
+    <div class="detail-row">
+      <span class="label">{{ 'PRODUCT_STATUS_HISTORIES.TABLE.PRODUCT' | translate }}</span>
+      <span class="value">{{ entry.productName || ('#' + entry.productId) }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="label">{{ 'PRODUCT_STATUS_HISTORIES.TABLE.FROM_STATUS' | translate }}</span>
+      <span class="value">{{ statusLabelKey(entry.fromStatus) | translate }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="label">{{ 'PRODUCT_STATUS_HISTORIES.TABLE.TO_STATUS' | translate }}</span>
+      <span class="value">{{ statusLabelKey(entry.toStatus) | translate }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="label">{{ 'PRODUCT_STATUS_HISTORIES.TABLE.CHANGED_BY' | translate }}</span>
+      <span class="value">{{ entry.changedByUserName || ('#' + entry.changedByUserId) }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="label">{{ 'PRODUCT_STATUS_HISTORIES.TABLE.CHANGED_AT' | translate }}</span>
+      <span class="value">{{ entry.changedAtUtc | date : 'dd.MM.yyyy HH:mm' }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="label">{{ 'PRODUCT_STATUS_HISTORIES.TABLE.REASON' | translate }}</span>
+      <span class="value">{{ entry.reason || '–' }}</span>
+    </div>
+  </div>
+
+  <div mat-dialog-actions class="dialog-actions" *ngIf="!isLoading">
+    <button mat-button type="button" (click)="onClose()">
+      {{ 'COMMON.CLOSE' | translate }}
+    </button>
+  </div>
+</div>

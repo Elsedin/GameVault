@@ -136,6 +136,19 @@
           <mat-error><app-fit-field-error [control]="form.controls.genreIds" /></mat-error>
         </mat-form-field>
 
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'PRODUCTS.FORM.STATUS_CHANGE_REASON' | translate }}</mat-label>
+          <textarea
+            matInput
+            formControlName="statusChangeReason"
+            [placeholder]="'PRODUCTS.FORM.STATUS_CHANGE_REASON_PLACEHOLDER' | translate"
+            rows="2"
+            [maxlength]="formService.statusChangeReasonMaxLength"
+          ></textarea>
+          <mat-hint>{{ 'PRODUCTS.FORM.STATUS_CHANGE_REASON_HINT' | translate }}</mat-hint>
+          <mat-error><app-fit-field-error [control]="form.controls.statusChangeReason" /></mat-error>
+        </mat-form-field>
+
         <div class="checkbox-cell">
           <mat-checkbox formControlName="isPublished">
             {{ 'PRODUCTS.FORM.IS_PUBLISHED' | translate }}

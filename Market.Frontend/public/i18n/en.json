@@ -249,6 +249,7 @@
       "DASHBOARD": "Dashboard",
       "CATALOG": "CATALOG",
       "PRODUCTS": "Products",
+      "PRODUCT_STATUS_HISTORIES": "Product status history",
       "ORDERS_SECTION": "ORDERS",
       "ORDERS": "Orders Overview",
       "PAYMENT_TRANSACTIONS": "Payment transactions",
@@ -443,7 +444,10 @@
       "UPDATE": "Update",
       "IS_PUBLISHED": "Published (visible in catalog)",
       "NAME_CHECKING": "Checking name...",
-      "NAME_TAKEN": "A product with this name already exists."
+      "NAME_TAKEN": "A product with this name already exists.",
+      "STATUS_CHANGE_REASON": "Status change reason",
+      "STATUS_CHANGE_REASON_PLACEHOLDER": "Optional reason for the audit trail",
+      "STATUS_CHANGE_REASON_HINT": "Saved only when the product is created or the status changes."
     },
     "DIALOGS": {
       "DELETE_TITLE": "Delete Product",
@@ -771,6 +775,44 @@
     "DELETED": "The rate was deleted.",
     "DELETE_TITLE": "Delete rate",
     "DELETE_MESSAGE": "Are you sure you want to delete this {{code}} rate? Conversions for that period will use the previous rate."
+  },
+  "PRODUCT_STATUS_HISTORIES": {
+    "TITLE": "Product status history",
+    "LOADING": "Loading status history...",
+    "NO_DATA": "No status history to display",
+    "NO_DATA_FILTER": "No results found for the selected filters",
+    "CLEAR_FILTERS": "Clear filters",
+    "ALL_PRODUCTS": "All products",
+    "ALL_USERS": "All users",
+    "ALL_STATUSES": "All statuses",
+    "FILTER_PRODUCT": "Product",
+    "FILTER_USER": "Changed by",
+    "FILTER_FROM_STATUS": "From status",
+    "FILTER_TO_STATUS": "To status",
+    "DATE_FROM": "Date from",
+    "DATE_TO": "Date to",
+    "DATE_RANGE": "Start date cannot be after end date.",
+    "TABLE": {
+      "PRODUCT": "Product",
+      "FROM_STATUS": "From",
+      "TO_STATUS": "To",
+      "CHANGED_BY": "Changed by",
+      "CHANGED_AT": "Changed at",
+      "REASON": "Reason",
+      "ACTIONS": "Actions"
+    },
+    "ACTIONS": {
+      "VIEW_TOOLTIP": "View history entry"
+    },
+    "DETAILS": {
+      "TITLE": "History entry",
+      "LOADING": "Loading history entry...",
+      "RETRY": "Retry"
+    },
+    "DIALOGS": {
+      "ERROR_LOAD_LIST": "Error loading product status history.",
+      "ERROR_LOAD": "The history entry was not found or could not be loaded."
+    }
   },
   "COMMON": {
     "YES": "Yes",
