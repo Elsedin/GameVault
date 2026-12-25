@@ -166,7 +166,11 @@
     "TOTAL": "Ukupno",
     "PRICE_NOTE": "Cijene u korpi su informativne; konačan iznos (sa popustima) računa se pri narudžbi.",
     "LOADING": "Učitavanje korpe...",
-    "UPDATE_ERROR": "Korpa nije mogla biti ažurirana."
+    "UPDATE_ERROR": "Korpa nije mogla biti ažurirana.",
+    "SAVE_FOR_LATER": "Sačuvaj za kasnije",
+    "SAVED_TITLE": "Sačuvano za kasnije",
+    "MOVE_TO_CART": "Vrati u korpu",
+    "REMOVE_SAVED": "Ukloni iz sačuvanih"
   },
   "CHECKOUT": {
     "TITLE": "Narudžba",

@@ -12,6 +12,16 @@
       <div class="info">
         <span class="name">{{ item.name }}</span>
         <span class="unit-price">{{ item.price | money }}</span>
+        @if (auth.isAuthenticated()) {
+          <button
+            mat-button
+            type="button"
+            class="save-for-later"
+            (click)="saveForLater(item)"
+          >
+            {{ 'CART.SAVE_FOR_LATER' | translate }}
+          </button>
+        }
       </div>
 
       <div class="quantity">

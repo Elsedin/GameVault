@@ -64,6 +64,14 @@ $text-light: #666666;
     color: $text-light;
     font-size: 14px;
   }
+
+  .save-for-later {
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 0;
+    min-width: 0;
+    line-height: 1.4;
+  }
 }
 
 .quantity {
