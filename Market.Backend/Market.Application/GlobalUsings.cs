@@ -7,6 +7,7 @@ global using FluentValidation;
 global using Market.Application.Abstractions;
 global using Market.Domain.Entities.Catalog;
 global using Market.Domain.Entities.Acquisition;
+global using Market.Domain.Entities.Notifications;
 global using Market.Application.Common;
 global using Microsoft.EntityFrameworkCore;
 global using System.Text.Json.Serialization;

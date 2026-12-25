@@ -1,4 +1,5 @@
 using System.Globalization;
+using Market.Application.Modules.Notifications;
 
 namespace Market.Application.Modules.Acquisition.AcquisitionRequests.Commands.Create;
 
@@ -45,6 +46,16 @@ public sealed class CreateAcquisitionRequestCommandHandler(IAppDbContext ctx, IA
         }
 
         ctx.AcquisitionRequests.Add(entity);
+        await ctx.SaveChangesAsync(ct);
+
+        await NotificationWriter.NotifyAdminsAsync(
+            ctx,
+            NotificationType.AcquisitionSubmitted,
+            "Novi zahtjev za nabavku",
+            $"Zahtjev {entity.RequestNumber} ({entity.ProposedProductName}) je kreiran.",
+            "AcquisitionRequest",
+            entity.Id,
+            ct);
         await ctx.SaveChangesAsync(ct);
 
         return entity.Id;
