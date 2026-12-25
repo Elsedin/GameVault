@@ -4,7 +4,9 @@
     {{ 'CART.TITLE' | translate }}
   </h1>
 
-  @if (cart.isEmpty()) {
+  @if (cart.isLoading()) {
+    <p>{{ 'CART.LOADING' | translate }}</p>
+  } @else if (cart.isEmpty()) {
     <mat-card class="empty-cart" appearance="outlined">
       <mat-icon class="empty-icon">remove_shopping_cart</mat-icon>
       <h2>{{ 'CART.EMPTY_TITLE' | translate }}</h2>

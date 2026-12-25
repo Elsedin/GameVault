@@ -1,13 +1,15 @@
 /**
- * Cart item (stored in localStorage).
+ * Cart item shown in the UI.
  *
- * name/price/imageUrl are a copy from the moment it was added – for display only. The order sends only
- * productId and quantity, and the server calculates the price (and discounts) from the product's current price.
+ * Guest items live in localStorage. Signed-in items come from GET /CartItems and include the cart row id.
+ * name/price/imageUrl are for display. Checkout still sends productId and quantity until the next issue.
  */
 export interface CartItem {
+  /** Server cart row id. Missing for a guest cart. */
+  id?: number;
   productId: number;
   name: string;
-  /** price in KM at the time of adding */
+  /** price in KM */
   price: number;
   quantity: number;
   imageUrl: string | null;
