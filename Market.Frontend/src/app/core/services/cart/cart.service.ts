@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { TranslateService } from '@ngx-translate/core';
-import { forkJoin } from 'rxjs';
+import { catchError, concatMap, finalize, forkJoin, from, map, Observable, of } from 'rxjs';
 import { CartItemsApiService } from '../../../api-services/cart-items/cart-items-api.service';
 import { ListCartItemsQueryDto } from '../../../api-services/cart-items/cart-items-api.models';
 import { getErrorMessage } from '../../interceptors/error-logging-interceptor.service';
@@ -14,7 +14,8 @@ import { CART_MAX_QUANTITY, CartItem, CartProduct } from './cart.models';
  * Customer cart.
  *
  * Guest: signal + localStorage.
- * Signed-in: GET/POST/PUT/DELETE /CartItems. Guest merge after login is the next commit.
+ * Signed-in: GET/POST/PUT/DELETE /CartItems.
+ * After login or register, leftover guest items are merged into the server cart.
  *
  * Components read the signals (items(), itemCount(), total()) and change the cart only through
  * this service's methods.
@@ -49,7 +50,7 @@ export class CartService {
   constructor() {
     toObservable(this.auth.isAuthenticated).subscribe((signedIn) => {
       if (signedIn) {
-        this.loadFromServer(true);
+        this.mergeGuestCartThenLoad();
       } else {
         this._isLoading.set(false);
         this._items.set(this.readStorage());
@@ -146,6 +147,66 @@ export class CartService {
     this.updateLocal([]);
   }
 
+  private mergeGuestCartThenLoad(): void {
+    const guestItems = this.readStorage();
+    if (guestItems.length === 0) {
+      this.loadFromServer(true);
+      return;
+    }
+
+    this._isLoading.set(true);
+    this.api.list().subscribe({
+      next: (serverRows) => this.mergeGuestItems(guestItems, serverRows),
+      error: (err) => {
+        this._isLoading.set(false);
+        this.showError(err);
+      }
+    });
+  }
+
+  private mergeGuestItems(guestItems: CartItem[], serverRows: ListCartItemsQueryDto[]): void {
+    from(guestItems)
+      .pipe(
+        concatMap((guest) =>
+          this.mergeOneGuestItem(guest, serverRows).pipe(
+            map(() => {
+              this.dropGuestProduct(guest.productId);
+              return true;
+            }),
+            catchError((err) => {
+              this.showError(err);
+              return of(false);
+            })
+          )
+        ),
+        finalize(() => this.loadFromServer(true))
+      )
+      .subscribe();
+  }
+
+  private mergeOneGuestItem(
+    guest: CartItem,
+    serverRows: ListCartItemsQueryDto[]
+  ): Observable<void> {
+    const existing = serverRows.find((row) => row.productId === guest.productId);
+    if (existing) {
+      return this.api.update(existing.id, {
+        quantity: clampQuantity(existing.quantity + guest.quantity)
+      });
+    }
+
+    return this.api
+      .add({
+        productId: guest.productId,
+        quantity: clampQuantity(guest.quantity)
+      })
+      .pipe(map(() => undefined));
+  }
+
+  private dropGuestProduct(productId: number): void {
+    this.writeStorage(this.readStorage().filter((item) => item.productId !== productId));
+  }
+
   private loadFromServer(showLoading = false): void {
     if (showLoading) {
       this._isLoading.set(true);
@@ -168,6 +229,10 @@ export class CartService {
 
   private updateLocal(items: CartItem[]): void {
     this._items.set(items);
+    this.writeStorage(items);
+  }
+
+  private writeStorage(items: CartItem[]): void {
     try {
       localStorage.setItem(this.STORAGE_KEY, JSON.stringify(items));
     } catch {
