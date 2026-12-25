@@ -256,6 +256,7 @@
       "ACQUISITION": "ACQUISITION",
       "ACQUISITION_REQUESTS": "Acquisition requests",
       "SYSTEM": "SYSTEM",
+      "NOTIFICATIONS": "Notifications",
       "SETTINGS": "Settings",
       "MY_PROFILE": "My profile",
       "LOGOUT": "Logout",
@@ -812,6 +813,51 @@
     "DIALOGS": {
       "ERROR_LOAD_LIST": "Error loading product status history.",
       "ERROR_LOAD": "The history entry was not found or could not be loaded."
+    }
+  },
+  "NOTIFICATIONS": {
+    "TITLE": "Notifications",
+    "BELL_TOOLTIP": "Open notifications",
+    "LOADING": "Loading notifications...",
+    "NO_DATA": "No notifications to display",
+    "NO_DATA_FILTER": "No results found for the selected filters",
+    "CLEAR_FILTERS": "Clear filters",
+    "FILTER_STATUS": "Status",
+    "FILTER_ALL": "All",
+    "FILTER_UNREAD": "Unread",
+    "FILTER_READ": "Read",
+    "MARKED_READ": "Notification marked as read.",
+    "MARKED_UNREAD": "Notification marked as unread.",
+    "STATUS": {
+      "READ": "Read",
+      "UNREAD": "Unread"
+    },
+    "TABLE": {
+      "TITLE": "Title",
+      "BODY": "Message",
+      "TYPE": "Type",
+      "CREATED_AT": "Created at",
+      "STATUS": "Status",
+      "ACTIONS": "Actions"
+    },
+    "ACTIONS": {
+      "MARK_READ": "Mark as read",
+      "MARK_UNREAD": "Mark as unread"
+    },
+    "TYPE": {
+      "PAYMENT_SUCCEEDED": "Payment succeeded",
+      "PAYMENT_FAILED": "Payment failed",
+      "REFUND_APPROVED": "Refund approved",
+      "REFUND_REJECTED": "Refund rejected",
+      "REFUND_COMPLETED": "Refund completed",
+      "ACQUISITION_SUBMITTED": "Acquisition request created",
+      "ACQUISITION_APPROVED": "Acquisition request approved",
+      "ACQUISITION_REJECTED": "Acquisition request rejected",
+      "LOW_LICENSE_STOCK": "Low license stock"
+    },
+    "DIALOGS": {
+      "ERROR_LOAD_LIST": "Error loading notifications.",
+      "ERROR_MARK": "Could not update the notification."
     }
   },
   "COMMON": {

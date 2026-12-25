@@ -93,6 +93,11 @@
         <span matListItemTitle>{{ 'ADMIN_PANEL.MENU.EXCHANGE_RATES' | translate }}</span>
       </a>
 
+      <a mat-list-item routerLink="/admin/notifications" routerLinkActive="active">
+        <mat-icon matListItemIcon>notifications</mat-icon>
+        <span matListItemTitle>{{ 'ADMIN_PANEL.MENU.NOTIFICATIONS' | translate }}</span>
+      </a>
+
       <a mat-list-item routerLink="/admin/settings" routerLinkActive="active">
         <mat-icon matListItemIcon>settings</mat-icon>
         <span matListItemTitle>{{ 'ADMIN_PANEL.MENU.SETTINGS' | translate }}</span>
@@ -113,6 +118,24 @@
 
   <!-- MAIN CONTENT -->
   <mat-sidenav-content class="main-content">
+    <div class="admin-toolbar">
+      <button
+        mat-icon-button
+        type="button"
+        routerLink="/admin/notifications"
+        [matTooltip]="'NOTIFICATIONS.BELL_TOOLTIP' | translate"
+        [attr.aria-label]="'NOTIFICATIONS.BELL_TOOLTIP' | translate"
+      >
+        <mat-icon
+          [matBadge]="unread.count()"
+          [matBadgeHidden]="unread.count() === 0"
+          matBadgeColor="warn"
+          matBadgeSize="small"
+        >
+          notifications
+        </mat-icon>
+      </button>
+    </div>
     <router-outlet></router-outlet>
   </mat-sidenav-content>
 </mat-sidenav-container>
