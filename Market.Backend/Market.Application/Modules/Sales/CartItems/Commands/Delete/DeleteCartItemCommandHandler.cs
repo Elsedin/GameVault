@@ -11,7 +11,7 @@ public sealed class DeleteCartItemCommandHandler(IAppDbContext ctx, IAppCurrentU
 
         var item = await ctx.CartItems
             .FirstOrDefaultAsync(
-                x => x.Id == request.Id && x.UserId == userId && !x.IsSavedForLater,
+                x => x.Id == request.Id && x.UserId == userId,
                 ct);
 
         if (item is null)
