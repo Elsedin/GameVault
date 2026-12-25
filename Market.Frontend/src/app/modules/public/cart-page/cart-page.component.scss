@@ -55,3 +55,42 @@
   gap: 8px;
   padding: 0 16px 16px;
 }
+
+.saved-card {
+  margin-top: 24px;
+}
+
+.saved-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.saved-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.saved-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+
+  .name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .meta {
+    color: shop-page.$text-light;
+    font-size: 14px;
+  }
+}

@@ -20,6 +20,10 @@ export class CartItemsApiService {
     return this.http.get<ListCartItemsQueryDto[]>(this.baseUrl);
   }
 
+  listSaved(): Observable<ListCartItemsQueryDto[]> {
+    return this.http.get<ListCartItemsQueryDto[]>(`${this.baseUrl}/saved`);
+  }
+
   add(payload: AddCartItemCommand): Observable<CreatedResponse> {
     return this.http.post<CreatedResponse>(this.baseUrl, payload);
   }
@@ -30,5 +34,13 @@ export class CartItemsApiService {
 
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
+  }
+
+  saveForLater(id: number): Observable<void> {
+    return this.http.put<void>(`${this.baseUrl}/${id}/save-for-later`, {});
+  }
+
+  moveToCart(id: number): Observable<void> {
+    return this.http.put<void>(`${this.baseUrl}/${id}/move-to-cart`, {});
   }
 }

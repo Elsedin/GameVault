@@ -166,7 +166,11 @@
     "TOTAL": "Total",
     "PRICE_NOTE": "Cart prices are for information only; the final amount (with discounts) is calculated when you order.",
     "LOADING": "Loading cart...",
-    "UPDATE_ERROR": "The cart could not be updated."
+    "UPDATE_ERROR": "The cart could not be updated.",
+    "SAVE_FOR_LATER": "Save for later",
+    "SAVED_TITLE": "Saved for later",
+    "MOVE_TO_CART": "Move to cart",
+    "REMOVE_SAVED": "Remove from saved"
   },
   "CHECKOUT": {
     "TITLE": "Checkout",

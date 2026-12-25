@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { AuthFacadeService } from '../../../../core/services/auth/auth-facade.service';
 import { CartService } from '../../../../core/services/cart/cart.service';
 import { CART_MAX_QUANTITY, CartItem } from '../../../../core/services/cart/cart.models';
 
@@ -15,6 +16,7 @@ import { CART_MAX_QUANTITY, CartItem } from '../../../../core/services/cart/cart
 })
 export class CartItemsComponent {
   protected cart = inject(CartService);
+  protected auth = inject(AuthFacadeService);
   protected readonly maxQuantity = CART_MAX_QUANTITY;
 
   increment(item: CartItem): void {
@@ -39,5 +41,9 @@ export class CartItemsComponent {
 
   remove(item: CartItem): void {
     this.cart.remove(item.productId);
+  }
+
+  saveForLater(item: CartItem): void {
+    this.cart.saveForLater(item.productId);
   }
 }

@@ -14,7 +14,7 @@ import { CART_MAX_QUANTITY, CartItem, CartProduct } from './cart.models';
  * Customer cart.
  *
  * Guest: signal + localStorage.
- * Signed-in: GET/POST/PUT/DELETE /CartItems.
+ * Signed-in: GET/POST/PUT/DELETE /CartItems, including save for later.
  * After login or register, leftover guest items are merged into the server cart.
  *
  * Components read the signals (items(), itemCount(), total()) and change the cart only through
@@ -30,9 +30,11 @@ export class CartService {
   private translate = inject(TranslateService);
 
   private readonly _items = signal<CartItem[]>([]);
+  private readonly _savedItems = signal<CartItem[]>([]);
   private readonly _isLoading = signal(false);
 
   readonly items = this._items.asReadonly();
+  readonly savedItems = this._savedItems.asReadonly();
   readonly isLoading = this._isLoading.asReadonly();
 
   readonly itemCount = computed(() => this._items().length);
@@ -53,6 +55,7 @@ export class CartService {
         this.mergeGuestCartThenLoad();
       } else {
         this._isLoading.set(false);
+        this._savedItems.set([]);
         this._items.set(this.readStorage());
       }
     });
@@ -124,6 +127,54 @@ export class CartService {
     }
 
     this.updateLocal(this._items().filter((item) => item.productId !== productId));
+  }
+
+  saveForLater(productId: number): void {
+    if (!this.auth.isAuthenticated()) {
+      return;
+    }
+
+    const item = this._items().find((i) => i.productId === productId);
+    if (!item?.id) {
+      return;
+    }
+
+    this.api.saveForLater(item.id).subscribe({
+      next: () => this.loadFromServer(),
+      error: (err) => this.showError(err)
+    });
+  }
+
+  moveSavedToCart(productId: number): void {
+    if (!this.auth.isAuthenticated()) {
+      return;
+    }
+
+    const item = this._savedItems().find((i) => i.productId === productId);
+    if (!item?.id) {
+      return;
+    }
+
+    this.api.moveToCart(item.id).subscribe({
+      next: () => this.loadFromServer(),
+      error: (err) => this.showError(err)
+    });
+  }
+
+  removeSaved(productId: number): void {
+    if (!this.auth.isAuthenticated()) {
+      return;
+    }
+
+    const item = this._savedItems().find((i) => i.productId === productId);
+    if (!item?.id) {
+      return;
+    }
+
+    this.api.delete(item.id).subscribe({
+      next: () => this.loadFromServer(),
+      error: (err) => this.showError(err)
+    });
   }
 
   clear(): void {
@@ -212,15 +263,20 @@ export class CartService {
       this._isLoading.set(true);
     }
 
-    this.api.list().subscribe({
-      next: (rows) => {
-        this._items.set(rows.map(mapServerItem));
+    forkJoin({
+      cart: this.api.list(),
+      saved: this.api.listSaved()
+    }).subscribe({
+      next: ({ cart, saved }) => {
+        this._items.set(cart.map(mapServerItem));
+        this._savedItems.set(saved.map(mapServerItem));
         this._isLoading.set(false);
       },
       error: (err) => {
         this._isLoading.set(false);
         if (showLoading) {
           this._items.set([]);
+          this._savedItems.set([]);
         }
         this.showError(err);
       }

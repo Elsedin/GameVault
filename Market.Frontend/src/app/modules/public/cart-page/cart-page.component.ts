@@ -1,4 +1,6 @@
 import { Component, inject } from '@angular/core';
+import { AuthFacadeService } from '../../../core/services/auth/auth-facade.service';
+import { CartItem } from '../../../core/services/cart/cart.models';
 import { CartService } from '../../../core/services/cart/cart.service';
 import { CurrencyService } from '../../../core/services/currency/currency.service';
 
@@ -15,4 +17,13 @@ import { CurrencyService } from '../../../core/services/currency/currency.servic
 export class CartPageComponent {
   protected cart = inject(CartService);
   protected currency = inject(CurrencyService);
+  protected auth = inject(AuthFacadeService);
+
+  moveToCart(item: CartItem): void {
+    this.cart.moveSavedToCart(item.productId);
+  }
+
+  removeSaved(item: CartItem): void {
+    this.cart.removeSaved(item.productId);
+  }
 }
