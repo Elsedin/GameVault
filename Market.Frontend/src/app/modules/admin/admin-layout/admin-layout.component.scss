@@ -332,6 +332,22 @@ $sidebar-width: 280px;
     min-height: 100vh;
     overflow-y: auto;
 
+    .admin-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 8px 20px;
+      background: #151a2d;
+      border-bottom: 1px solid $border-color;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+
+      button[mat-icon-button] {
+        color: #ffffff;
+      }
+    }
+
     // Custom scrollbar
     &::-webkit-scrollbar {
       width: 8px;

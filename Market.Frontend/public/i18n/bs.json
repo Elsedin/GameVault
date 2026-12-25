@@ -256,6 +256,7 @@
       "ACQUISITION": "NABAVKA",
       "ACQUISITION_REQUESTS": "Zahtjevi za nabavku",
       "SYSTEM": "SISTEM",
+      "NOTIFICATIONS": "Notifikacije",
       "SETTINGS": "Postavke",
       "MY_PROFILE": "Moj profil",
       "LOGOUT": "Odjava",
@@ -812,6 +813,51 @@
     "DIALOGS": {
       "ERROR_LOAD_LIST": "Greška pri učitavanju historije statusa proizvoda.",
       "ERROR_LOAD": "Unos historije nije pronađen ili se ne može učitati."
+    }
+  },
+  "NOTIFICATIONS": {
+    "TITLE": "Notifikacije",
+    "BELL_TOOLTIP": "Otvori notifikacije",
+    "LOADING": "Učitavanje notifikacija...",
+    "NO_DATA": "Nema notifikacija za prikaz",
+    "NO_DATA_FILTER": "Nema rezultata za odabrane filtere",
+    "CLEAR_FILTERS": "Očisti filtere",
+    "FILTER_STATUS": "Status",
+    "FILTER_ALL": "Sve",
+    "FILTER_UNREAD": "Nepročitane",
+    "FILTER_READ": "Pročitane",
+    "MARKED_READ": "Notifikacija je označena kao pročitana.",
+    "MARKED_UNREAD": "Notifikacija je označena kao nepročitana.",
+    "STATUS": {
+      "READ": "Pročitano",
+      "UNREAD": "Nepročitano"
+    },
+    "TABLE": {
+      "TITLE": "Naslov",
+      "BODY": "Poruka",
+      "TYPE": "Tip",
+      "CREATED_AT": "Kreirano",
+      "STATUS": "Status",
+      "ACTIONS": "Akcije"
+    },
+    "ACTIONS": {
+      "MARK_READ": "Označi kao pročitano",
+      "MARK_UNREAD": "Označi kao nepročitano"
+    },
+    "TYPE": {
+      "PAYMENT_SUCCEEDED": "Plaćanje uspješno",
+      "PAYMENT_FAILED": "Plaćanje neuspješno",
+      "REFUND_APPROVED": "Refund odobren",
+      "REFUND_REJECTED": "Refund odbijen",
+      "REFUND_COMPLETED": "Refund završen",
+      "ACQUISITION_SUBMITTED": "Zahtjev za nabavku kreiran",
+      "ACQUISITION_APPROVED": "Zahtjev za nabavku odobren",
+      "ACQUISITION_REJECTED": "Zahtjev za nabavku odbijen",
+      "LOW_LICENSE_STOCK": "Nisko stanje licenci"
+    },
+    "DIALOGS": {
+      "ERROR_LOAD_LIST": "Greška pri učitavanju notifikacija.",
+      "ERROR_MARK": "Notifikacija se nije mogla ažurirati."
     }
   },
   "COMMON": {

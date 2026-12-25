@@ -19,6 +19,7 @@ import { AcquisitionRequestsComponent } from './acquisition-requests/acquisition
 import { AcquisitionRequestsAddComponent } from './acquisition-requests/acquisition-requests-add/acquisition-requests-add.component';
 import { AcquisitionRequestsEditComponent } from './acquisition-requests/acquisition-requests-edit/acquisition-requests-edit.component';
 import { ProductStatusHistoriesComponent } from './product-status-histories/product-status-histories.component';
+import { NotificationsComponent } from './notifications/notifications.component';
 
 const routes: Routes = [
   {
@@ -47,6 +48,10 @@ const routes: Routes = [
       {
         path: 'product-status-histories',
         component: ProductStatusHistoriesComponent,
+      },
+      {
+        path: 'notifications',
+        component: NotificationsComponent,
       },
 
       // ORDERS
