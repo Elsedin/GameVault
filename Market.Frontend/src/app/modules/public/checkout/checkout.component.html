@@ -36,6 +36,12 @@
                 {{ 'CURRENCY.KM_NOTE' | translate }}
               </p>
             }
+            @if (cart.savedItems().length > 0) {
+              <p class="saved-note">
+                <mat-icon>bookmark</mat-icon>
+                {{ 'CHECKOUT.SAVED_NOT_INCLUDED' | translate: { count: cart.savedItems().length } }}
+              </p>
+            }
 
             <div class="step-actions">
               <a mat-button routerLink="/cart">

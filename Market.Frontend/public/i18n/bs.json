@@ -191,7 +191,8 @@
     "DELIVERY_ADDRESS": "Adresa za dostavu",
     "ADDRESS_MISSING": "Adresa ili grad nisu uneseni.",
     "ADD_ADDRESS": "Unesite ih u profilu",
-    "ADDRESS_NOTE": "Narudžba se dostavlja na adresu iz vašeg profila (Moj profil)."
+    "ADDRESS_NOTE": "Narudžba se dostavlja na adresu iz vašeg profila (Moj profil).",
+    "SAVED_NOT_INCLUDED": "Sačuvane stavke ({{count}}) nisu dio ove narudžbe."
   },
   "CURRENCY": {
     "SELECT": "Valuta za prikaz cijena",

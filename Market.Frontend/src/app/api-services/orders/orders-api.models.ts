@@ -191,21 +191,11 @@ export type ListOrdersWithItemsResponse = PageResult<ListOrdersWithItemsQueryDto
 // === COMMANDS (WRITE) ===
 
 /**
- * Order item for create command
- */
-export interface CreateOrderCommandItem {
-  productId: number;
-  quantity: number;
-}
-
-/**
- * Command for POST /Orders
+ * Command for POST /Orders — the order is made from the signed-in user's server cart
  * Corresponds to: CreateOrderCommand.cs
  */
 export interface CreateOrderCommand {
   note?: string | null;
-  /** at least one item, without repeating the same product */
-  items: CreateOrderCommandItem[];
 }
 
 /**

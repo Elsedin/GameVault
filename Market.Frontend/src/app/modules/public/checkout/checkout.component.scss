@@ -65,7 +65,8 @@
 }
 
 .km-note,
-.address-note {
+.address-note,
+.saved-note {
   @include shop-page.km-note;
 }
 
