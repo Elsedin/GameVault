@@ -4,6 +4,7 @@ using Market.Infrastructure.Caching;
 using Market.Infrastructure.Common;
 using Market.Infrastructure.Database;
 using Market.Infrastructure.Email;
+using Market.Infrastructure.ImportExport;
 using Market.Infrastructure.Reports;
 using Market.Shared.Constants;
 using QuestPDF.Infrastructure;
@@ -68,6 +69,7 @@ public static class DependencyInjection
         QuestPDF.Settings.License = LicenseType.Community;
         services.AddSingleton<IAcquisitionRequestPdfGenerator, AcquisitionRequestPdfGenerator>();
         services.AddSingleton<IPaymentTransactionPdfGenerator, PaymentTransactionPdfGenerator>();
+        services.AddSingleton<IAcquisitionRequestFileService, AcquisitionRequestFileService>();
 
         AddCaching(services, configuration);
         AddExchangeRateProvider(services, configuration);
