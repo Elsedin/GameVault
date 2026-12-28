@@ -30,42 +30,26 @@ body {
 // TOASTER / SNACKBAR STYLES
 // ===========================
 
-.snackbar-success {
-  background-color: #1b5e20 !important;
-  color: white !important;
+@mixin snackbar-colors($background) {
+  @include mat.snack-bar-overrides((
+    container-color: $background,
+    supporting-text-color: #ffffff,
+    button-color: #ffffff,
+  ));
+}
 
-  .mat-mdc-snack-bar-label,
-  .mat-mdc-button {
-    color: white !important;
-  }
+.snackbar-success {
+  @include snackbar-colors(#2e7d32);
 }
 
 .snackbar-error {
-  background-color: #b71c1c !important;
-  color: white !important;
-
-  .mat-mdc-snack-bar-label,
-  .mat-mdc-button {
-    color: white !important;
-  }
+  @include snackbar-colors(#c62828);
 }
 
 .snackbar-warning {
-  background-color: #e65100 !important;
-  color: white !important;
-
-  .mat-mdc-snack-bar-label,
-  .mat-mdc-button {
-    color: white !important;
-  }
+  @include snackbar-colors(#ef6c00);
 }
 
 .snackbar-info {
-  background-color: #7b3fe4 !important;
-  color: white !important;
-
-  .mat-mdc-snack-bar-label,
-  .mat-mdc-button {
-    color: white !important;
-  }
+  @include snackbar-colors(#7b3fe4);
 }

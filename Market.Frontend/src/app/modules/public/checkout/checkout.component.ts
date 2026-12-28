@@ -28,6 +28,8 @@ interface CheckoutDetailsForm {
  *   3. Confirm    — delivery address from the profile (GET /api/auth/me, display only),
  *                   POST /Orders → /client/orders/{id}
  *
+ * The order is made on the server from the active cart items; saved-for-later items are not ordered.
+ *
  * The stepper is "linear": a step cannot be skipped until the previous one is finished.
  * The /checkout route requires sign-in (myAuthGuard in public-routing-module.ts) — a signed-out customer
  * goes to login and returns here after signing in (returnUrl).
@@ -72,6 +74,8 @@ export class CheckoutComponent extends BaseComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.cart.reload();
+
     this.authApi
       .getMe()
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -94,26 +98,22 @@ export class CheckoutComponent extends BaseComponent implements OnInit {
     this.startLoading();
 
     const payload: CreateOrderCommand = {
-      note: this.detailsForm.controls.note.value.trim() || null,
-      // we send only the product and the quantity — the server calculates prices and discounts
-      items: this.cart.items().map((item) => ({
-        productId: item.productId,
-        quantity: item.quantity
-      }))
+      note: this.detailsForm.controls.note.value.trim() || null
     };
 
     // Deliberately without takeUntilDestroyed: even if the user leaves the page, the order is
-    // created on the server, so the cart still needs to be cleared.
+    // created on the server, so the cart state still needs to be reloaded.
     this.ordersApi.create(payload).subscribe({
       next: ({ id }) => {
         // isLoading stays true until we leave for the details (otherwise an empty cart would flash)
-        this.cart.clear();
+        this.cart.reload();
         this.toaster.success(this.translate.instant('CHECKOUT.SUCCESS'));
         this.router.navigate(['/client/orders', id]);
       },
       error: (err) => {
-        // a "note" field error goes under the field; the rest (e.g. not enough stock) goes in the banner
+        // a "note" field error goes under the field; the rest (e.g. empty cart) goes in the banner
         this.stopLoading(applyServerErrors(this.detailsForm, err));
+        this.cart.reload();
       }
     });
   }

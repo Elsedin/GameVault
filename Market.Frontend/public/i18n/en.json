@@ -191,7 +191,8 @@
     "DELIVERY_ADDRESS": "Delivery address",
     "ADDRESS_MISSING": "Address or city is missing.",
     "ADD_ADDRESS": "Add them in your profile",
-    "ADDRESS_NOTE": "The order is delivered to the address in your profile (My profile)."
+    "ADDRESS_NOTE": "The order is delivered to the address in your profile (My profile).",
+    "SAVED_NOT_INCLUDED": "Saved for later items ({{count}}) are not part of this order."
   },
   "CURRENCY": {
     "SELECT": "Currency for prices",

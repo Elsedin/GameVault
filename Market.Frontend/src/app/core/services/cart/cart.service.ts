@@ -177,25 +177,11 @@ export class CartService {
     });
   }
 
-  clear(): void {
+  /** Reloads the cart and saved items from the server (signed-in only). */
+  reload(): void {
     if (this.auth.isAuthenticated()) {
-      const ids = this._items()
-        .map((item) => item.id)
-        .filter((id): id is number => id != null);
-
-      if (ids.length === 0) {
-        this._items.set([]);
-        return;
-      }
-
-      forkJoin(ids.map((id) => this.api.delete(id))).subscribe({
-        next: () => this._items.set([]),
-        error: (err) => this.showError(err)
-      });
-      return;
+      this.loadFromServer();
     }
-
-    this.updateLocal([]);
   }
 
   private mergeGuestCartThenLoad(): void {
