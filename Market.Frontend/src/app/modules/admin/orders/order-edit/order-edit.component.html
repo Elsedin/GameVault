@@ -146,11 +146,11 @@
       <section class="section-card summary">
         <div class="summary-row">
           <span>{{ 'ORDERS.EDIT.PREVIEW_SUBTOTAL' | translate }}</span>
-          <strong>{{ previewSubtotal | currency }}</strong>
+          <strong>{{ previewSubtotal | currencyAmount: 'BAM' }}</strong>
         </div>
         <div class="summary-row">
           <span>{{ 'ORDERS.EDIT.SERVER_ORDER_TOTAL' | translate }}</span>
-          <strong class="server-total">{{ order.totalAmount | currency }}</strong>
+          <strong class="server-total">{{ order.totalAmount | currencyAmount: order.currencyCode }}</strong>
         </div>
         <p class="summary-hint">
           <mat-icon>info</mat-icon>

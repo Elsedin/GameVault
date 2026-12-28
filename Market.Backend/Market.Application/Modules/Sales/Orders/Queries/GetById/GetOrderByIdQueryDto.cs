@@ -11,6 +11,9 @@ public sealed class GetOrderByIdQueryDto
     public required DateTime? PaidAtUtc { get; set; }
     public required OrderStatusType Status { get; set; }
     public required decimal TotalAmount { get; set; }
+    public required string CurrencyCode { get; set; }
+    public required decimal ExchangeRateUsed { get; set; }
+    public required decimal TotalAmountBam { get; set; }
     public required string? Note { get; set; }
     public required List<GetByIdOrderQueryDtoItem> Items { get; set; }
 

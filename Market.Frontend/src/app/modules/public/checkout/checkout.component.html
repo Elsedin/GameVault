@@ -111,6 +111,18 @@
               </div>
             }
 
+            <div class="payment-currency">
+              <span class="payment-currency-label">{{ 'CHECKOUT.PAYMENT_CURRENCY' | translate }}</span>
+              <mat-button-toggle-group
+                [formControl]="paymentCurrency"
+                [attr.aria-label]="'CHECKOUT.PAYMENT_CURRENCY' | translate"
+              >
+                @for (code of paymentCurrencies; track code) {
+                  <mat-button-toggle [value]="code">{{ code }}</mat-button-toggle>
+                }
+              </mat-button-toggle-group>
+            </div>
+
             <dl class="summary">
               <dt>{{ 'CART.ITEMS_COUNT' | translate }}</dt>
               <dd>{{ cart.itemCount() }}</dd>
@@ -134,8 +146,20 @@
                   <mat-spinner diameter="16"></mat-spinner>
                 }
               </dd>
-              <dt>{{ 'CART.TOTAL' | translate }}</dt>
-              <dd class="total">{{ cart.total() | money }}</dd>
+              <dt>{{ 'CHECKOUT.TOTAL_BAM' | translate }}</dt>
+              <dd>{{ cart.total() | currencyAmount: 'BAM' }}</dd>
+              <dt>{{ 'CHECKOUT.AMOUNT_TO_PAY' | translate }}</dt>
+              <dd class="total">
+                @if (paymentEstimate !== null) {
+                  {{ paymentEstimate | currencyAmount: paymentCurrency.value }}
+                } @else {
+                  <mat-spinner diameter="16"></mat-spinner>
+                }
+              </dd>
+              @if (paymentCurrencyInfo && !paymentCurrencyInfo.isBase) {
+                <dt>{{ 'CHECKOUT.EXCHANGE_RATE' | translate }}</dt>
+                <dd>1 {{ paymentCurrencyInfo.code }} = {{ paymentCurrencyInfo.rateToBase }} KM</dd>
+              }
             </dl>
 
             <p class="address-note">
@@ -143,10 +167,10 @@
               <span>{{ 'CHECKOUT.ADDRESS_NOTE' | translate }}</span>
             </p>
 
-            @if (!currency.isBaseSelected()) {
+            @if (paymentCurrency.value !== 'BAM') {
               <p class="km-note">
                 <mat-icon>info</mat-icon>
-                {{ 'CURRENCY.KM_NOTE' | translate }}
+                {{ 'CHECKOUT.RATE_NOTE' | translate }}
               </p>
             }
             <p class="price-note">{{ 'CART.PRICE_NOTE' | translate }}</p>

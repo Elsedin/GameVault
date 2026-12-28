@@ -6,12 +6,15 @@ import { TranslateService } from '@ngx-translate/core';
 import { AuthApiService } from '../../../api-services/auth/auth-api.service';
 import { GetMeQueryDto } from '../../../api-services/auth/auth-api.model';
 import { OrdersApiService } from '../../../api-services/orders/orders-api.service';
-import { CreateOrderCommand } from '../../../api-services/orders/orders-api.models';
+import {
+  CreateOrderCommand,
+  PAYMENT_CURRENCY_CODES
+} from '../../../api-services/orders/orders-api.models';
 import { BaseComponent } from '../../../core/components/base-classes/base-component';
 import { applyServerErrors } from '../../../core/forms/server-errors';
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
 import { CartService } from '../../../core/services/cart/cart.service';
-import { CurrencyService } from '../../../core/services/currency/currency.service';
+import { CurrencyService, DisplayCurrency } from '../../../core/services/currency/currency.service';
 import { ToasterService } from '../../../core/services/toaster.service';
 
 /** Second-step form (typed: form.controls.note.value is a string). */
@@ -25,10 +28,11 @@ interface CheckoutDetailsForm {
  *
  *   1. Cart       — review and change quantities (CartItemsComponent); the step is done when the cart is not empty
  *   2. Note       — detailsForm; [stepControl] does not allow going on until the form is valid
- *   3. Confirm    — delivery address from the profile (GET /api/auth/me, display only),
+ *   3. Confirm    — payment currency (BAM/EUR), delivery address from the profile (GET /api/auth/me, display only),
  *                   POST /Orders → /client/orders/{id}
  *
  * The order is made on the server from the active cart items; saved-for-later items are not ordered.
+ * The amount in the payment currency shown here is an estimate; the server converts the total with the current rate.
  *
  * The stepper is "linear": a step cannot be skipped until the previous one is finished.
  * The /checkout route requires sign-in (myAuthGuard in public-routing-module.ts) — a signed-out customer
@@ -54,6 +58,15 @@ export class CheckoutComponent extends BaseComponent implements OnInit {
   private translate = inject(TranslateService);
 
   readonly noteMaxLength = 500;
+  readonly paymentCurrencies = PAYMENT_CURRENCY_CODES;
+
+  /** the header currency is the default when the customer can pay in it */
+  readonly paymentCurrency = new FormControl<string>(
+    (PAYMENT_CURRENCY_CODES as readonly string[]).includes(this.currency.selected().code)
+      ? this.currency.selected().code
+      : 'BAM',
+    { nonNullable: true }
+  );
 
   readonly detailsForm = new FormGroup<CheckoutDetailsForm>({
     note: new FormControl('', {
@@ -73,8 +86,20 @@ export class CheckoutComponent extends BaseComponent implements OnInit {
     return !!this.profile?.address && !!this.profile?.city;
   }
 
+  /** selected payment currency with its rate; undefined until the currency list loads */
+  get paymentCurrencyInfo(): DisplayCurrency | undefined {
+    return this.currency.currencies().find((c) => c.code === this.paymentCurrency.value);
+  }
+
+  /** cart total (KM) converted to the payment currency — the server calculates the final amount */
+  get paymentEstimate(): number | null {
+    const info = this.paymentCurrencyInfo;
+    return info ? this.cart.total() / info.rateToBase : null;
+  }
+
   ngOnInit(): void {
     this.cart.reload();
+    this.currency.ensureLoaded();
 
     this.authApi
       .getMe()
@@ -98,7 +123,8 @@ export class CheckoutComponent extends BaseComponent implements OnInit {
     this.startLoading();
 
     const payload: CreateOrderCommand = {
-      note: this.detailsForm.controls.note.value.trim() || null
+      note: this.detailsForm.controls.note.value.trim() || null,
+      currencyCode: this.paymentCurrency.value
     };
 
     // Deliberately without takeUntilDestroyed: even if the user leaves the page, the order is

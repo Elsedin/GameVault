@@ -142,7 +142,7 @@
           </div>
         </th>
         <td mat-cell *matCellDef="let order">
-          <span class="amount">{{ order.totalAmount | currency:'BAM' }}</span>
+          <span class="amount">{{ order.totalAmount | currencyAmount: order.currencyCode }}</span>
         </td>
       </ng-container>
 

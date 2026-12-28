@@ -6,4 +6,7 @@
 public class CreateOrderCommand : IRequest<int>
 {
     public string? Note { get; set; }
+
+    /// <summary>Payment currency chosen before payment (BAM or EUR).</summary>
+    public string CurrencyCode { get; set; } = "BAM";
 }

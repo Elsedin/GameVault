@@ -1,4 +1,5 @@
 using Market.Application.Modules.Sales.Orders.Commands.Create;
+using Market.Application.Modules.Sales.Orders.Commands.Currency;
 using Market.Application.Modules.Sales.Orders.Commands.Status;
 using Market.Application.Modules.Sales.Orders.Commands.Update;
 using Market.Application.Modules.Sales.Orders.Queries.GetById;
@@ -47,6 +48,13 @@ public class OrdersController(ISender sender) : ControllerBase
     {
         var result = await sender.Send(query, ct);
         return result;
+    }
+
+    [HttpPut("{id:int}/currency")]
+    public async Task ChangeCurrency(int id, [FromBody] ChangeOrderCurrencyCommand command, CancellationToken ct)
+    {
+        command.Id = id;
+        await sender.Send(command, ct);
     }
 
     [HttpPut("{id:int}/change-status")]

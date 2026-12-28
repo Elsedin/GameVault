@@ -2,7 +2,10 @@
 
 namespace Market.Application.Modules.Sales.Orders.Commands.Update;
 
-public class UpdateOrderCommandHandler(IAppDbContext ctx, IAppCurrentUser currentUser)
+public class UpdateOrderCommandHandler(
+    IAppDbContext ctx,
+    IAppCurrentUser currentUser,
+    ICurrencyConverter currencyConverter)
     : IRequestHandler<UpdateOrderCommand, int>
 {
     public async Task<int> Handle(UpdateOrderCommand request, CancellationToken ct)
@@ -29,7 +32,7 @@ public class UpdateOrderCommandHandler(IAppDbContext ctx, IAppCurrentUser curren
                 $"Narudžba {order.OrderNumber} se ne može mijenjati jer nije u statusu Draft.");
 
         order.Note = request.Note;
-        order.TotalAmount = 0m;
+        order.TotalAmountBam = 0m;
         #endregion
 
         #region Query existing order items
@@ -115,10 +118,10 @@ public class UpdateOrderCommandHandler(IAppDbContext ctx, IAppCurrentUser curren
                 orderItem.LineTotal = lineTotal;
             }
 
-            order.TotalAmount += lineTotal;
+            order.TotalAmountBam += lineTotal;
         }
 
-        order.TotalAmountBam = order.TotalAmount;
+        await OrderCurrencyRules.ApplyCurrencyAsync(order, order.CurrencyCode, currencyConverter, ct);
         #endregion
 
         await ctx.SaveChangesAsync(ct);

@@ -11,6 +11,8 @@ public sealed class ListOrdersQueryDto
     public required DateTime? PaidAtUtc { get; set; }
     public required OrderStatusType Status { get; set; }
     public required decimal TotalAmount { get; set; }
+    public required string CurrencyCode { get; set; }
+    public required decimal TotalAmountBam { get; set; }
     public required string? Note { get; set; }
 
 }

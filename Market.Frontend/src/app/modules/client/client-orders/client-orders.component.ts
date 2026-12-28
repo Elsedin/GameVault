@@ -4,7 +4,6 @@ import { OrdersApiService } from '../../../api-services/orders/orders-api.servic
 import { ListOrdersQueryDto, ListOrdersRequest } from '../../../api-services/orders/orders-api.models';
 import { OrderStatusHelper } from '../../../api-services/orders/order-status.helper';
 import { BaseListPagedComponent } from '../../../core/components/base-classes/base-list-paged-component';
-import { CurrencyService } from '../../../core/services/currency/currency.service';
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
 
 /**
@@ -22,7 +21,6 @@ export class ClientOrdersComponent
 {
   private ordersApi = inject(OrdersApiService);
   private destroyRef = inject(DestroyRef);
-  protected currency = inject(CurrencyService);
 
   /** status name, color, and icon — in one place for the whole app */
   protected readonly statusHelper = OrderStatusHelper;

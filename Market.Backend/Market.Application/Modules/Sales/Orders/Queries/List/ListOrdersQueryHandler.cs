@@ -39,6 +39,8 @@ public sealed class ListOrdersQueryHandler(IAppDbContext ctx, IAppCurrentUser cu
             PaidAtUtc = x.PaidAtUtc,
             Status = x.Status,
             TotalAmount = x.TotalAmount,
+            CurrencyCode = x.CurrencyCode,
+            TotalAmountBam = x.TotalAmountBam,
             Note = x.Note,
         });
 
@@ -73,9 +75,10 @@ public sealed class ListOrdersQueryHandler(IAppDbContext ctx, IAppCurrentUser cu
             "orderedat" => desc
                 ? query.OrderByDescending(x => x.OrderedAtUtc)
                 : query.OrderBy(x => x.OrderedAtUtc),
+            // BAM total, so BAM and EUR orders are compared by the same amount
             "totalamount" => desc
-                ? query.OrderByDescending(x => x.TotalAmount)
-                : query.OrderBy(x => x.TotalAmount),
+                ? query.OrderByDescending(x => x.TotalAmountBam)
+                : query.OrderBy(x => x.TotalAmountBam),
             "status" => desc
                 ? query.OrderByDescending(x => x.Status)
                 : query.OrderBy(x => x.Status),
