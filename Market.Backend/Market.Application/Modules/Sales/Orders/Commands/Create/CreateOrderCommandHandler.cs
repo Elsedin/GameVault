@@ -11,6 +11,18 @@ public class CreateOrderCommandHandler(IAppDbContext ctx, IAppCurrentUser curren
         var userId = currentUser.UserId
             ?? throw new MarketUnauthorizedException("Korisnik nije prijavljen.");
 
+        List<CartItemEntity> cartItems = await ctx.CartItems
+            .Include(x => x.Product)
+            .Where(x => x.UserId == userId && !x.IsSavedForLater)
+            .OrderBy(x => x.Id)
+            .ToListAsync(ct);
+
+        if (cartItems.Count == 0)
+        {
+            throw new MarketBusinessRuleException("order.cart.empty",
+                "Korpa je prazna. Dodajte proizvode prije narudžbe.");
+        }
+
         var nowUtc = DateTime.UtcNow;
         var order = new OrderEntity
         {
@@ -26,23 +38,10 @@ public class CreateOrderCommandHandler(IAppDbContext ctx, IAppCurrentUser curren
         };
         ctx.Orders.Add(order);
 
-        List<int> productIds = request.Items.Select(ri => ri.ProductId).ToList();
-
-        List<ProductEntity> products = await ctx.Products
-            .Where(p => productIds.Contains(p.Id))
-            .AsNoTracking()
-            .ToListAsync(ct);
-
-        Dictionary<int, ProductEntity> productsMap = products.ToDictionary(x => x.Id);
-
-        foreach (var item in request.Items)
+        foreach (var cartItem in cartItems)
         {
-            ProductEntity? product = productsMap.GetValueOrDefault(item.ProductId);
-
-            if (product is null)
-            {
-                throw new MarketNotFoundException($"Proizvod (ID={item.ProductId}) nije pronađen.");
-            }
+            ProductEntity product = cartItem.Product
+                ?? throw new MarketNotFoundException($"Proizvod (ID={cartItem.ProductId}) nije pronađen.");
 
             if (!product.IsPublished)
             {
@@ -50,14 +49,14 @@ public class CreateOrderCommandHandler(IAppDbContext ctx, IAppCurrentUser curren
                     $"Proizvod {product.Name} nije objavljen i ne može se naručiti.");
             }
 
-            decimal lineTotal = RoundMoney(product.PriceBam * item.Quantity);
+            decimal lineTotal = RoundMoney(product.PriceBam * cartItem.Quantity);
 
             var orderItem = new OrderItemEntity
             {
                 Order = order,
-                ProductId = item.ProductId,
+                ProductId = product.Id,
                 ProductName = product.Name,
-                Quantity = item.Quantity,
+                Quantity = cartItem.Quantity,
                 UnitPrice = product.PriceBam,
                 LineTotal = lineTotal
             };
@@ -67,6 +66,8 @@ public class CreateOrderCommandHandler(IAppDbContext ctx, IAppCurrentUser curren
         }
 
         order.TotalAmountBam = order.TotalAmount;
+
+        ctx.CartItems.RemoveRange(cartItems);
 
         await ctx.SaveChangesAsync(ct);
 

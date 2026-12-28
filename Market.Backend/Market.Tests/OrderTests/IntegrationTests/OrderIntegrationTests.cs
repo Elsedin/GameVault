@@ -35,14 +35,14 @@ public class OrderIntegrationTests
     }
 
     /// <summary>
-    /// Creates a draft order with one item (2 × <paramref name="productId"/>) and returns the order and its item id.
+    /// Puts 2 × <paramref name="productId"/> in the cart, checks out and returns the order and its item id.
     /// </summary>
     private static async Task<(int OrderId, int ItemId)> CreateOrderAsync(HttpClient client, int productId)
     {
-        var response = await client.PostAsJsonAsync("/Orders", new
-        {
-            Items = new[] { new { ProductId = productId, Quantity = 2 } }
-        });
+        var addResponse = await client.PostAsJsonAsync("/CartItems", new { ProductId = productId, Quantity = 2 });
+        addResponse.EnsureSuccessStatusCode();
+
+        var response = await client.PostAsJsonAsync("/Orders", new { });
         response.EnsureSuccessStatusCode();
 
         var orderId = (await response.Content.ReadFromJsonAsync<Dictionary<string, int>>())!["id"];
