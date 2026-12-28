@@ -192,11 +192,16 @@
     "ADDRESS_MISSING": "Adresa ili grad nisu uneseni.",
     "ADD_ADDRESS": "Unesite ih u profilu",
     "ADDRESS_NOTE": "Narudžba se dostavlja na adresu iz vašeg profila (Moj profil).",
-    "SAVED_NOT_INCLUDED": "Sačuvane stavke ({{count}}) nisu dio ove narudžbe."
+    "SAVED_NOT_INCLUDED": "Sačuvane stavke ({{count}}) nisu dio ove narudžbe.",
+    "PAYMENT_CURRENCY": "Valuta plaćanja",
+    "TOTAL_BAM": "Ukupno u KM",
+    "AMOUNT_TO_PAY": "Iznos za plaćanje",
+    "EXCHANGE_RATE": "Kurs",
+    "RATE_NOTE": "Konačan iznos server preračunava po trenutnom kursu, koji se čuva uz narudžbu."
   },
   "CURRENCY": {
     "SELECT": "Valuta za prikaz cijena",
-    "KM_NOTE": "Narudžba se obračunava u KM; iznos u drugoj valuti je informativan."
+    "KM_NOTE": "Cijene su u KM; iznos u drugoj valuti je informativan. Valutu plaćanja birate pri narudžbi."
   },
   "CONVERTER": {
     "TITLE": "Konvertor valuta",
@@ -241,7 +246,15 @@
     },
     "ORDER_DETAILS": {
       "TITLE": "Narudžba {{reference}}",
-      "BACK": "Nazad na narudžbe"
+      "BACK": "Nazad na narudžbe",
+      "TOTAL_BAM": "Ukupno u KM",
+      "PAYMENT_CURRENCY": "Valuta plaćanja",
+      "CURRENCY": "Valuta",
+      "EXCHANGE_RATE": "Kurs",
+      "CHANGE_CURRENCY": "Promijeni valutu",
+      "CURRENCY_CHANGED": "Valuta plaćanja je promijenjena.",
+      "CURRENCY_HINT": "Valutu možete mijenjati dok narudžba nije plaćena. Iznos se ponovo preračunava po trenutnom kursu.",
+      "CURRENCY_LOCKED": "Valuta se više ne može mijenjati jer je narudžba plaćena ili otkazana."
     }
   },
   "ADMIN_PANEL": {

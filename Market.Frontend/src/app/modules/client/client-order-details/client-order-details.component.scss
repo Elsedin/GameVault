@@ -101,7 +101,24 @@
   text-align: right !important;
 }
 
-.km-note {
-  @include client-page.km-note;
-  margin: 16px 0 0;
+.currency-card {
+  margin-top: 24px;
+
+  .order-info {
+    margin-top: 8px;
+  }
+}
+
+.currency-change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.currency-hint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: client-page.$text-light;
 }

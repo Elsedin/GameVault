@@ -192,11 +192,16 @@
     "ADDRESS_MISSING": "Address or city is missing.",
     "ADD_ADDRESS": "Add them in your profile",
     "ADDRESS_NOTE": "The order is delivered to the address in your profile (My profile).",
-    "SAVED_NOT_INCLUDED": "Saved for later items ({{count}}) are not part of this order."
+    "SAVED_NOT_INCLUDED": "Saved for later items ({{count}}) are not part of this order.",
+    "PAYMENT_CURRENCY": "Payment currency",
+    "TOTAL_BAM": "Total in KM",
+    "AMOUNT_TO_PAY": "Amount to pay",
+    "EXCHANGE_RATE": "Exchange rate",
+    "RATE_NOTE": "The final amount is converted on the server with the current exchange rate, which is saved with the order."
   },
   "CURRENCY": {
     "SELECT": "Currency for prices",
-    "KM_NOTE": "Orders are charged in KM (BAM); the amount in another currency is for information only."
+    "KM_NOTE": "Prices are set in KM (BAM); the amount in another currency is for information only. You choose the payment currency at checkout."
   },
   "CONVERTER": {
     "TITLE": "Currency converter",
@@ -241,7 +246,15 @@
     },
     "ORDER_DETAILS": {
       "TITLE": "Order {{reference}}",
-      "BACK": "Back to orders"
+      "BACK": "Back to orders",
+      "TOTAL_BAM": "Total in KM",
+      "PAYMENT_CURRENCY": "Payment currency",
+      "CURRENCY": "Currency",
+      "EXCHANGE_RATE": "Exchange rate",
+      "CHANGE_CURRENCY": "Change currency",
+      "CURRENCY_CHANGED": "Payment currency changed.",
+      "CURRENCY_HINT": "You can change the currency until the order is paid. The total is converted again with the current exchange rate.",
+      "CURRENCY_LOCKED": "The currency can no longer be changed because the order is paid or cancelled."
     }
   },
   "ADMIN_PANEL": {

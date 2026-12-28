@@ -71,11 +71,11 @@
                 <td>
                   <span class="product-name">{{ item.product.productName }}</span>
                 </td>
-                <td class="text-right">{{ item.unitPrice | money }}</td>
+                <td class="text-right">{{ item.unitPrice | currencyAmount: 'BAM' }}</td>
                 <td class="text-right">{{ item.quantity }}</td>
                 <td class="text-right">
                   @if (item.discountAmount) {
-                    −{{ item.discountAmount | money }}
+                    −{{ item.discountAmount | currencyAmount: 'BAM' }}
                     @if (item.discountPercent) {
                       <span class="discount-percent">({{ item.discountPercent | percent: '1.0-2' }})</span>
                     }
@@ -83,23 +83,66 @@
                     –
                   }
                 </td>
-                <td class="text-right total">{{ item.total | money }}</td>
+                <td class="text-right total">{{ item.lineTotal | currencyAmount: 'BAM' }}</td>
               </tr>
             }
           </tbody>
           <tfoot>
+            @if (order.currencyCode !== 'BAM') {
+              <tr>
+                <td colspan="4" class="text-right">{{ 'CLIENT.ORDER_DETAILS.TOTAL_BAM' | translate }}</td>
+                <td class="text-right">{{ order.totalAmountBam | currencyAmount: 'BAM' }}</td>
+              </tr>
+            }
             <tr>
               <td colspan="4" class="text-right">{{ 'ORDERS.DETAILS.ORDER_TOTAL' | translate }}</td>
-              <td class="text-right order-total">{{ order.totalAmount | money }}</td>
+              <td class="text-right order-total">{{ order.totalAmount | currencyAmount: order.currencyCode }}</td>
             </tr>
           </tfoot>
         </table>
+      </mat-card-content>
+    </mat-card>
 
-        @if (!currency.isBaseSelected()) {
-          <p class="km-note">
-            <mat-icon>info</mat-icon>
-            {{ 'CURRENCY.KM_NOTE' | translate }}
-          </p>
+    <mat-card appearance="outlined" class="currency-card">
+      <mat-card-header>
+        <mat-card-title>{{ 'CLIENT.ORDER_DETAILS.PAYMENT_CURRENCY' | translate }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <dl class="order-info">
+          <dt>{{ 'CLIENT.ORDER_DETAILS.CURRENCY' | translate }}</dt>
+          <dd>{{ order.currencyCode }}</dd>
+          <dt>{{ 'CLIENT.ORDER_DETAILS.EXCHANGE_RATE' | translate }}</dt>
+          <dd>1 KM = {{ order.exchangeRateUsed }} {{ order.currencyCode }}</dd>
+        </dl>
+
+        @if (canChangeCurrency) {
+          <div class="currency-change">
+            <mat-button-toggle-group
+              [(ngModel)]="selectedCurrency"
+              [disabled]="isChangingCurrency"
+              [attr.aria-label]="'CLIENT.ORDER_DETAILS.PAYMENT_CURRENCY' | translate"
+            >
+              @for (code of paymentCurrencies; track code) {
+                <mat-button-toggle [value]="code">{{ code }}</mat-button-toggle>
+              }
+            </mat-button-toggle-group>
+            <button
+              mat-flat-button
+              type="button"
+              (click)="changeCurrency()"
+              [disabled]="isChangingCurrency || selectedCurrency === order.currencyCode"
+            >
+              @if (isChangingCurrency) {
+                <mat-spinner diameter="18"></mat-spinner>
+              } @else {
+                <mat-icon>currency_exchange</mat-icon>
+              }
+              {{ 'CLIENT.ORDER_DETAILS.CHANGE_CURRENCY' | translate }}
+            </button>
+          </div>
+          <p class="currency-hint">{{ 'CLIENT.ORDER_DETAILS.CURRENCY_HINT' | translate }}</p>
+        } @else {
+          <p class="currency-hint">{{ 'CLIENT.ORDER_DETAILS.CURRENCY_LOCKED' | translate }}</p>
         }
       </mat-card-content>
     </mat-card>

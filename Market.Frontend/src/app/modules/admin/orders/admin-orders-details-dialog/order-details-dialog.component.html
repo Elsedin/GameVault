@@ -116,13 +116,20 @@
               </span>
               <span *ngIf="!item.discountAmount || item.discountAmount === 0">-</span>
             </td>
-            <td class="text-right total-cell">{{ item.total | currency:'BAM':'symbol':'1.2-2' }}</td>
+            <td class="text-right total-cell">{{ item.lineTotal | currencyAmount: 'BAM' }}</td>
           </tr>
           </tbody>
           <tfoot>
+          <tr class="total-row" *ngIf="order.currencyCode !== 'BAM'">
+            <td colspan="4" class="text-right">
+              {{ 'CLIENT.ORDER_DETAILS.TOTAL_BAM' | translate }}
+              (1 KM = {{ order.exchangeRateUsed }} {{ order.currencyCode }})
+            </td>
+            <td class="text-right">{{ order.totalAmountBam | currencyAmount: 'BAM' }}</td>
+          </tr>
           <tr class="total-row">
             <td colspan="4" class="text-right"><strong>{{ 'ORDERS.DETAILS.ORDER_TOTAL' | translate }}</strong></td>
-            <td class="text-right total-amount"><strong>{{ order.totalAmount | currency:'BAM':'symbol':'1.2-2' }}</strong></td>
+            <td class="text-right total-amount"><strong>{{ order.totalAmount | currencyAmount: order.currencyCode }}</strong></td>
           </tr>
           </tfoot>
         </table>

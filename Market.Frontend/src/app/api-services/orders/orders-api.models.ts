@@ -72,7 +72,10 @@ export interface ListOrdersQueryDto {
   orderedAtUtc: string; // ISO date string
   paidAtUtc: string | null; // ISO date string
   status: OrderStatusType;
+  /** in the order's payment currency (currencyCode) */
   totalAmount: number;
+  currencyCode: string;
+  totalAmountBam: number;
   note: string | null;
 }
 
@@ -122,7 +125,10 @@ export interface ListOrdersWithItemsQueryDto {
   orderedAtUtc: string; // ISO date string
   paidAtUtc: string | null; // ISO date string
   status: OrderStatusType;
+  /** in the order's payment currency (currencyCode) */
   totalAmount: number;
+  currencyCode: string;
+  totalAmountBam: number;
   note: string | null;
   items: ListOrdersWithItemsQueryDtoItem[];
 }
@@ -154,7 +160,10 @@ export interface GetByIdOrderQueryDtoItem {
   id: number;
   product: GetByIdOrderQueryDtoItemProduct;
   quantity: number;
+  /** in KM */
   unitPrice: number;
+  /** in KM */
+  lineTotal: number;
   /** a fraction, not a percent: 0.05 = 5% (display: {{ x | percent }}); null = no discount */
   discountPercent: number | null;
   discountAmount: number | null;
@@ -173,7 +182,12 @@ export interface GetOrderByIdQueryDto {
   orderedAtUtc: string; // ISO date string
   paidAtUtc: string | null; // ISO date string
   status: OrderStatusType;
+  /** in the order's payment currency (currencyCode) */
   totalAmount: number;
+  currencyCode: string;
+  /** KM → payment currency rate applied to the total (1 for BAM) */
+  exchangeRateUsed: number;
+  totalAmountBam: number;
   note: string | null;
   items: GetByIdOrderQueryDtoItem[];
 }
@@ -190,12 +204,25 @@ export type ListOrdersWithItemsResponse = PageResult<ListOrdersWithItemsQueryDto
 
 // === COMMANDS (WRITE) ===
 
+/** Currencies a customer can pay in. */
+export const PAYMENT_CURRENCY_CODES = ['BAM', 'EUR'] as const;
+
 /**
  * Command for POST /Orders — the order is made from the signed-in user's server cart
  * Corresponds to: CreateOrderCommand.cs
  */
 export interface CreateOrderCommand {
   note?: string | null;
+  /** BAM or EUR; the server converts the total with the current rate */
+  currencyCode: string;
+}
+
+/**
+ * Command for PUT /Orders/{id}/currency — only before payment
+ * Corresponds to: ChangeOrderCurrencyCommand.cs
+ */
+export interface ChangeOrderCurrencyCommand {
+  currencyCode: string;
 }
 
 /**

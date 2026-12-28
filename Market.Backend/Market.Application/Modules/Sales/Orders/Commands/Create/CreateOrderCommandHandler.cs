@@ -3,7 +3,10 @@ using System.Globalization;
 
 namespace Market.Application.Modules.Sales.Orders.Commands.Create;
 
-public class CreateOrderCommandHandler(IAppDbContext ctx, IAppCurrentUser currentUser)
+public class CreateOrderCommandHandler(
+    IAppDbContext ctx,
+    IAppCurrentUser currentUser,
+    ICurrencyConverter currencyConverter)
     : IRequestHandler<CreateOrderCommand, int>
 {
     public async Task<int> Handle(CreateOrderCommand request, CancellationToken ct)
@@ -62,10 +65,10 @@ public class CreateOrderCommandHandler(IAppDbContext ctx, IAppCurrentUser curren
             };
 
             ctx.OrderItems.Add(orderItem);
-            order.TotalAmount += lineTotal;
+            order.TotalAmountBam += lineTotal;
         }
 
-        order.TotalAmountBam = order.TotalAmount;
+        await OrderCurrencyRules.ApplyCurrencyAsync(order, request.CurrencyCode, currencyConverter, ct);
 
         ctx.CartItems.RemoveRange(cartItems);
 

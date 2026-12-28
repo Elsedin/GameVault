@@ -43,6 +43,18 @@
   color: var(--mat-sys-error, #c62828);
 }
 
+.payment-currency {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.payment-currency-label {
+  color: shop-page.$text-light;
+}
+
 .summary {
   display: grid;
   grid-template-columns: max-content 1fr;

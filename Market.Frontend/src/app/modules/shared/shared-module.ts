@@ -13,6 +13,7 @@ import { FitFieldErrorComponent } from './components/fit-field-error/fit-field-e
 import { CurrencySelectorComponent } from './components/currency-selector/currency-selector.component';
 import { StoreHeaderComponent } from './components/store-header/store-header.component';
 import { MoneyPipe } from './pipes/money.pipe';
+import { CurrencyAmountPipe } from './pipes/currency-amount.pipe';
 import { ApiUrlPipe } from './pipes/api-url.pipe';
 
 
@@ -27,6 +28,7 @@ import { ApiUrlPipe } from './pipes/api-url.pipe';
     CurrencySelectorComponent,
     StoreHeaderComponent,
     MoneyPipe,
+    CurrencyAmountPipe,
     ApiUrlPipe
   ],
   imports: [
@@ -53,6 +55,7 @@ import { ApiUrlPipe } from './pipes/api-url.pipe';
     CurrencySelectorComponent,
     StoreHeaderComponent,
     MoneyPipe,
+    CurrencyAmountPipe,
     ApiUrlPipe,
     materialModules
   ]

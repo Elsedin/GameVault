@@ -9,6 +9,7 @@ import {
   ListOrdersWithItemsResponse,
   GetOrderByIdQueryDto,
   CreateOrderCommand,
+  ChangeOrderCurrencyCommand,
   UpdateOrderCommand,
   OrderStatusType
 } from './orders-api.models';
@@ -72,6 +73,14 @@ export class OrdersApiService {
    */
   update(id: number, payload: UpdateOrderCommand): Observable<void> {
     return this.http.put<void>(`${this.baseUrl}/${id}`, payload);
+  }
+
+  /**
+   * PUT /Orders/{id}/currency
+   * Change the payment currency of an unpaid order (the server converts the total again).
+   */
+  changeCurrency(id: number, payload: ChangeOrderCurrencyCommand): Observable<void> {
+    return this.http.put<void>(`${this.baseUrl}/${id}/currency`, payload);
   }
 
   /**
