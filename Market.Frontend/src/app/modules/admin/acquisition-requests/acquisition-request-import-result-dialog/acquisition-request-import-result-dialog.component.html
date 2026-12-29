@@ -1,0 +1,36 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <div class="header-left">
+      <mat-icon class="header-icon">upload_file</mat-icon>
+      <h2 mat-dialog-title>{{ 'ACQUISITION_REQUESTS.IMPORT.RESULT_TITLE' | translate }}</h2>
+    </div>
+  </div>
+
+  <div mat-dialog-content class="dialog-content">
+    <p class="counts">
+      {{
+        'ACQUISITION_REQUESTS.IMPORT.RESULT_COUNTS'
+          | translate: { imported: data.importedCount, skipped: data.skippedCount }
+      }}
+    </p>
+
+    @if (data.errors.length > 0) {
+      <ul class="errors">
+        @for (error of data.errors; track error.row + error.message) {
+          <li>
+            {{ 'ACQUISITION_REQUESTS.IMPORT.ROW' | translate: { row: error.row } }}
+            {{ error.message }}
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="hint">{{ 'ACQUISITION_REQUESTS.IMPORT.NO_ERRORS' | translate }}</p>
+    }
+  </div>
+
+  <div mat-dialog-actions class="dialog-actions">
+    <button mat-raised-button color="primary" type="button" (click)="onClose()">
+      {{ 'COMMON.CLOSE' | translate }}
+    </button>
+  </div>
+</div>

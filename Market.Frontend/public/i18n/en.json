@@ -603,6 +603,19 @@
       "DOWNLOAD": "Download PDF",
       "DATE_RANGE": "End date cannot be before start date"
     },
+    "EXPORT": {
+      "BUTTON": "Export",
+      "CSV": "CSV",
+      "XLSX": "Excel",
+      "JSON": "JSON"
+    },
+    "IMPORT": {
+      "BUTTON": "Import",
+      "RESULT_TITLE": "Import result",
+      "RESULT_COUNTS": "Imported: {{imported}}. Skipped: {{skipped}}.",
+      "ROW": "Row {{row}}:",
+      "NO_ERRORS": "No row errors."
+    },
     "LOADING": "Loading acquisition requests...",
     "NO_DATA": "No acquisition requests to display",
     "NO_DATA_FILTER": "No acquisition requests match your filters",
@@ -678,7 +691,10 @@
       "ERROR_LOAD_LIST": "Error loading acquisition requests.",
       "ERROR_LOAD_LOOKUPS": "Could not load form lookups.",
       "SUCCESS_REPORT": "PDF report downloaded.",
-      "ERROR_REPORT": "Could not generate the PDF report."
+      "ERROR_REPORT": "Could not generate the PDF report.",
+      "SUCCESS_EXPORT": "Export file downloaded.",
+      "ERROR_EXPORT": "Could not export acquisition requests.",
+      "ERROR_IMPORT": "Could not import acquisition requests."
     }
   },
   "ORDERS": {

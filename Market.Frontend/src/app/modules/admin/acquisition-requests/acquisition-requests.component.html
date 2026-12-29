@@ -38,6 +38,42 @@
           {{ 'ACQUISITION_REQUESTS.REPORT.EXPORT' | translate }}
         </button>
 
+        <button
+          mat-stroked-button
+          type="button"
+          [matMenuTriggerFor]="exportMenu"
+          [disabled]="isExporting">
+          <mat-icon>download</mat-icon>
+          {{ 'ACQUISITION_REQUESTS.EXPORT.BUTTON' | translate }}
+        </button>
+        <mat-menu #exportMenu="matMenu">
+          <button mat-menu-item type="button" (click)="onExport('csv')">
+            {{ 'ACQUISITION_REQUESTS.EXPORT.CSV' | translate }}
+          </button>
+          <button mat-menu-item type="button" (click)="onExport('xlsx')">
+            {{ 'ACQUISITION_REQUESTS.EXPORT.XLSX' | translate }}
+          </button>
+          <button mat-menu-item type="button" (click)="onExport('json')">
+            {{ 'ACQUISITION_REQUESTS.EXPORT.JSON' | translate }}
+          </button>
+        </mat-menu>
+
+        <input
+          #importInput
+          type="file"
+          hidden
+          [accept]="importAccept"
+          (change)="onImportFileSelected(importInput)"
+        />
+        <button
+          mat-stroked-button
+          type="button"
+          (click)="importInput.click()"
+          [disabled]="isImporting">
+          <mat-icon>upload_file</mat-icon>
+          {{ 'ACQUISITION_REQUESTS.IMPORT.BUTTON' | translate }}
+        </button>
+
         <button mat-raised-button color="primary" (click)="onCreate()">
           <mat-icon>add</mat-icon>
           {{ 'ACQUISITION_REQUESTS.NEW' | translate }}

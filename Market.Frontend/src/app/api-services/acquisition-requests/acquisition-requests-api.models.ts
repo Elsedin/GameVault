@@ -94,3 +94,22 @@ export interface AcquisitionRequestReportRequest {
   dateFrom?: string | null;
   dateTo?: string | null;
 }
+
+export type AcquisitionRequestExportFormat = 'csv' | 'xlsx' | 'json';
+
+export interface AcquisitionRequestExportRequest {
+  format: AcquisitionRequestExportFormat;
+  search?: string | null;
+  status?: AcquisitionRequestStatus | null;
+}
+
+export interface ImportAcquisitionRequestRowError {
+  row: number;
+  message: string;
+}
+
+export interface ImportAcquisitionRequestsResult {
+  importedCount: number;
+  skippedCount: number;
+  errors: ImportAcquisitionRequestRowError[];
+}
