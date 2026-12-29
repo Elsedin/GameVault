@@ -97,6 +97,16 @@ Granica: Adel ne dira korpu/naplatu/refund. Elsedin ne dira nabavku/lifecycle.
 - Testing: `npm run start:testing` + `https-testing` → `Market2026_Testing`  
 - Tajne (Stripe, produkcijski JWT, …) ne commitamo — user-secrets / env
 
+Stripe test ključevi (samo lokalno, ne idu u git):
+
+```bash
+cd Market.Backend/Market.API
+dotnet user-secrets set "Stripe:SecretKey" "sk_test_..."
+dotnet user-secrets set "Stripe:PublishableKey" "pk_test_..."
+```
+
+Bez ključeva aplikacija radi, ali pokretanje plaćanja vraća grešku. Test kartica: `4242 4242 4242 4242`, bilo koji budući datum i CVC. `dotnet test` ne zove Stripe.
+
 Više detalja po slojevima:  
 [`Market.Backend/README.md`](Market.Backend/README.md) · [`Market.Frontend/README.md`](Market.Frontend/README.md)
 
