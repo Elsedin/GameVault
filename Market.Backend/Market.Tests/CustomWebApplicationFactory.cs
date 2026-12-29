@@ -31,6 +31,9 @@ public class CustomWebApplicationFactory<TProgram> : WebApplicationFactory<Progr
     /// </summary>
     public CapturingEmailSender Emails { get; } = new();
 
+    /// <summary>Fake Stripe used by payment tests. Succeed or fail an intent without calling Stripe.</summary>
+    public FakeStripePaymentGateway Stripe { get; } = new();
+
     // Access token per account, so every test does not have to log in again
     private readonly Dictionary<string, string> _cachedTokens = new();
 
@@ -42,12 +45,16 @@ public class CustomWebApplicationFactory<TProgram> : WebApplicationFactory<Progr
         // registers services, and AddAPI stops the startup when Jwt:Key is missing.
         builder.UseSetting("Jwt:Key", TestJwtKey);
         builder.UseSetting("Frontend:BaseUrl", FrontendBaseUrl);
+        builder.UseSetting("Stripe:SecretKey", "sk_test_integration");
+        builder.UseSetting("Stripe:PublishableKey", "pk_test_integration");
 
         // ConfigureTestServices runs after Program.cs registrations, so it replaces LoggingEmailSender.
         builder.ConfigureTestServices(services =>
         {
             services.RemoveAll<IEmailSender>();
             services.AddSingleton<IEmailSender>(Emails);
+            services.RemoveAll<IStripePaymentGateway>();
+            services.AddSingleton<IStripePaymentGateway>(Stripe);
         });
     }
 

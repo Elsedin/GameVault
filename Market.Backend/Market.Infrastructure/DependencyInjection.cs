@@ -4,6 +4,7 @@ using Market.Infrastructure.Caching;
 using Market.Infrastructure.Common;
 using Market.Infrastructure.Database;
 using Market.Infrastructure.Email;
+using Market.Infrastructure.Payments;
 using Market.Infrastructure.ImportExport;
 using Market.Infrastructure.Reports;
 using Market.Shared.Constants;
@@ -61,6 +62,11 @@ public static class DependencyInjection
 
         // Currency conversion (reads rates from the database)
         services.AddScoped<ICurrencyConverter, CurrencyConverter>();
+
+        services.AddOptions<StripeOptions>()
+            .Bind(configuration.GetSection(StripeOptions.SectionName));
+        services.AddSingleton<IStripeSettings, StripeSettings>();
+        services.AddScoped<IStripePaymentGateway, StripePaymentGateway>();
 
         // Uploaded files (product images) in wwwroot/uploads
         services.AddSingleton<IFileStorage, LocalFileStorage>();
