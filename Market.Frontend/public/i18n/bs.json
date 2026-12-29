@@ -603,6 +603,19 @@
       "DOWNLOAD": "Preuzmi PDF",
       "DATE_RANGE": "Krajnji datum ne može biti prije početnog"
     },
+    "EXPORT": {
+      "BUTTON": "Izvezi",
+      "CSV": "CSV",
+      "XLSX": "Excel",
+      "JSON": "JSON"
+    },
+    "IMPORT": {
+      "BUTTON": "Uvezi",
+      "RESULT_TITLE": "Rezultat uvoza",
+      "RESULT_COUNTS": "Uvezeno: {{imported}}. Preskočeno: {{skipped}}.",
+      "ROW": "Red {{row}}:",
+      "NO_ERRORS": "Nema grešaka po redovima."
+    },
     "LOADING": "Učitavanje zahtjeva za nabavku...",
     "NO_DATA": "Nema zahtjeva za nabavku za prikaz",
     "NO_DATA_FILTER": "Nema zahtjeva koji odgovaraju filterima",
@@ -678,7 +691,10 @@
       "ERROR_LOAD_LIST": "Greška pri učitavanju zahtjeva za nabavku.",
       "ERROR_LOAD_LOOKUPS": "Podaci za formu se nisu mogli učitati.",
       "SUCCESS_REPORT": "PDF izvještaj je preuzet.",
-      "ERROR_REPORT": "PDF izvještaj se nije mogao generisati."
+      "ERROR_REPORT": "PDF izvještaj se nije mogao generisati.",
+      "SUCCESS_EXPORT": "Fajl za izvoz je preuzet.",
+      "ERROR_EXPORT": "Zahtjevi za nabavku se nisu mogli izvesti.",
+      "ERROR_IMPORT": "Zahtjevi za nabavku se nisu mogli uvesti."
     }
   },
   "ORDERS": {

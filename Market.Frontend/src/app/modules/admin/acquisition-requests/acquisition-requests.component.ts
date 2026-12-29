@@ -5,17 +5,24 @@ import { Sort } from '@angular/material/sort';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import {
+  AcquisitionRequestExportFormat,
   AcquisitionRequestReportRequest,
   AcquisitionRequestStatus,
+  ImportAcquisitionRequestsResult,
   ListAcquisitionRequestsQueryDto,
   ListAcquisitionRequestsRequest
 } from '../../../api-services/acquisition-requests/acquisition-requests-api.models';
 import { AcquisitionRequestsApiService } from '../../../api-services/acquisition-requests/acquisition-requests-api.service';
 import { BaseListPagedComponent } from '../../../core/components/base-classes/base-list-paged-component';
+import { ErrorDto } from '../../../core/models/error-dto';
 import { ToasterService } from '../../../core/services/toaster.service';
 import { DialogButton } from '../../shared/models/dialog-config.model';
 import { DialogHelperService } from '../../shared/services/dialog-helper.service';
+import { AcquisitionRequestImportResultDialogComponent } from './acquisition-request-import-result-dialog/acquisition-request-import-result-dialog.component';
 import { AcquisitionRequestReportDialogComponent } from './acquisition-request-report-dialog/acquisition-request-report-dialog.component';
+
+const IMPORT_EXTENSIONS = ['csv', 'xlsx', 'json'];
+const IMPORT_MAX_SIZE_BYTES = 2 * 1024 * 1024;
 
 const STATUS_LABEL_KEYS: Record<AcquisitionRequestStatus, string> = {
   [AcquisitionRequestStatus.Draft]: 'ACQUISITION_REQUESTS.STATUS.DRAFT',
@@ -56,6 +63,10 @@ export class AcquisitionRequestsComponent
 
   statusFilter: AcquisitionRequestStatus | null = null;
   readonly draftStatus = AcquisitionRequestStatus.Draft;
+  readonly importAccept = '.csv,.xlsx,.json';
+  readonly importMaxSizeMb = IMPORT_MAX_SIZE_BYTES / 1024 / 1024;
+  isExporting = false;
+  isImporting = false;
 
   readonly statusOptions: { value: AcquisitionRequestStatus; labelKey: string }[] = [
     { value: AcquisitionRequestStatus.Draft, labelKey: 'ACQUISITION_REQUESTS.STATUS.DRAFT' },
@@ -114,45 +125,118 @@ export class AcquisitionRequestsComponent
 
   private downloadReport(params: AcquisitionRequestReportRequest): void {
     this.api.downloadReport(params).subscribe({
-      next: (response) => this.savePdf(response),
+      next: (response) => this.saveDownloadedFile(
+        response,
+        'acquisition-requests-report.pdf',
+        'ACQUISITION_REQUESTS.DIALOGS.SUCCESS_REPORT',
+        'ACQUISITION_REQUESTS.DIALOGS.ERROR_REPORT'
+      ),
       error: (err: HttpErrorResponse) => {
-        void this.showReportError(err);
+        void this.showApiError(err, 'ACQUISITION_REQUESTS.DIALOGS.ERROR_REPORT');
       }
     });
   }
 
-  private savePdf(response: HttpResponse<Blob>): void {
+  onExport(format: AcquisitionRequestExportFormat): void {
+    this.isExporting = true;
+    this.api.downloadExport({
+      format,
+      search: this.request.search,
+      status: this.request.status
+    }).subscribe({
+      next: (response) => {
+        this.isExporting = false;
+        this.saveDownloadedFile(
+          response,
+          `acquisition-requests.${format}`,
+          'ACQUISITION_REQUESTS.DIALOGS.SUCCESS_EXPORT',
+          'ACQUISITION_REQUESTS.DIALOGS.ERROR_EXPORT'
+        );
+      },
+      error: (err: HttpErrorResponse) => {
+        this.isExporting = false;
+        void this.showApiError(err, 'ACQUISITION_REQUESTS.DIALOGS.ERROR_EXPORT');
+      }
+    });
+  }
+
+  onImportFileSelected(input: HTMLInputElement): void {
+    const file = input.files?.[0] ?? null;
+    input.value = '';
+
+    if (!file) {
+      return;
+    }
+
+    const extension = fileExtension(file.name);
+    if (!IMPORT_EXTENSIONS.includes(extension)) {
+      this.toaster.error(this.translate.instant('VALIDATION.FILE_TYPE', { types: 'CSV, XLSX, JSON' }));
+      return;
+    }
+
+    if (file.size > IMPORT_MAX_SIZE_BYTES) {
+      this.toaster.error(this.translate.instant('VALIDATION.FILE_SIZE', { max: this.importMaxSizeMb }));
+      return;
+    }
+
+    this.isImporting = true;
+    this.api.importFile(file).subscribe({
+      next: (result) => {
+        this.isImporting = false;
+        this.openImportResult(result);
+        this.loadPagedData();
+      },
+      error: (err: HttpErrorResponse) => {
+        this.isImporting = false;
+        void this.showApiError(err, 'ACQUISITION_REQUESTS.DIALOGS.ERROR_IMPORT');
+      }
+    });
+  }
+
+  private openImportResult(result: ImportAcquisitionRequestsResult): void {
+    this.dialog.open(AcquisitionRequestImportResultDialogComponent, {
+      width: '560px',
+      maxWidth: '95vw',
+      data: result
+    });
+  }
+
+  private saveDownloadedFile(
+    response: HttpResponse<Blob>,
+    fallbackFileName: string,
+    successKey: string,
+    errorKey: string
+  ): void {
     const blob = response.body;
     if (!blob) {
-      this.toaster.error(this.translate.instant('ACQUISITION_REQUESTS.DIALOGS.ERROR_REPORT'));
+      this.toaster.error(this.translate.instant(errorKey));
       return;
     }
 
     const fileName = fileNameFromDisposition(response.headers.get('content-disposition'))
-      ?? 'acquisition-requests-report.pdf';
+      ?? fallbackFileName;
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
     link.download = fileName;
     link.click();
     URL.revokeObjectURL(url);
-    this.toaster.success(this.translate.instant('ACQUISITION_REQUESTS.DIALOGS.SUCCESS_REPORT'));
+    this.toaster.success(this.translate.instant(successKey));
   }
 
-  private async showReportError(err: HttpErrorResponse): Promise<void> {
-    const fallback = this.translate.instant('ACQUISITION_REQUESTS.DIALOGS.ERROR_REPORT');
+  private async showApiError(err: HttpErrorResponse, fallbackKey: string): Promise<void> {
+    const fallback = this.translate.instant(fallbackKey);
     let message = fallback;
 
     if (err.error instanceof Blob) {
       try {
         const text = await err.error.text();
-        const json = JSON.parse(text) as { message?: string };
-        if (json.message) {
-          message = json.message;
-        }
+        message = messageFromErrorBody(JSON.parse(text), fallback);
       } catch {
         message = fallback;
       }
+    } else {
+      message = messageFromErrorBody(err.error, fallback);
     }
 
     this.toaster.error(message);
@@ -248,4 +332,22 @@ function fileNameFromDisposition(header: string | null): string | null {
 
   const match = /filename="?([^"]+)"?/i.exec(header);
   return match?.[1] ?? null;
+}
+
+function fileExtension(fileName: string): string {
+  const index = fileName.lastIndexOf('.');
+  return index >= 0 ? fileName.slice(index + 1).toLowerCase() : '';
+}
+
+function messageFromErrorBody(body: unknown, fallback: string): string {
+  if (!body || typeof body !== 'object') {
+    return fallback;
+  }
+
+  const error = body as ErrorDto;
+  if (error.errors?.length) {
+    return error.errors.map(item => item.message).join(' ');
+  }
+
+  return error.message || fallback;
 }

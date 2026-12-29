@@ -24,6 +24,7 @@ import { AcquisitionRequestsComponent } from './acquisition-requests/acquisition
 import { AcquisitionRequestsAddComponent } from './acquisition-requests/acquisition-requests-add/acquisition-requests-add.component';
 import { AcquisitionRequestsEditComponent } from './acquisition-requests/acquisition-requests-edit/acquisition-requests-edit.component';
 import { AcquisitionRequestReportDialogComponent } from './acquisition-requests/acquisition-request-report-dialog/acquisition-request-report-dialog.component';
+import { AcquisitionRequestImportResultDialogComponent } from './acquisition-requests/acquisition-request-import-result-dialog/acquisition-request-import-result-dialog.component';
 import { AcquisitionRequestFormWizardComponent } from './acquisition-requests/acquisition-request-form-wizard/acquisition-request-form-wizard.component';
 import { ProductStatusHistoriesComponent } from './product-status-histories/product-status-histories.component';
 import { ProductStatusHistoryDetailsDialogComponent } from './product-status-histories/product-status-history-details-dialog/product-status-history-details-dialog.component';
@@ -53,6 +54,7 @@ import { NotificationsComponent } from './notifications/notifications.component'
     AcquisitionRequestsAddComponent,
     AcquisitionRequestsEditComponent,
     AcquisitionRequestReportDialogComponent,
+    AcquisitionRequestImportResultDialogComponent,
     AcquisitionRequestFormWizardComponent,
     ProductStatusHistoriesComponent,
     ProductStatusHistoryDetailsDialogComponent,
