@@ -14,6 +14,11 @@ public sealed class StripeOptions
     /// <summary>Publishable key (<c>pk_test_...</c>). Returned to the browser for the card form.</summary>
     public string PublishableKey { get; init; } = string.Empty;
 
+    /// <summary>Webhook signing secret (<c>whsec_...</c>). Used only by the backend.</summary>
+    public string WebhookSecret { get; init; } = string.Empty;
+
     public bool IsConfigured =>
         !string.IsNullOrWhiteSpace(SecretKey) && !string.IsNullOrWhiteSpace(PublishableKey);
+
+    public bool IsWebhookConfigured => !string.IsNullOrWhiteSpace(WebhookSecret);
 }

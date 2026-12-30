@@ -1,5 +1,6 @@
 using Market.Application.Modules.Sales.Payments.Commands.Confirm;
 using Market.Application.Modules.Sales.Payments.Commands.Start;
+using Market.Application.Modules.Sales.Payments.Commands.Webhook;
 
 namespace Market.API.Controllers;
 
@@ -19,5 +20,23 @@ public class PaymentsController(ISender sender) : ControllerBase
     public async Task<ConfirmOrderPaymentCommandDto> Confirm(int transactionId, CancellationToken ct)
     {
         return await sender.Send(new ConfirmOrderPaymentCommand { TransactionId = transactionId }, ct);
+    }
+
+    /// <summary>Stripe webhook. Signature is verified; no logged-in user is required.</summary>
+    [HttpPost("webhook")]
+    [AllowAnonymous]
+    public async Task<IActionResult> Webhook(CancellationToken ct)
+    {
+        using var reader = new StreamReader(Request.Body);
+        var payload = await reader.ReadToEndAsync(ct);
+        var signature = Request.Headers["Stripe-Signature"].ToString();
+
+        await sender.Send(new HandleStripeWebhookCommand
+        {
+            Payload = payload,
+            SignatureHeader = signature
+        }, ct);
+
+        return Ok();
     }
 }

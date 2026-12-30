@@ -21,6 +21,7 @@ import {
 import { HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { OrderStatusType } from '../../../api-services/orders/orders-api.models';
+import { PaymentTransactionStatus } from '../../../api-services/payment-transactions/payment-transactions-api.models';
 import { PaymentsApiService } from '../../../api-services/payments/payments-api.service';
 import { StartOrderPaymentCommandDto } from '../../../api-services/payments/payments-api.models';
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
@@ -49,6 +50,7 @@ export class CardPaymentComponent implements OnChanges, OnDestroy {
 
   @Output() paid = new EventEmitter<void>();
   @Output() paymentStarted = new EventEmitter<void>();
+  @Output() paymentFailed = new EventEmitter<void>();
 
   @ViewChild('paymentElementHost') paymentElementHost?: ElementRef<HTMLDivElement>;
 
@@ -116,7 +118,12 @@ export class CardPaymentComponent implements OnChanges, OnDestroy {
       });
 
       if (result.error) {
-        this.errorMessage = result.error.message ?? this.translate.instant('CLIENT.PAYMENT.CARD_ERROR');
+        const message = result.error.message ?? this.translate.instant('CLIENT.PAYMENT.CARD_ERROR');
+        if (await this.recordFailedAttempt()) {
+          return;
+        }
+        this.resetForRetry(message);
+        this.paymentFailed.emit();
         return;
       }
 
@@ -124,6 +131,12 @@ export class CardPaymentComponent implements OnChanges, OnDestroy {
       if (confirmed.orderStatus === OrderStatusType.Paid) {
         this.toaster.success(this.translate.instant('CLIENT.PAYMENT.SUCCESS'));
         this.paid.emit();
+        return;
+      }
+
+      if (confirmed.transactionStatus === PaymentTransactionStatus.Failed) {
+        this.resetForRetry(this.translate.instant('CLIENT.PAYMENT.CARD_ERROR'));
+        this.paymentFailed.emit();
         return;
       }
 
@@ -169,13 +182,37 @@ export class CardPaymentComponent implements OnChanges, OnDestroy {
     this.formReady = true;
   }
 
-  private resetForm(): void {
+  private async recordFailedAttempt(): Promise<boolean> {
+    if (!this.started) {
+      return false;
+    }
+
+    try {
+      const confirmed = await firstValueFrom(this.paymentsApi.confirm(this.started.transactionId));
+      if (confirmed.orderStatus === OrderStatusType.Paid) {
+        this.toaster.success(this.translate.instant('CLIENT.PAYMENT.SUCCESS'));
+        this.paid.emit();
+        return true;
+      }
+    } catch {
+      // the card error is already shown; confirm can be retried from a later attempt
+    }
+
+    return false;
+  }
+
+  private resetForRetry(message: string): void {
     this.unmountElement();
     this.started = null;
     this.formReady = false;
-    this.errorMessage = null;
     this.isStarting = false;
     this.isPaying = false;
+    this.errorMessage = message;
+  }
+
+  private resetForm(): void {
+    this.resetForRetry('');
+    this.errorMessage = null;
   }
 
   private unmountElement(): void {

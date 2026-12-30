@@ -141,6 +141,28 @@ public class StripePaymentIntegrationTests
         Assert.Equal(OrderStatusType.PendingPayment, order!.Status);
     }
 
+    [Fact]
+    public async Task StartPayment_AfterFailedCard_CreatesNewPendingTransaction()
+    {
+        var customer = await CustomerClientAsync();
+        var orderId = await CheckoutAsync(customer, price: 16m, currencyCode: "BAM");
+        var first = await StartPaymentAsync(customer, orderId);
+        var admin = await _factory.GetAuthenticatedClientAsync();
+        var pending = await admin.GetFromJsonAsync<GetPaymentTransactionByIdQueryDto>(
+            $"/PaymentTransactions/{first.TransactionId}");
+        _factory.Stripe.Fail(pending!.ProviderPaymentId!, "Your card was declined.");
+        (await customer.PostAsync($"/Payments/{first.TransactionId}/confirm", null)).EnsureSuccessStatusCode();
+
+        var retry = await StartPaymentAsync(customer, orderId);
+        var retried = await admin.GetFromJsonAsync<GetPaymentTransactionByIdQueryDto>(
+            $"/PaymentTransactions/{retry.TransactionId}");
+        var order = await customer.GetFromJsonAsync<GetOrderByIdQueryDto>($"/Orders/{orderId}");
+
+        Assert.NotEqual(first.TransactionId, retry.TransactionId);
+        Assert.Equal(PaymentTransactionStatus.Pending, retried!.Status);
+        Assert.Equal(OrderStatusType.PendingPayment, order!.Status);
+    }
+
     private Task<HttpClient> CustomerClientAsync()
         => _factory.GetAuthenticatedClientAsync("nina.bijedic@email.com", "Customer123!");
 

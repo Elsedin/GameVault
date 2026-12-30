@@ -260,14 +260,14 @@
     "PAYMENT": {
       "TITLE": "Plaćanje karticom",
       "AMOUNT": "Iznos za plaćanje",
-      "HINT": "Platite karticom. Test kartica: 4242 4242 4242 4242, bilo koji budući datum i CVC.",
+      "HINT": "Platite karticom. Test kartica: 4242 4242 4242 4242. Kartica koja pada: 4000 0000 0000 0002. Bilo koji budući datum i CVC.",
       "START": "Plati karticom",
       "STARTING": "Priprema plaćanja...",
       "PAY": "Plati sada",
       "PAYING": "Obrada plaćanja...",
       "SUCCESS": "Plaćanje je uspjelo. Narudžba je plaćena.",
       "NOT_PAID": "Plaćanje još nije završeno. Pokušajte ponovo.",
-      "CARD_ERROR": "Plaćanje karticom nije uspjelo.",
+      "CARD_ERROR": "Plaćanje karticom nije uspjelo. Možete pokušati ponovo.",
       "FORM_ERROR": "Forma za karticu nije mogla biti učitana."
     }
   },

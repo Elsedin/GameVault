@@ -11,6 +11,7 @@ public interface IStripePaymentGateway
         string currencyCode,
         int orderId,
         string orderNumber,
+        string idempotencyKey,
         CancellationToken ct);
 
     Task<StripePaymentIntentResult> GetAsync(string paymentIntentId, CancellationToken ct);

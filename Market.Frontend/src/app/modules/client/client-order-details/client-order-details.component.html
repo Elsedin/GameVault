@@ -155,6 +155,7 @@
         [amount]="order.totalAmount"
         [currencyCode]="order.currencyCode"
         (paymentStarted)="onPaymentStarted()"
+        (paymentFailed)="onPaymentFailed()"
         (paid)="onPaid()"
       />
     }

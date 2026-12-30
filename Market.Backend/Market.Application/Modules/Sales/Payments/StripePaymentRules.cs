@@ -10,6 +10,9 @@ public static class StripePaymentRules
     public const string StatusCanceled = "canceled";
     public const string StatusRequiresPaymentMethod = "requires_payment_method";
 
+    public const string EventPaymentIntentSucceeded = "payment_intent.succeeded";
+    public const string EventPaymentIntentFailed = "payment_intent.payment_failed";
+
     /// <summary>BAM and EUR are two-decimal currencies, so Stripe expects the amount in minor units.</summary>
     public static long ToMinorUnits(decimal amount)
         => (long)Math.Round(amount * 100m, 0, MidpointRounding.AwayFromZero);

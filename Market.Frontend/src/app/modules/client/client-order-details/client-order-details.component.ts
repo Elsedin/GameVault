@@ -109,6 +109,10 @@ export class ClientOrderDetailsComponent extends BaseComponent implements OnInit
     this.paymentInProgress = true;
   }
 
+  onPaymentFailed(): void {
+    this.paymentInProgress = false;
+  }
+
   onPaid(): void {
     this.paymentInProgress = false;
     if (this.order) {
