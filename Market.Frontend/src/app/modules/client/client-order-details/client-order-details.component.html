@@ -141,10 +141,22 @@
             </button>
           </div>
           <p class="currency-hint">{{ 'CLIENT.ORDER_DETAILS.CURRENCY_HINT' | translate }}</p>
+        } @else if (paymentInProgress) {
+          <p class="currency-hint">{{ 'CLIENT.ORDER_DETAILS.CURRENCY_PAYMENT' | translate }}</p>
         } @else {
           <p class="currency-hint">{{ 'CLIENT.ORDER_DETAILS.CURRENCY_LOCKED' | translate }}</p>
         }
       </mat-card-content>
     </mat-card>
+
+    @if (canPay) {
+      <app-card-payment
+        [orderId]="order.id"
+        [amount]="order.totalAmount"
+        [currencyCode]="order.currencyCode"
+        (paymentStarted)="onPaymentStarted()"
+        (paid)="onPaid()"
+      />
+    }
   }
 </div>

@@ -29,7 +29,7 @@ interface CheckoutDetailsForm {
  *   1. Cart       — review and change quantities (CartItemsComponent); the step is done when the cart is not empty
  *   2. Note       — detailsForm; [stepControl] does not allow going on until the form is valid
  *   3. Confirm    — payment currency (BAM/EUR), delivery address from the profile (GET /api/auth/me, display only),
- *                   POST /Orders → /client/orders/{id}
+ *                   POST /Orders → /client/orders/{id} where the customer pays by card
  *
  * The order is made on the server from the active cart items; saved-for-later items are not ordered.
  * The amount in the payment currency shown here is an estimate; the server converts the total with the current rate.

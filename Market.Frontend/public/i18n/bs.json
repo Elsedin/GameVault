@@ -254,7 +254,21 @@
       "CHANGE_CURRENCY": "Promijeni valutu",
       "CURRENCY_CHANGED": "Valuta plaćanja je promijenjena.",
       "CURRENCY_HINT": "Valutu možete mijenjati dok narudžba nije plaćena. Iznos se ponovo preračunava po trenutnom kursu.",
-      "CURRENCY_LOCKED": "Valuta se više ne može mijenjati jer je narudžba plaćena ili otkazana."
+      "CURRENCY_LOCKED": "Valuta se više ne može mijenjati jer je narudžba plaćena ili otkazana.",
+      "CURRENCY_PAYMENT": "Valuta se ne može mijenjati dok je plaćanje karticom u toku."
+    },
+    "PAYMENT": {
+      "TITLE": "Plaćanje karticom",
+      "AMOUNT": "Iznos za plaćanje",
+      "HINT": "Platite karticom. Test kartica: 4242 4242 4242 4242, bilo koji budući datum i CVC.",
+      "START": "Plati karticom",
+      "STARTING": "Priprema plaćanja...",
+      "PAY": "Plati sada",
+      "PAYING": "Obrada plaćanja...",
+      "SUCCESS": "Plaćanje je uspjelo. Narudžba je plaćena.",
+      "NOT_PAID": "Plaćanje još nije završeno. Pokušajte ponovo.",
+      "CARD_ERROR": "Plaćanje karticom nije uspjelo.",
+      "FORM_ERROR": "Forma za karticu nije mogla biti učitana."
     }
   },
   "ADMIN_PANEL": {
