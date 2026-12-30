@@ -254,7 +254,21 @@
       "CHANGE_CURRENCY": "Change currency",
       "CURRENCY_CHANGED": "Payment currency changed.",
       "CURRENCY_HINT": "You can change the currency until the order is paid. The total is converted again with the current exchange rate.",
-      "CURRENCY_LOCKED": "The currency can no longer be changed because the order is paid or cancelled."
+      "CURRENCY_LOCKED": "The currency can no longer be changed because the order is paid or cancelled.",
+      "CURRENCY_PAYMENT": "The currency cannot be changed while a card payment is in progress."
+    },
+    "PAYMENT": {
+      "TITLE": "Card payment",
+      "AMOUNT": "Amount to pay",
+      "HINT": "Pay with a card. Test card: 4242 4242 4242 4242, any future date and CVC.",
+      "START": "Pay with card",
+      "STARTING": "Preparing payment...",
+      "PAY": "Pay now",
+      "PAYING": "Processing payment...",
+      "SUCCESS": "Payment succeeded. The order is paid.",
+      "NOT_PAID": "The payment is not complete yet. Try again.",
+      "CARD_ERROR": "The card payment could not be completed.",
+      "FORM_ERROR": "The card form could not be loaded."
     }
   },
   "ADMIN_PANEL": {

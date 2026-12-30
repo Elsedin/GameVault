@@ -1,0 +1,51 @@
+<mat-card appearance="outlined" class="payment-card">
+  <mat-card-header>
+    <mat-card-title>{{ 'CLIENT.PAYMENT.TITLE' | translate }}</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <p class="amount-row">
+      <span>{{ 'CLIENT.PAYMENT.AMOUNT' | translate }}</span>
+      <strong>{{ amount | currencyAmount: currencyCode }}</strong>
+    </p>
+    <p class="payment-hint">{{ 'CLIENT.PAYMENT.HINT' | translate }}</p>
+
+    @if (errorMessage) {
+      <div class="error-banner">
+        <mat-icon>error</mat-icon>
+        <span>{{ errorMessage }}</span>
+      </div>
+    }
+
+    @if (!started) {
+      <button
+        mat-flat-button
+        type="button"
+        (click)="startPayment()"
+        [disabled]="isStarting"
+      >
+        @if (isStarting) {
+          <mat-spinner diameter="18"></mat-spinner>
+        } @else {
+          <mat-icon>credit_card</mat-icon>
+        }
+        {{ (isStarting ? 'CLIENT.PAYMENT.STARTING' : 'CLIENT.PAYMENT.START') | translate }}
+      </button>
+    } @else {
+      <div #paymentElementHost class="payment-element"></div>
+
+      <button
+        mat-flat-button
+        type="button"
+        (click)="pay()"
+        [disabled]="isPaying || !formReady"
+      >
+        @if (isPaying) {
+          <mat-spinner diameter="18"></mat-spinner>
+        } @else {
+          <mat-icon>lock</mat-icon>
+        }
+        {{ (isPaying ? 'CLIENT.PAYMENT.PAYING' : 'CLIENT.PAYMENT.PAY') | translate }}
+      </button>
+    }
+  </mat-card-content>
+</mat-card>

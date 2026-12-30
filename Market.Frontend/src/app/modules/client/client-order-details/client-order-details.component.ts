@@ -36,9 +36,16 @@ export class ClientOrderDetailsComponent extends BaseComponent implements OnInit
   order: GetOrderByIdQueryDto | null = null;
   selectedCurrency = 'BAM';
   isChangingCurrency = false;
+  paymentInProgress = false;
 
   /** same rule as the backend: only before payment (Draft, or Confirmed = PendingPayment on the backend) */
   get canChangeCurrency(): boolean {
+    return !this.paymentInProgress
+      && (this.order?.status === OrderStatusType.Draft || this.order?.status === OrderStatusType.Confirmed);
+  }
+
+  /** unpaid orders can still be paid with a card */
+  get canPay(): boolean {
     return this.order?.status === OrderStatusType.Draft || this.order?.status === OrderStatusType.Confirmed;
   }
 
@@ -98,8 +105,20 @@ export class ClientOrderDetailsComponent extends BaseComponent implements OnInit
     this.loadOrder(Number(this.route.snapshot.paramMap.get('id')));
   }
 
+  onPaymentStarted(): void {
+    this.paymentInProgress = true;
+  }
+
+  onPaid(): void {
+    this.paymentInProgress = false;
+    if (this.order) {
+      this.loadOrder(this.order.id);
+    }
+  }
+
   private setOrder(order: GetOrderByIdQueryDto): void {
     this.order = order;
     this.selectedCurrency = order.currencyCode;
+    this.paymentInProgress = false;
   }
 }
