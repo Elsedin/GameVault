@@ -1,6 +1,9 @@
 ﻿namespace Market.Application.Modules.Catalog.Products.Queries.List;
 
-public sealed class ListProductsQueryHandler(IAppDbContext ctx, IAppCurrentUser currentUser)
+public sealed class ListProductsQueryHandler(
+        IAppDbContext ctx,
+        IAppCurrentUser currentUser,
+        IProductCatalogSearch catalogSearch)
         : IRequestHandler<ListProductsQuery, PageResult<ListProductsQueryDto>>
 {
     public async Task<PageResult<ListProductsQueryDto>> Handle(
@@ -15,8 +18,7 @@ public sealed class ListProductsQueryHandler(IAppDbContext ctx, IAppCurrentUser 
 
         if (!string.IsNullOrWhiteSpace(request.Search))
         {
-            var searchTerm = request.Search.Trim().ToLower();
-            q = q.Where(x => x.Name.ToLower().Contains(searchTerm));
+            q = catalogSearch.Apply(q, request.Search.Trim());
         }
 
         if (request.GenreId is not null)
