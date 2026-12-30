@@ -7,6 +7,7 @@ using Market.Infrastructure.Email;
 using Market.Infrastructure.Payments;
 using Market.Infrastructure.ImportExport;
 using Market.Infrastructure.Reports;
+using Market.Infrastructure.Search;
 using Market.Shared.Constants;
 using QuestPDF.Infrastructure;
 using Market.Shared.Options;
@@ -77,6 +78,9 @@ public static class DependencyInjection
         services.AddSingleton<IAcquisitionRequestPdfGenerator, AcquisitionRequestPdfGenerator>();
         services.AddSingleton<IPaymentTransactionPdfGenerator, PaymentTransactionPdfGenerator>();
         services.AddSingleton<IAcquisitionRequestFileService, AcquisitionRequestFileService>();
+
+        // Catalog search: SQL Server Full-Text, InMemory Contains fallback for integration tests
+        services.AddScoped<IProductCatalogSearch, ProductCatalogSearch>();
 
         AddCaching(services, configuration);
         AddExchangeRateProvider(services, configuration);
