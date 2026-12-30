@@ -68,6 +68,7 @@ public static class DependencyInjection
             .Bind(configuration.GetSection(StripeOptions.SectionName));
         services.AddSingleton<IStripeSettings, StripeSettings>();
         services.AddScoped<IStripePaymentGateway, StripePaymentGateway>();
+        services.AddSingleton<IStripeWebhookParser, StripeWebhookParser>();
 
         // Uploaded files (product images) in wwwroot/uploads
         services.AddSingleton<IFileStorage, LocalFileStorage>();

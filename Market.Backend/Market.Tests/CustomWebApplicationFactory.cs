@@ -47,6 +47,7 @@ public class CustomWebApplicationFactory<TProgram> : WebApplicationFactory<Progr
         builder.UseSetting("Frontend:BaseUrl", FrontendBaseUrl);
         builder.UseSetting("Stripe:SecretKey", "sk_test_integration");
         builder.UseSetting("Stripe:PublishableKey", "pk_test_integration");
+        builder.UseSetting("Stripe:WebhookSecret", "whsec_test_integration");
 
         // ConfigureTestServices runs after Program.cs registrations, so it replaces LoggingEmailSender.
         builder.ConfigureTestServices(services =>

@@ -18,7 +18,7 @@ export class ToasterService {
   private defaultConfig: MatSnackBarConfig = {
     duration: 3000,
     horizontalPosition: 'end',
-    verticalPosition: 'top'
+    verticalPosition: 'bottom'
   };
 
   /**

@@ -14,6 +14,7 @@ public sealed class FakeStripePaymentGateway : IStripePaymentGateway
         string currencyCode,
         int orderId,
         string orderNumber,
+        string idempotencyKey,
         CancellationToken ct)
     {
         var id = $"pi_test_{_nextId++}";

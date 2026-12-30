@@ -50,27 +50,16 @@ public sealed class ConfirmOrderPaymentCommandHandler(
 
         if (intent.Status == StripePaymentRules.StatusSucceeded)
         {
-            transaction.Status = PaymentTransactionStatus.Succeeded;
-            transaction.CompletedAtUtc = nowUtc;
-            transaction.FailureReason = null;
-
-            if (order.Status == OrderStatusType.Draft)
-                order.Status = OrderStatusType.PendingPayment;
-
-            if (order.Status == OrderStatusType.PendingPayment)
-            {
-                order.Status = OrderStatusType.Paid;
-                order.PaidAtUtc = nowUtc;
-            }
+            StripePaymentResultApplier.ApplySucceeded(transaction, order, nowUtc);
         }
         else if (intent.Status is StripePaymentRules.StatusRequiresPaymentMethod or StripePaymentRules.StatusCanceled
                  && !string.IsNullOrWhiteSpace(intent.FailureMessage))
         {
-            transaction.Status = intent.Status == StripePaymentRules.StatusCanceled
-                ? PaymentTransactionStatus.Cancelled
-                : PaymentTransactionStatus.Failed;
-            transaction.CompletedAtUtc = nowUtc;
-            transaction.FailureReason = Truncate(intent.FailureMessage);
+            StripePaymentResultApplier.ApplyFailed(
+                transaction,
+                intent.FailureMessage,
+                nowUtc,
+                intent.Status == StripePaymentRules.StatusCanceled);
         }
 
         await ctx.SaveChangesAsync(ct);
@@ -90,11 +79,5 @@ public sealed class ConfirmOrderPaymentCommandHandler(
             OrderStatus = order.Status,
             StripeStatus = stripeStatus
         };
-    }
-
-    private static string Truncate(string value)
-    {
-        const int max = PaymentTransactionEntity.Constraints.FailureReasonMaxLength;
-        return value.Length <= max ? value : value[..max];
     }
 }

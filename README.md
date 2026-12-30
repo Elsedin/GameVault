@@ -103,9 +103,10 @@ Stripe test ključevi (samo lokalno, ne idu u git):
 cd Market.Backend/Market.API
 dotnet user-secrets set "Stripe:SecretKey" "sk_test_..."
 dotnet user-secrets set "Stripe:PublishableKey" "pk_test_..."
+dotnet user-secrets set "Stripe:WebhookSecret" "whsec_..."
 ```
 
-Bez ključeva aplikacija radi, ali pokretanje plaćanja vraća grešku. Test kartica: `4242 4242 4242 4242`, bilo koji budući datum i CVC. Nakon narudžbe kupac plaća na detaljima narudžbe. `dotnet test` ne zove Stripe.
+Bez ključeva aplikacija radi, ali pokretanje plaćanja vraća grešku. Test kartica: `4242 4242 4242 4242`, bilo koji budući datum i CVC. Kartica `4000 0000 0000 0002` pada, narudžba ostaje neplaćena i može se pokušati ponovo. Nakon narudžbe kupac plaća na detaljima narudžbe. Webhook ide na `POST /Payments/webhook`. `dotnet test` ne zove Stripe.
 
 Više detalja po slojevima:  
 [`Market.Backend/README.md`](Market.Backend/README.md) · [`Market.Frontend/README.md`](Market.Frontend/README.md)

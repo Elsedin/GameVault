@@ -260,14 +260,14 @@
     "PAYMENT": {
       "TITLE": "Card payment",
       "AMOUNT": "Amount to pay",
-      "HINT": "Pay with a card. Test card: 4242 4242 4242 4242, any future date and CVC.",
+      "HINT": "Pay with a card. Test card: 4242 4242 4242 4242. Declined test card: 4000 0000 0000 0002. Any future date and CVC.",
       "START": "Pay with card",
       "STARTING": "Preparing payment...",
       "PAY": "Pay now",
       "PAYING": "Processing payment...",
       "SUCCESS": "Payment succeeded. The order is paid.",
       "NOT_PAID": "The payment is not complete yet. Try again.",
-      "CARD_ERROR": "The card payment could not be completed.",
+      "CARD_ERROR": "The card payment failed. You can try again.",
       "FORM_ERROR": "The card form could not be loaded."
     }
   },

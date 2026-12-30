@@ -13,6 +13,7 @@ public sealed class StripePaymentGateway(IOptions<StripeOptions> options) : IStr
         string currencyCode,
         int orderId,
         string orderNumber,
+        string idempotencyKey,
         CancellationToken ct)
     {
         var client = CreateClient();
@@ -35,7 +36,7 @@ public sealed class StripePaymentGateway(IOptions<StripeOptions> options) : IStr
                 },
                 new RequestOptions
                 {
-                    IdempotencyKey = $"order-{orderId}-{currencyCode}-{amountMinorUnits}"
+                    IdempotencyKey = idempotencyKey
                 },
                 ct);
 

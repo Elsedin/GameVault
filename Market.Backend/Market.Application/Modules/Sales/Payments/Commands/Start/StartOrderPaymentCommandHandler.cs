@@ -63,11 +63,16 @@ public sealed class StartOrderPaymentCommandHandler(
             pending.FailureReason = "Payment intent no longer matches the order.";
         }
 
+        var previousAttempts = await ctx.PaymentTransactions.CountAsync(
+            t => t.OrderId == order.Id && t.Provider == StripePaymentRules.Provider,
+            ct);
+
         var intent = await stripe.CreateAsync(
             StripePaymentRules.ToMinorUnits(order.TotalAmount),
             order.CurrencyCode,
             order.Id,
             order.OrderNumber,
+            $"order-{order.Id}-{order.CurrencyCode}-{StripePaymentRules.ToMinorUnits(order.TotalAmount)}-a{previousAttempts + 1}",
             ct);
 
         if (order.Status == OrderStatusType.Draft)
