@@ -20,7 +20,7 @@ export enum ProductStatus {
  * the admin sees everything.
  */
 export class ListProductsRequest extends BasePagedQuery {
-  /** search by name */
+  /** search by name, description, genre, publisher, or developer studio */
   search?: string | null;
   /** filter by genre (GameVault) */
   genreId?: number | null;
