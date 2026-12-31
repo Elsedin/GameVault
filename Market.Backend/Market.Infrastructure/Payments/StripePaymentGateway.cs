@@ -68,6 +68,40 @@ public sealed class StripePaymentGateway(IOptions<StripeOptions> options) : IStr
         }
     }
 
+    public async Task<StripeRefundResult> RefundAsync(
+        string paymentIntentId,
+        long amountMinorUnits,
+        string idempotencyKey,
+        CancellationToken ct)
+    {
+        var client = CreateClient();
+        var service = new RefundService(client);
+
+        try
+        {
+            var refund = await service.CreateAsync(
+                new RefundCreateOptions
+                {
+                    PaymentIntent = paymentIntentId,
+                    Amount = amountMinorUnits,
+                    Reason = "requested_by_customer"
+                },
+                new RequestOptions
+                {
+                    IdempotencyKey = idempotencyKey
+                },
+                ct);
+
+            return MapRefund(refund);
+        }
+        catch (StripeException ex)
+        {
+            throw new MarketBusinessRuleException(
+                "refund.stripe.error",
+                ex.StripeError?.Message ?? "Stripe could not start the refund.");
+        }
+    }
+
     private StripeClient CreateClient()
     {
         var secretKey = options.Value.SecretKey;
@@ -90,5 +124,16 @@ public sealed class StripePaymentGateway(IOptions<StripeOptions> options) : IStr
             intent.Amount,
             intent.Currency,
             intent.LastPaymentError?.Message);
+    }
+
+    private static StripeRefundResult MapRefund(Refund refund)
+    {
+        return new StripeRefundResult(
+            refund.Id,
+            refund.PaymentIntentId ?? string.Empty,
+            refund.Status,
+            refund.Amount,
+            refund.Currency,
+            refund.FailureReason);
     }
 }

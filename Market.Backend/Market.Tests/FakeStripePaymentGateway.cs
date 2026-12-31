@@ -7,7 +7,12 @@ namespace Market.Tests;
 public sealed class FakeStripePaymentGateway : IStripePaymentGateway
 {
     private readonly Dictionary<string, StripePaymentIntentResult> _intents = new();
+    private readonly Dictionary<string, StripeRefundResult> _refunds = new();
     private int _nextId = 1;
+    private int _nextRefundId = 1;
+
+    /// <summary>When true, refunds stay pending until CompleteRefund is called.</summary>
+    public bool HoldRefundsPending { get; set; }
 
     public Task<StripePaymentIntentResult> CreateAsync(
         long amountMinorUnits,
@@ -36,6 +41,34 @@ public sealed class FakeStripePaymentGateway : IStripePaymentGateway
             throw new InvalidOperationException($"Unknown fake payment intent {paymentIntentId}.");
 
         return Task.FromResult(intent);
+    }
+
+    public Task<StripeRefundResult> RefundAsync(
+        string paymentIntentId,
+        long amountMinorUnits,
+        string idempotencyKey,
+        CancellationToken ct)
+    {
+        if (!_intents.TryGetValue(paymentIntentId, out var intent))
+            throw new InvalidOperationException($"Unknown fake payment intent {paymentIntentId}.");
+
+        var id = $"re_test_{_nextRefundId++}";
+        var refund = new StripeRefundResult(
+            id,
+            paymentIntentId,
+            HoldRefundsPending ? StripePaymentRules.RefundStatusPending : StripePaymentRules.RefundStatusSucceeded,
+            amountMinorUnits,
+            intent.CurrencyCode,
+            null);
+
+        _refunds[id] = refund;
+        return Task.FromResult(refund);
+    }
+
+    public void CompleteRefund(string refundId)
+    {
+        var current = _refunds[refundId];
+        _refunds[refundId] = current with { Status = StripePaymentRules.RefundStatusSucceeded };
     }
 
     public void Succeed(string paymentIntentId)

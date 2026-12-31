@@ -106,7 +106,7 @@ dotnet user-secrets set "Stripe:PublishableKey" "pk_test_..."
 dotnet user-secrets set "Stripe:WebhookSecret" "whsec_..."
 ```
 
-Bez ključeva aplikacija radi, ali pokretanje plaćanja vraća grešku. Test kartica: `4242 4242 4242 4242`, bilo koji budući datum i CVC. Kartica `4000 0000 0000 0002` pada, narudžba ostaje neplaćena i može se pokušati ponovo. Nakon narudžbe kupac plaća na detaljima narudžbe. Webhook ide na `POST /Payments/webhook`. `dotnet test` ne zove Stripe.
+Bez ključeva aplikacija radi, ali pokretanje plaćanja vraća grešku. Test kartica: `4242 4242 4242 4242`, bilo koji budući datum i CVC. Kartica `4000 0000 0000 0002` pada, narudžba ostaje neplaćena i može se pokušati ponovo. Nakon narudžbe kupac plaća na detaljima narudžbe. Plaćenu narudžbu kupac može zatražiti povrat u roku od 14 dana; admin odobrava ili odbija zahtjev na `/admin/refund-requests`. Webhook ide na `POST /Payments/webhook`. `dotnet test` ne zove Stripe.
 
 Više detalja po slojevima:  
 [`Market.Backend/README.md`](Market.Backend/README.md) · [`Market.Frontend/README.md`](Market.Frontend/README.md)
@@ -122,17 +122,3 @@ dotnet ef migrations add Naziv -p Market.Infrastructure -s Market.API -o Migrati
 dotnet test
 ```
 
----
-
-## Šta dalje
-
-Bodovani zadaci idu issue → grana → PR (`Closes #N`).
-
-**Elsedin:** korpa/checkout, valuta, Stripe, CRUD transakcija, sortiranje, refund, PDF-ovi, notifikacije  
-
-**Adel:** acquisition flow i ostalo iz prijave  
-
-Slobodno dopuni checklist ispod kad planiraš sprint:
-
-- [ ] …
-- [ ] …

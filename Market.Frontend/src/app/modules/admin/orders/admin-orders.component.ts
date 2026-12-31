@@ -219,7 +219,7 @@ export class AdminOrdersComponent
 
   canChangeStatus(order: ListOrdersQueryDto): boolean {
     // Can change if not in final state
-    return order.status !== OrderStatusType.Completed &&
+    return order.status !== OrderStatusType.Refunded &&
       order.status !== OrderStatusType.Cancelled;
   }
 

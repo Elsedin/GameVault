@@ -257,6 +257,20 @@
       "CURRENCY_LOCKED": "The currency can no longer be changed because the order is paid or cancelled.",
       "CURRENCY_PAYMENT": "The currency cannot be changed while a card payment is in progress."
     },
+    "REFUND": {
+      "TITLE": "Refund request",
+      "REQUEST_TITLE": "Request a refund",
+      "HINT": "You can request a full refund within 14 days of payment. An admin reviews the request.",
+      "STATUS": "Status",
+      "AMOUNT": "Refund amount",
+      "RATE": "Exchange rate",
+      "REASON": "Reason",
+      "REASON_REQUIRED": "Enter a reason for the refund.",
+      "SUBMIT": "Send refund request",
+      "CONFIRM_TITLE": "Send refund request?",
+      "CONFIRM_MESSAGE": "The request will be sent to an admin for review.",
+      "SUCCESS": "Refund request sent."
+    },
     "PAYMENT": {
       "TITLE": "Card payment",
       "AMOUNT": "Amount to pay",
@@ -285,6 +299,7 @@
       "ORDERS_SECTION": "ORDERS",
       "ORDERS": "Orders Overview",
       "PAYMENT_TRANSACTIONS": "Payment transactions",
+      "REFUND_REQUESTS": "Refund requests",
       "ACQUISITION": "ACQUISITION",
       "ACQUISITION_REQUESTS": "Acquisition requests",
       "SYSTEM": "SYSTEM",
@@ -599,6 +614,47 @@
       "ERROR_REPORT": "Could not generate the PDF report."
     }
   },
+  "REFUND_REQUESTS": {
+    "TITLE": "Refund requests",
+    "SEARCH_PLACEHOLDER": "Search refund requests",
+    "SEARCH_INPUT_PLACEHOLDER": "Order number or customer email...",
+    "FILTER_STATUS": "Status",
+    "ALL_STATUSES": "All statuses",
+    "CLEAR_FILTERS": "Clear filters",
+    "LOADING": "Loading refund requests...",
+    "NO_DATA": "No refund requests to display",
+    "NO_DATA_FILTER": "No refund requests match your filters",
+    "ERROR_LOAD_LIST": "Error loading refund requests.",
+    "TABLE": {
+      "ORDER": "Order",
+      "CUSTOMER": "Customer",
+      "STATUS": "Status",
+      "AMOUNT": "Amount",
+      "RATE": "Rate",
+      "REQUESTED": "Requested",
+      "REASON": "Reason",
+      "ACTIONS": "Actions"
+    },
+    "STATUS": {
+      "PENDING": "Pending",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "COMPLETED": "Completed"
+    },
+    "ACTIONS": {
+      "APPROVE": "Approve refund",
+      "REJECT": "Reject refund"
+    },
+    "DIALOGS": {
+      "APPROVE_TITLE": "Approve refund?",
+      "APPROVE_MESSAGE": "Stripe will refund the original payment in the original currency.",
+      "REJECT_TITLE": "Reject refund?",
+      "REJECT_MESSAGE": "The order stays paid.",
+      "SUCCESS_APPROVE": "Refund completed. The order is refunded.",
+      "SUCCESS_APPROVE_PENDING": "Refund approved. Waiting for Stripe confirmation.",
+      "SUCCESS_REJECT": "Refund request rejected."
+    }
+  },
   "ACQUISITION_REQUESTS": {
     "TITLE": "Acquisition requests",
     "SEARCH_PLACEHOLDER": "Search requests",
@@ -728,7 +784,7 @@
       "DRAFT": "Draft",
       "CONFIRMED": "Confirmed",
       "PAID": "Paid",
-      "COMPLETED": "Completed",
+      "REFUNDED": "Refunded",
       "CANCELLED": "Cancelled",
       "UNKNOWN": "Unknown"
     },
@@ -736,7 +792,7 @@
       "DRAFT": "Order is created but not yet confirmed",
       "CONFIRMED": "Order is confirmed and awaiting payment",
       "PAID": "Payment received and order is being processed",
-      "COMPLETED": "Order has been shipped or delivered",
+      "REFUNDED": "The order was refunded",
       "CANCELLED": "Order has been cancelled"
     },
     "TABLE": {

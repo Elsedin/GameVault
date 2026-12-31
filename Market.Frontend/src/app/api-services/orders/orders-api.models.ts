@@ -14,8 +14,8 @@ export enum OrderStatusType {
   Confirmed = 2,
   /** Payment received and order is being processed */
   Paid = 3,
-  /** Order has been shipped or delivered */
-  Completed = 4,
+  /** Full refund completed */
+  Refunded = 4,
   /** Order has been cancelled */
   Cancelled = 5
 }

@@ -20,6 +20,7 @@ import { AcquisitionRequestsAddComponent } from './acquisition-requests/acquisit
 import { AcquisitionRequestsEditComponent } from './acquisition-requests/acquisition-requests-edit/acquisition-requests-edit.component';
 import { ProductStatusHistoriesComponent } from './product-status-histories/product-status-histories.component';
 import { NotificationsComponent } from './notifications/notifications.component';
+import { RefundRequestsComponent } from './refund-requests/refund-requests.component';
 
 const routes: Routes = [
   {
@@ -78,6 +79,10 @@ const routes: Routes = [
       {
         path: 'payment-transactions/:id/edit',
         component: PaymentTransactionsEditComponent,
+      },
+      {
+        path: 'refund-requests',
+        component: RefundRequestsComponent,
       },
 
       // ACQUISITION REQUESTS

@@ -12,6 +12,14 @@ public static class StripePaymentRules
 
     public const string EventPaymentIntentSucceeded = "payment_intent.succeeded";
     public const string EventPaymentIntentFailed = "payment_intent.payment_failed";
+    public const string EventRefundCreated = "refund.created";
+    public const string EventRefundUpdated = "refund.updated";
+    public const string EventRefundFailed = "refund.failed";
+
+    public const string RefundStatusSucceeded = "succeeded";
+    public const string RefundStatusPending = "pending";
+    public const string RefundStatusFailed = "failed";
+    public const string RefundStatusCanceled = "canceled";
 
     /// <summary>BAM and EUR are two-decimal currencies, so Stripe expects the amount in minor units.</summary>
     public static long ToMinorUnits(decimal amount)

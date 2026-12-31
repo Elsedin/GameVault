@@ -22,8 +22,8 @@ export class OrderStatusHelper {
         return 'ORDERS.STATUS.CONFIRMED';
       case OrderStatusType.Paid:
         return 'ORDERS.STATUS.PAID';
-      case OrderStatusType.Completed:
-        return 'ORDERS.STATUS.COMPLETED';
+      case OrderStatusType.Refunded:
+        return 'ORDERS.STATUS.REFUNDED';
       case OrderStatusType.Cancelled:
         return 'ORDERS.STATUS.CANCELLED';
       default:
@@ -47,8 +47,8 @@ export class OrderStatusHelper {
         return 'status-confirmed'; // Blue
       case OrderStatusType.Paid:
         return 'status-paid'; // Green
-      case OrderStatusType.Completed:
-        return 'status-completed'; // Dark Green
+      case OrderStatusType.Refunded:
+        return 'status-refunded';
       case OrderStatusType.Cancelled:
         return 'status-cancelled'; // Red
       default:
@@ -70,8 +70,8 @@ export class OrderStatusHelper {
         return 'check_circle'; // Check circle
       case OrderStatusType.Paid:
         return 'payment'; // Payment icon
-      case OrderStatusType.Completed:
-        return 'done_all'; // Double check
+      case OrderStatusType.Refunded:
+        return 'undo';
       case OrderStatusType.Cancelled:
         return 'cancel'; // Cancel X icon
       default:
@@ -91,7 +91,7 @@ export class OrderStatusHelper {
       OrderStatusType.Draft,
       OrderStatusType.Confirmed,
       OrderStatusType.Paid,
-      OrderStatusType.Completed,
+      OrderStatusType.Refunded,
       OrderStatusType.Cancelled
     ];
   }
@@ -129,7 +129,6 @@ export class OrderStatusHelper {
    */
   static canCancel(status: OrderStatusType): boolean {
     // Can cancel Draft, Confirmed, and Paid orders
-    // Cannot cancel Completed or already Cancelled orders
     return status === OrderStatusType.Draft ||
       status === OrderStatusType.Confirmed ||
       status === OrderStatusType.Paid;
@@ -148,11 +147,11 @@ export class OrderStatusHelper {
       case OrderStatusType.Confirmed:
         return [OrderStatusType.Paid, OrderStatusType.Cancelled];
       case OrderStatusType.Paid:
-        return [OrderStatusType.Completed, OrderStatusType.Cancelled];
-      case OrderStatusType.Completed:
-        return []; // Final status
+        return [OrderStatusType.Refunded, OrderStatusType.Cancelled];
+      case OrderStatusType.Refunded:
+        return [];
       case OrderStatusType.Cancelled:
-        return []; // Final status
+        return [];
       default:
         return [];
     }

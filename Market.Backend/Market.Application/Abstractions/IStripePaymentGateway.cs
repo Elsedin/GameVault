@@ -15,12 +15,27 @@ public interface IStripePaymentGateway
         CancellationToken ct);
 
     Task<StripePaymentIntentResult> GetAsync(string paymentIntentId, CancellationToken ct);
+
+    Task<StripeRefundResult> RefundAsync(
+        string paymentIntentId,
+        long amountMinorUnits,
+        string idempotencyKey,
+        CancellationToken ct);
 }
 
 /// <summary>Stripe PaymentIntent fields the application needs.</summary>
 public sealed record StripePaymentIntentResult(
     string Id,
     string ClientSecret,
+    string Status,
+    long AmountMinorUnits,
+    string CurrencyCode,
+    string? FailureMessage);
+
+/// <summary>Stripe refund fields the application needs.</summary>
+public sealed record StripeRefundResult(
+    string Id,
+    string PaymentIntentId,
     string Status,
     long AmountMinorUnits,
     string CurrencyCode,
