@@ -621,6 +621,16 @@
     "FILTER_STATUS": "Status",
     "ALL_STATUSES": "Svi statusi",
     "CLEAR_FILTERS": "Očisti filtere",
+    "REPORT": {
+      "EXPORT": "Izvezi PDF",
+      "TITLE": "PDF izvještaj zahtjeva za povrat",
+      "HINT": "Unesite ID zahtjeva za povrat, ili početni i krajnji datum.",
+      "ID": "ID zahtjeva za povrat",
+      "DATE_FROM": "Početni datum",
+      "DATE_TO": "Krajnji datum",
+      "DOWNLOAD": "Preuzmi PDF",
+      "DATE_RANGE": "Krajnji datum ne može biti prije početnog"
+    },
     "LOADING": "Učitavanje zahtjeva za povrat...",
     "NO_DATA": "Nema zahtjeva za povrat",
     "NO_DATA_FILTER": "Nema zahtjeva koji odgovaraju filterima",
@@ -652,7 +662,9 @@
       "REJECT_MESSAGE": "Narudžba ostaje plaćena.",
       "SUCCESS_APPROVE": "Povrat je završen. Narudžba je refundirana.",
       "SUCCESS_APPROVE_PENDING": "Povrat je odobren. Čeka se Stripe potvrda.",
-      "SUCCESS_REJECT": "Zahtjev za povrat je odbijen."
+      "SUCCESS_REJECT": "Zahtjev za povrat je odbijen.",
+      "SUCCESS_REPORT": "PDF izvještaj je preuzet.",
+      "ERROR_REPORT": "PDF izvještaj se nije mogao generisati."
     }
   },
   "ACQUISITION_REQUESTS": {

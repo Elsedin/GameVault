@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
@@ -8,7 +8,8 @@ import {
   CreateRefundRequestCommand,
   ListRefundRequestsRequest,
   ListRefundRequestsResponse,
-  RefundRequestDto
+  RefundRequestDto,
+  RefundRequestReportRequest
 } from './refund-requests-api.models';
 
 @Injectable({
@@ -37,5 +38,14 @@ export class RefundRequestsApiService {
 
   reject(id: number): Observable<void> {
     return this.http.post<void>(`${this.baseUrl}/${id}/reject`, null);
+  }
+
+  downloadReport(request: RefundRequestReportRequest): Observable<HttpResponse<Blob>> {
+    const params = buildHttpParams(request as any);
+    return this.http.get(`${this.baseUrl}/report`, {
+      params,
+      responseType: 'blob',
+      observe: 'response'
+    });
   }
 }

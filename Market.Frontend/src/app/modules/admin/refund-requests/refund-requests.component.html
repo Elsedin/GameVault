@@ -29,6 +29,11 @@
           <mat-icon>clear_all</mat-icon>
           {{ 'REFUND_REQUESTS.CLEAR_FILTERS' | translate }}
         </button>
+
+        <button mat-stroked-button type="button" (click)="onExportPdf()">
+          <mat-icon>picture_as_pdf</mat-icon>
+          {{ 'REFUND_REQUESTS.REPORT.EXPORT' | translate }}
+        </button>
       </div>
     </div>
   </div>

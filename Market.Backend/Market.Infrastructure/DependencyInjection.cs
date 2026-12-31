@@ -77,6 +77,7 @@ public static class DependencyInjection
         QuestPDF.Settings.License = LicenseType.Community;
         services.AddSingleton<IAcquisitionRequestPdfGenerator, AcquisitionRequestPdfGenerator>();
         services.AddSingleton<IPaymentTransactionPdfGenerator, PaymentTransactionPdfGenerator>();
+        services.AddSingleton<IRefundRequestPdfGenerator, RefundRequestPdfGenerator>();
         services.AddSingleton<IAcquisitionRequestFileService, AcquisitionRequestFileService>();
 
         // Catalog search: SQL Server Full-Text, InMemory Contains fallback for integration tests
