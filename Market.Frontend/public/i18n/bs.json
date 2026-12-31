@@ -138,7 +138,7 @@
   "SEARCH": {
     "TITLE": "Pretraga proizvoda",
     "SEARCH_LABEL": "Pretraga",
-    "SEARCH_PLACEHOLDER": "Naziv proizvoda...",
+    "SEARCH_PLACEHOLDER": "Naziv, opis, žanr, izdavač ili studio...",
     "CATEGORY_LABEL": "Kategorija",
     "ALL_CATEGORIES": "Sve kategorije",
     "CLEAR_FILTERS": "Očisti filtere",
@@ -425,7 +425,7 @@
     "TITLE": "Proizvodi",
     "SUBTITLE": "Upravljanje proizvodima",
     "SEARCH_PLACEHOLDER": "Pretraži proizvode",
-    "SEARCH_INPUT_PLACEHOLDER": "Unesite naziv proizvoda...",
+    "SEARCH_INPUT_PLACEHOLDER": "Naziv, opis, žanr, izdavač ili studio...",
     "NEW_PRODUCT": "Novi Proizvod",
     "ADD_NEW": "Dodaj Proizvod",
     "LOADING": "Učitavanje proizvoda...",
@@ -788,7 +788,7 @@
     "EDIT": {
       "TITLE": "Uredi narudžbu",
       "PRODUCT": "Proizvod",
-      "PRODUCT_PLACEHOLDER": "Upišite naziv proizvoda...",
+      "PRODUCT_PLACEHOLDER": "Naziv, opis, žanr, izdavač ili studio...",
       "PRODUCT_DISABLED": "onemogućen – ne može se naručiti",
       "NO_PRODUCTS": "Nema proizvoda za ovu pretragu",
       "ADD_ITEM": "Dodaj stavku",

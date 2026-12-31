@@ -23,12 +23,22 @@ public sealed class ProductCatalogSearch(DatabaseContext ctx) : IProductCatalogS
             return query.Where(_ => false);
         }
 
-        return query.Where(x =>
-            EF.Functions.Contains(x.Name, containsTerm) ||
+        // Global query filters rewrite Genre/Publisher/Studio as subqueries.
+        // SQL Server CONTAINS cannot run on those derived Name columns, so filters are
+        // ignored here and IsDeleted is applied again on the indexed base tables.
+        return query.IgnoreQueryFilters().Where(x =>
+            !x.IsDeleted &&
+            (EF.Functions.Contains(x.Name, containsTerm) ||
             (x.Description != null && EF.Functions.Contains(x.Description, containsTerm)) ||
-            x.ProductGenres.Any(pg => EF.Functions.Contains(pg.Genre.Name, containsTerm)) ||
-            (x.Publisher != null && EF.Functions.Contains(x.Publisher.Name, containsTerm)) ||
-            (x.DeveloperStudio != null && EF.Functions.Contains(x.DeveloperStudio.Name, containsTerm)));
+            x.ProductGenres.Any(pg =>
+                !pg.Genre.IsDeleted &&
+                EF.Functions.Contains(pg.Genre.Name, containsTerm)) ||
+            (x.Publisher != null &&
+                !x.Publisher.IsDeleted &&
+                EF.Functions.Contains(x.Publisher.Name, containsTerm)) ||
+            (x.DeveloperStudio != null &&
+                !x.DeveloperStudio.IsDeleted &&
+                EF.Functions.Contains(x.DeveloperStudio.Name, containsTerm))));
     }
 
     private static IQueryable<ProductEntity> ApplyContainsFallback(IQueryable<ProductEntity> query, string searchTerm)
