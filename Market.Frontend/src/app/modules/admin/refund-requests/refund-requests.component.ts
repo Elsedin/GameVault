@@ -1,9 +1,12 @@
+import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
 import { Component, inject, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { Sort } from '@angular/material/sort';
 import { TranslateService } from '@ngx-translate/core';
 import {
   ListRefundRequestsRequest,
   RefundRequestDto,
+  RefundRequestReportRequest,
   RefundRequestStatus
 } from '../../../api-services/refund-requests/refund-requests-api.models';
 import { RefundRequestsApiService } from '../../../api-services/refund-requests/refund-requests-api.service';
@@ -12,6 +15,7 @@ import { getErrorMessage } from '../../../core/interceptors/error-logging-interc
 import { ToasterService } from '../../../core/services/toaster.service';
 import { DialogButton } from '../../shared/models/dialog-config.model';
 import { DialogHelperService } from '../../shared/services/dialog-helper.service';
+import { RefundRequestReportDialogComponent } from './refund-request-report-dialog/refund-request-report-dialog.component';
 
 const STATUS_LABEL_KEYS: Record<RefundRequestStatus, string> = {
   [RefundRequestStatus.Pending]: 'REFUND_REQUESTS.STATUS.PENDING',
@@ -31,6 +35,7 @@ export class RefundRequestsComponent
   implements OnInit {
 
   private api = inject(RefundRequestsApiService);
+  private dialog = inject(MatDialog);
   private dialogHelper = inject(DialogHelperService);
   private toaster = inject(ToasterService);
   private translate = inject(TranslateService);
@@ -140,6 +145,20 @@ export class RefundRequestsComponent
     return this.request.sortDesc ? 'desc' : 'asc';
   }
 
+  onExportPdf(): void {
+    const dialogRef = this.dialog.open(RefundRequestReportDialogComponent, {
+      width: '560px',
+      maxWidth: '95vw'
+    });
+
+    dialogRef.afterClosed().subscribe((params: RefundRequestReportRequest | undefined) => {
+      if (!params) {
+        return;
+      }
+      this.downloadReport(params);
+    });
+  }
+
   onSearch(): void {
     this.request.paging.page = 1;
     this.loadPagedData();
@@ -163,4 +182,64 @@ export class RefundRequestsComponent
   get hasFilters(): boolean {
     return !!(this.request.search || this.statusFilter);
   }
+
+  private downloadReport(params: RefundRequestReportRequest): void {
+    this.api.downloadReport(params).subscribe({
+      next: (response) => this.savePdf(response),
+      error: (err: HttpErrorResponse) => {
+        void this.showReportError(err);
+      }
+    });
+  }
+
+  private savePdf(response: HttpResponse<Blob>): void {
+    const blob = response.body;
+    if (!blob) {
+      this.toaster.error(this.translate.instant('REFUND_REQUESTS.DIALOGS.ERROR_REPORT'));
+      return;
+    }
+
+    const fileName = fileNameFromDisposition(response.headers.get('content-disposition'))
+      ?? 'refund-requests-report.pdf';
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    link.click();
+    URL.revokeObjectURL(url);
+    this.toaster.success(this.translate.instant('REFUND_REQUESTS.DIALOGS.SUCCESS_REPORT'));
+  }
+
+  private async showReportError(err: HttpErrorResponse): Promise<void> {
+    const fallback = this.translate.instant('REFUND_REQUESTS.DIALOGS.ERROR_REPORT');
+    let message = fallback;
+
+    if (err.error instanceof Blob) {
+      try {
+        const text = await err.error.text();
+        const json = JSON.parse(text) as { message?: string };
+        if (json.message) {
+          message = json.message;
+        }
+      } catch {
+        message = fallback;
+      }
+    }
+
+    this.toaster.error(message);
+  }
+}
+
+function fileNameFromDisposition(header: string | null): string | null {
+  if (!header) {
+    return null;
+  }
+
+  const utfMatch = /filename\*=UTF-8''([^;]+)/i.exec(header);
+  if (utfMatch?.[1]) {
+    return decodeURIComponent(utfMatch[1]);
+  }
+
+  const match = /filename="?([^"]+)"?/i.exec(header);
+  return match?.[1] ?? null;
 }

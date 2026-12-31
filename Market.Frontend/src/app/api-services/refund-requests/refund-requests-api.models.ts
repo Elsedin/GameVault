@@ -41,3 +41,9 @@ export interface CreateRefundRequestCommand {
   orderId: number;
   reason: string;
 }
+
+export interface RefundRequestReportRequest {
+  id?: number | null;
+  dateFrom?: string | null;
+  dateTo?: string | null;
+}

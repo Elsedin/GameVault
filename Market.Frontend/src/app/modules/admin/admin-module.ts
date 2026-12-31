@@ -30,6 +30,7 @@ import { ProductStatusHistoriesComponent } from './product-status-histories/prod
 import { ProductStatusHistoryDetailsDialogComponent } from './product-status-histories/product-status-history-details-dialog/product-status-history-details-dialog.component';
 import { NotificationsComponent } from './notifications/notifications.component';
 import { RefundRequestsComponent } from './refund-requests/refund-requests.component';
+import { RefundRequestReportDialogComponent } from './refund-requests/refund-request-report-dialog/refund-request-report-dialog.component';
 
 
 @NgModule({
@@ -61,6 +62,7 @@ import { RefundRequestsComponent } from './refund-requests/refund-requests.compo
     ProductStatusHistoryDetailsDialogComponent,
     NotificationsComponent,
     RefundRequestsComponent,
+    RefundRequestReportDialogComponent,
   ],
   imports: [
     AdminRoutingModule,

@@ -621,6 +621,16 @@
     "FILTER_STATUS": "Status",
     "ALL_STATUSES": "All statuses",
     "CLEAR_FILTERS": "Clear filters",
+    "REPORT": {
+      "EXPORT": "Export PDF",
+      "TITLE": "Refund request PDF report",
+      "HINT": "Enter a refund request ID, or a start date and end date.",
+      "ID": "Refund request ID",
+      "DATE_FROM": "Start date",
+      "DATE_TO": "End date",
+      "DOWNLOAD": "Download PDF",
+      "DATE_RANGE": "End date cannot be before start date"
+    },
     "LOADING": "Loading refund requests...",
     "NO_DATA": "No refund requests to display",
     "NO_DATA_FILTER": "No refund requests match your filters",
@@ -652,7 +662,9 @@
       "REJECT_MESSAGE": "The order stays paid.",
       "SUCCESS_APPROVE": "Refund completed. The order is refunded.",
       "SUCCESS_APPROVE_PENDING": "Refund approved. Waiting for Stripe confirmation.",
-      "SUCCESS_REJECT": "Refund request rejected."
+      "SUCCESS_REJECT": "Refund request rejected.",
+      "SUCCESS_REPORT": "PDF report downloaded.",
+      "ERROR_REPORT": "Could not generate the PDF report."
     }
   },
   "ACQUISITION_REQUESTS": {

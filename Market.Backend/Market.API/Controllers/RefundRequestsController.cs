@@ -4,6 +4,7 @@ using Market.Application.Modules.Sales.RefundRequests.Commands.Reject;
 using Market.Application.Modules.Sales.RefundRequests.Queries;
 using Market.Application.Modules.Sales.RefundRequests.Queries.GetForOrder;
 using Market.Application.Modules.Sales.RefundRequests.Queries.List;
+using Market.Application.Modules.Sales.RefundRequests.Queries.Report;
 using Market.Shared.Constants;
 
 namespace Market.API.Controllers;
@@ -37,6 +38,17 @@ public class RefundRequestsController(ISender sender) : ControllerBase
     public async Task<PageResult<RefundRequestDto>> List([FromQuery] ListRefundRequestsQuery query, CancellationToken ct)
     {
         return await sender.Send(query, ct);
+    }
+
+    /// <summary>Admin PDF report: one refund request by ID, or a date range.</summary>
+    [HttpGet("report")]
+    [Authorize(Policy = PolicyNames.Admin)]
+    public async Task<IActionResult> Report(
+        [FromQuery] GetRefundRequestReportQuery query,
+        CancellationToken ct)
+    {
+        var file = await sender.Send(query, ct);
+        return File(file.Content, file.ContentType, file.FileName);
     }
 
     [HttpPost("{id:int}/approve")]
