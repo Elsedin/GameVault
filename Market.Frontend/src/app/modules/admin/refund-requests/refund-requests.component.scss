@@ -1,0 +1,76 @@
+$primary-color: #4976b5;
+$primary-light: #6b96d1;
+$border-color: rgba(73, 118, 181, 0.15);
+$text-primary: #2c3e50;
+$text-secondary: #546e7a;
+
+.container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.header-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px 32px;
+  margin-bottom: 24px;
+  border: 1px solid $border-color;
+}
+
+.header-card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    color: $text-primary;
+  }
+}
+
+.actions-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-field,
+.search-field {
+  width: 220px;
+}
+
+.loading,
+.error {
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid $border-color;
+  color: $text-secondary;
+}
+
+.error {
+  color: #c62828;
+}
+
+.mat-elevation-z8 {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid $border-color;
+
+  table {
+    width: 100%;
+  }
+
+  td.mat-cell[colspan] {
+    text-align: center;
+    padding: 40px 16px;
+    color: $text-secondary;
+  }
+}

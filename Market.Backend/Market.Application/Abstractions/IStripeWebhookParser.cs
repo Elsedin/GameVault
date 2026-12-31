@@ -16,4 +16,5 @@ public sealed record StripeWebhookEvent(
     long AmountMinorUnits,
     string CurrencyCode,
     string Status,
-    string? FailureMessage);
+    string? FailureMessage,
+    string? RefundId = null);

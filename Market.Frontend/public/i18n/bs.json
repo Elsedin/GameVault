@@ -257,6 +257,20 @@
       "CURRENCY_LOCKED": "Valuta se više ne može mijenjati jer je narudžba plaćena ili otkazana.",
       "CURRENCY_PAYMENT": "Valuta se ne može mijenjati dok je plaćanje karticom u toku."
     },
+    "REFUND": {
+      "TITLE": "Zahtjev za povrat",
+      "REQUEST_TITLE": "Zatraži povrat novca",
+      "HINT": "Potpuni povrat možete zatražiti u roku od 14 dana od plaćanja. Zahtjev pregleda administrator.",
+      "STATUS": "Status",
+      "AMOUNT": "Iznos povrata",
+      "RATE": "Kurs",
+      "REASON": "Razlog",
+      "REASON_REQUIRED": "Unesite razlog povrata.",
+      "SUBMIT": "Pošalji zahtjev za povrat",
+      "CONFIRM_TITLE": "Poslati zahtjev za povrat?",
+      "CONFIRM_MESSAGE": "Zahtjev će biti poslan administratoru na pregled.",
+      "SUCCESS": "Zahtjev za povrat je poslan."
+    },
     "PAYMENT": {
       "TITLE": "Plaćanje karticom",
       "AMOUNT": "Iznos za plaćanje",
@@ -285,6 +299,7 @@
       "ORDERS_SECTION": "NARUDŽBE",
       "ORDERS": "Pregled Narudžbi",
       "PAYMENT_TRANSACTIONS": "Platne transakcije",
+      "REFUND_REQUESTS": "Zahtjevi za povrat",
       "ACQUISITION": "NABAVKA",
       "ACQUISITION_REQUESTS": "Zahtjevi za nabavku",
       "SYSTEM": "SISTEM",
@@ -599,6 +614,47 @@
       "ERROR_REPORT": "PDF izvještaj se nije mogao generisati."
     }
   },
+  "REFUND_REQUESTS": {
+    "TITLE": "Zahtjevi za povrat",
+    "SEARCH_PLACEHOLDER": "Pretraži zahtjeve za povrat",
+    "SEARCH_INPUT_PLACEHOLDER": "Broj narudžbe ili email kupca...",
+    "FILTER_STATUS": "Status",
+    "ALL_STATUSES": "Svi statusi",
+    "CLEAR_FILTERS": "Očisti filtere",
+    "LOADING": "Učitavanje zahtjeva za povrat...",
+    "NO_DATA": "Nema zahtjeva za povrat",
+    "NO_DATA_FILTER": "Nema zahtjeva koji odgovaraju filterima",
+    "ERROR_LOAD_LIST": "Greška pri učitavanju zahtjeva za povrat.",
+    "TABLE": {
+      "ORDER": "Narudžba",
+      "CUSTOMER": "Kupac",
+      "STATUS": "Status",
+      "AMOUNT": "Iznos",
+      "RATE": "Kurs",
+      "REQUESTED": "Zatraženo",
+      "REASON": "Razlog",
+      "ACTIONS": "Akcije"
+    },
+    "STATUS": {
+      "PENDING": "Na čekanju",
+      "APPROVED": "Odobreno",
+      "REJECTED": "Odbijeno",
+      "COMPLETED": "Završeno"
+    },
+    "ACTIONS": {
+      "APPROVE": "Odobri povrat",
+      "REJECT": "Odbij povrat"
+    },
+    "DIALOGS": {
+      "APPROVE_TITLE": "Odobriti povrat?",
+      "APPROVE_MESSAGE": "Stripe će vratiti originalno plaćanje u originalnoj valuti.",
+      "REJECT_TITLE": "Odbiti povrat?",
+      "REJECT_MESSAGE": "Narudžba ostaje plaćena.",
+      "SUCCESS_APPROVE": "Povrat je završen. Narudžba je refundirana.",
+      "SUCCESS_APPROVE_PENDING": "Povrat je odobren. Čeka se Stripe potvrda.",
+      "SUCCESS_REJECT": "Zahtjev za povrat je odbijen."
+    }
+  },
   "ACQUISITION_REQUESTS": {
     "TITLE": "Zahtjevi za nabavku",
     "SEARCH_PLACEHOLDER": "Pretraži zahtjeve",
@@ -728,7 +784,7 @@
       "DRAFT": "Nacrt",
       "CONFIRMED": "Potvrđena",
       "PAID": "Plaćena",
-      "COMPLETED": "Završena",
+      "REFUNDED": "Refundirana",
       "CANCELLED": "Otkazana",
       "UNKNOWN": "Nepoznato"
     },
@@ -736,7 +792,7 @@
       "DRAFT": "Narudžba kreirana ali nije potvrđena",
       "CONFIRMED": "Narudžba potvrđena i čeka plaćanje",
       "PAID": "Plaćanje primljeno i narudžba se procesira",
-      "COMPLETED": "Narudžba isporučena",
+      "REFUNDED": "Narudžba je refundirana",
       "CANCELLED": "Narudžba otkazana"
     },
     "TABLE": {

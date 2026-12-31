@@ -41,17 +41,29 @@ public sealed class StripeWebhookParser(IOptions<StripeOptions> options) : IStri
                 "Stripe webhook signature is invalid.");
         }
 
-        if (stripeEvent.Data.Object is not PaymentIntent intent)
+        if (stripeEvent.Data.Object is PaymentIntent intent)
         {
-            return new StripeWebhookEvent(stripeEvent.Type, null, 0, string.Empty, string.Empty, null);
+            return new StripeWebhookEvent(
+                stripeEvent.Type,
+                intent.Id,
+                intent.Amount,
+                intent.Currency,
+                intent.Status,
+                intent.LastPaymentError?.Message);
         }
 
-        return new StripeWebhookEvent(
-            stripeEvent.Type,
-            intent.Id,
-            intent.Amount,
-            intent.Currency,
-            intent.Status,
-            intent.LastPaymentError?.Message);
+        if (stripeEvent.Data.Object is Refund refund)
+        {
+            return new StripeWebhookEvent(
+                stripeEvent.Type,
+                refund.PaymentIntentId,
+                refund.Amount,
+                refund.Currency ?? string.Empty,
+                refund.Status ?? string.Empty,
+                refund.FailureReason,
+                refund.Id);
+        }
+
+        return new StripeWebhookEvent(stripeEvent.Type, null, 0, string.Empty, string.Empty, null);
     }
 }

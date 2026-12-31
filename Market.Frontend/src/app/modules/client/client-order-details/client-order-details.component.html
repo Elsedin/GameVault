@@ -159,5 +159,54 @@
         (paid)="onPaid()"
       />
     }
+
+    @if (refund) {
+      <mat-card appearance="outlined" class="refund-card">
+        <mat-card-header>
+          <mat-card-title>{{ 'CLIENT.REFUND.TITLE' | translate }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <dl class="order-info">
+            <dt>{{ 'CLIENT.REFUND.STATUS' | translate }}</dt>
+            <dd>{{ refundStatusKey(refund.status) | translate }}</dd>
+            <dt>{{ 'CLIENT.REFUND.AMOUNT' | translate }}</dt>
+            <dd>{{ refund.refundAmount | currencyAmount: refund.refundCurrencyCode }}</dd>
+            <dt>{{ 'CLIENT.REFUND.RATE' | translate }}</dt>
+            <dd>{{ refund.exchangeRateUsed | number: '1.2-6' }}</dd>
+            <dt>{{ 'CLIENT.REFUND.REASON' | translate }}</dt>
+            <dd class="note">{{ refund.reason }}</dd>
+          </dl>
+        </mat-card-content>
+      </mat-card>
+    }
+
+    @if (canRequestRefund) {
+      <mat-card appearance="outlined" class="refund-card">
+        <mat-card-header>
+          <mat-card-title>{{ 'CLIENT.REFUND.REQUEST_TITLE' | translate }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="currency-hint">{{ 'CLIENT.REFUND.HINT' | translate }}</p>
+          <mat-form-field appearance="outline" class="refund-reason">
+            <mat-label>{{ 'CLIENT.REFUND.REASON' | translate }}</mat-label>
+            <textarea
+              matInput
+              rows="3"
+              [(ngModel)]="refundReason"
+              [maxlength]="refundReasonMaxLength"
+            ></textarea>
+          </mat-form-field>
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            (click)="submitRefund()"
+            [disabled]="isSubmittingRefund"
+          >
+            {{ 'CLIENT.REFUND.SUBMIT' | translate }}
+          </button>
+        </mat-card-content>
+      </mat-card>
+    }
   }
 </div>

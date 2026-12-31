@@ -12,6 +12,14 @@ import { OrderStatusHelper } from '../../../api-services/orders/order-status.hel
 import { BaseComponent } from '../../../core/components/base-classes/base-component';
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
 import { ToasterService } from '../../../core/services/toaster.service';
+import { RefundRequestsApiService } from '../../../api-services/refund-requests/refund-requests-api.service';
+import {
+  RefundRequestDto,
+  RefundRequestStatus
+} from '../../../api-services/refund-requests/refund-requests-api.models';
+import { DialogHelperService } from '../../shared/services/dialog-helper.service';
+import { DialogButton } from '../../shared/models/dialog-config.model';
+import { HttpErrorResponse } from '@angular/common/http';
 
 /**
  * Customer order details (/client/orders/:id). The backend returns 404 for someone else's order.
@@ -29,6 +37,8 @@ export class ClientOrderDetailsComponent extends BaseComponent implements OnInit
   private destroyRef = inject(DestroyRef);
   private toaster = inject(ToasterService);
   private translate = inject(TranslateService);
+  private refundsApi = inject(RefundRequestsApiService);
+  private dialogHelper = inject(DialogHelperService);
 
   protected readonly statusHelper = OrderStatusHelper;
   readonly paymentCurrencies = PAYMENT_CURRENCY_CODES;
@@ -37,6 +47,10 @@ export class ClientOrderDetailsComponent extends BaseComponent implements OnInit
   selectedCurrency = 'BAM';
   isChangingCurrency = false;
   paymentInProgress = false;
+  refund: RefundRequestDto | null = null;
+  refundReason = '';
+  isSubmittingRefund = false;
+  readonly refundReasonMaxLength = 1000;
 
   /** same rule as the backend: only before payment (Draft, or Confirmed = PendingPayment on the backend) */
   get canChangeCurrency(): boolean {
@@ -47,6 +61,34 @@ export class ClientOrderDetailsComponent extends BaseComponent implements OnInit
   /** unpaid orders can still be paid with a card */
   get canPay(): boolean {
     return this.order?.status === OrderStatusType.Draft || this.order?.status === OrderStatusType.Confirmed;
+  }
+
+  get canRequestRefund(): boolean {
+    if (this.order?.status !== OrderStatusType.Paid || !this.order.paidAtUtc) {
+      return false;
+    }
+
+    const paidAt = new Date(this.order.paidAtUtc).getTime();
+    const windowMs = 14 * 24 * 60 * 60 * 1000;
+    if (Date.now() > paidAt + windowMs) {
+      return false;
+    }
+
+    return !this.refund
+      || this.refund.status === RefundRequestStatus.Rejected;
+  }
+
+  refundStatusKey(status: RefundRequestStatus): string {
+    switch (status) {
+      case RefundRequestStatus.Approved:
+        return 'REFUND_REQUESTS.STATUS.APPROVED';
+      case RefundRequestStatus.Rejected:
+        return 'REFUND_REQUESTS.STATUS.REJECTED';
+      case RefundRequestStatus.Completed:
+        return 'REFUND_REQUESTS.STATUS.COMPLETED';
+      default:
+        return 'REFUND_REQUESTS.STATUS.PENDING';
+    }
   }
 
   ngOnInit(): void {
@@ -66,6 +108,7 @@ export class ClientOrderDetailsComponent extends BaseComponent implements OnInit
       .subscribe({
         next: (order) => {
           this.setOrder(order);
+          this.loadRefund(order.id);
           this.stopLoading();
         },
         error: (err) => this.stopLoading(getErrorMessage(err))
@@ -118,6 +161,56 @@ export class ClientOrderDetailsComponent extends BaseComponent implements OnInit
     if (this.order) {
       this.loadOrder(this.order.id);
     }
+  }
+
+  submitRefund(): void {
+    const order = this.order;
+    const reason = this.refundReason.trim();
+    if (!order || this.isSubmittingRefund) {
+      return;
+    }
+
+    if (!reason) {
+      this.toaster.error(this.translate.instant('CLIENT.REFUND.REASON_REQUIRED'));
+      return;
+    }
+
+    this.dialogHelper.confirm(
+      'CLIENT.REFUND.CONFIRM_TITLE',
+      'CLIENT.REFUND.CONFIRM_MESSAGE'
+    ).subscribe((result) => {
+      if (result?.button !== DialogButton.YES) {
+        return;
+      }
+
+      this.isSubmittingRefund = true;
+      this.refundsApi.create({ orderId: order.id, reason }).subscribe({
+        next: () => {
+          this.isSubmittingRefund = false;
+          this.refundReason = '';
+          this.toaster.success(this.translate.instant('CLIENT.REFUND.SUCCESS'));
+          this.loadRefund(order.id);
+        },
+        error: (err) => {
+          this.isSubmittingRefund = false;
+          this.toaster.error(getErrorMessage(err));
+        }
+      });
+    });
+  }
+
+  private loadRefund(orderId: number): void {
+    this.refund = null;
+    this.refundsApi.getForOrder(orderId).subscribe({
+      next: (refund) => {
+        this.refund = refund;
+      },
+      error: (err: HttpErrorResponse) => {
+        if (err.status !== 404) {
+          this.toaster.error(getErrorMessage(err));
+        }
+      }
+    });
   }
 
   private setOrder(order: GetOrderByIdQueryDto): void {

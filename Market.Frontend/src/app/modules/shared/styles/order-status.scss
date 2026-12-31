@@ -59,14 +59,14 @@
   }
 }
 
-// Completed - Dark Green (Order completed/delivered)
-.status-completed {
-  background: rgba(46, 125, 50, 0.1);
-  color: #1b5e20;
-  border: 1px solid rgba(46, 125, 50, 0.3);
-  
+// Refunded - muted purple
+.status-refunded {
+  background: rgba(123, 63, 228, 0.12);
+  color: #5e35b1;
+  border: 1px solid rgba(123, 63, 228, 0.3);
+
   mat-icon {
-    color: #1b5e20;
+    color: #5e35b1;
   }
 }
 
