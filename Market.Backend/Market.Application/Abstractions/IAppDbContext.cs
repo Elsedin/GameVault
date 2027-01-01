@@ -8,6 +8,7 @@ namespace Market.Application.Abstractions;
 public interface IAppDbContext
 {
     DbSet<ProductEntity> Products { get; }
+    DbSet<ProductReviewEntity> ProductReviews { get; }
     DbSet<GenreEntity> Genres { get; }
     DbSet<ProductGenreEntity> ProductGenres { get; }
     DbSet<PublisherEntity> Publishers { get; }

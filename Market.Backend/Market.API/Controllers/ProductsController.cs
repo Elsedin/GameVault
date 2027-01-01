@@ -6,6 +6,11 @@ using Market.Application.Modules.Catalog.Products.Commands.Delete;
 using Market.Application.Modules.Catalog.Products.Commands.Image.Delete;
 using Market.Application.Modules.Catalog.Products.Commands.Image.Upload;
 using Market.Application.Modules.Catalog.Products.Commands.Update;
+using Market.Application.Modules.Catalog.ProductReviews;
+using Market.Application.Modules.Catalog.ProductReviews.Commands.Upsert;
+using Market.Application.Modules.Catalog.ProductReviews.Queries.GetMine;
+using Market.Application.Modules.Catalog.ProductReviews.Queries.List;
+using Market.Application.Modules.Catalog.ProductReviews.Queries.Summary;
 using Market.Shared.Constants;
 
 namespace Market.API.Controllers;
@@ -59,6 +64,45 @@ public class ProductsController(ISender sender) : ControllerBase
     {
         var result = await sender.Send(query, ct);
         return result;
+    }
+
+    /// <summary>Public paged reviews for a published product. Example: <c>GET /Products/5/reviews?paging.page=1&amp;paging.pageSize=10</c>.</summary>
+    [HttpGet("{id:int}/reviews")]
+    [AllowAnonymous]
+    public async Task<PageResult<ProductReviewDto>> ListReviews(
+        int id,
+        [FromQuery] ListProductReviewsQuery query,
+        CancellationToken ct)
+    {
+        query.ProductId = id;
+        return await sender.Send(query, ct);
+    }
+
+    /// <summary>Public average rating and review count for a published product.</summary>
+    [HttpGet("{id:int}/reviews/summary")]
+    [AllowAnonymous]
+    public async Task<ProductRatingSummaryDto> RatingSummary(int id, CancellationToken ct)
+    {
+        return await sender.Send(new GetProductRatingSummaryQuery { ProductId = id }, ct);
+    }
+
+    /// <summary>The signed-in customer's own review of this product, or 404 when they have not reviewed it yet.</summary>
+    [HttpGet("{id:int}/reviews/me")]
+    public async Task<ActionResult<ProductReviewDto>> MyReview(int id, CancellationToken ct)
+    {
+        var dto = await sender.Send(new GetMyProductReviewQuery { ProductId = id }, ct);
+        if (dto is null)
+            return NotFound();
+
+        return dto;
+    }
+
+    /// <summary>Creates or updates the signed-in customer's review. Allowed only after a paid order that contains the product.</summary>
+    [HttpPut("{id:int}/reviews")]
+    public async Task<ProductReviewDto> UpsertReview(int id, UpsertProductReviewCommand command, CancellationToken ct)
+    {
+        command.ProductId = id;
+        return await sender.Send(command, ct);
     }
 
     /// <summary>
