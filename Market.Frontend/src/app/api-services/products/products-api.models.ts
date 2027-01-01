@@ -69,6 +69,54 @@ export interface GetProductByIdQueryDto {
  */
 export type ListProductsResponse = PageResult<ListProductsQueryDto>;
 
+/** Matches ProductReviewEntity.Constraints on the backend. */
+export const PRODUCT_REVIEW_MIN_RATING = 1;
+export const PRODUCT_REVIEW_MAX_RATING = 5;
+export const PRODUCT_REVIEW_COMMENT_MAX_LENGTH = 1000;
+
+/**
+ * Response item for GET /Products/{id}/reviews
+ * Corresponds to: ProductReviewDto.cs
+ */
+export interface ProductReviewDto {
+  id: number;
+  productId: number;
+  userId: number;
+  customerName: string;
+  rating: number;
+  comment: string;
+  createdAtUtc: string;
+  modifiedAtUtc: string | null;
+  /** Last change of the review: modifiedAtUtc when updated, otherwise createdAtUtc. */
+  reviewedAtUtc: string;
+}
+
+/**
+ * Response for GET /Products/{id}/reviews/summary
+ * Corresponds to: ProductRatingSummaryDto.cs
+ */
+export interface ProductRatingSummaryDto {
+  productId: number;
+  averageRating: number;
+  reviewCount: number;
+}
+
+/**
+ * Query parameters for GET /Products/{id}/reviews
+ */
+export class ListProductReviewsRequest extends BasePagedQuery {}
+
+export type ListProductReviewsResponse = PageResult<ProductReviewDto>;
+
+/**
+ * Command for PUT /Products/{id}/reviews
+ * Corresponds to: UpsertProductReviewCommand.cs (product id comes from the route)
+ */
+export interface UpsertProductReviewCommand {
+  rating: number;
+  comment: string;
+}
+
 /**
  * Query parameters for GET /Products/name-available (Admin)
  * Corresponds to: CheckProductNameAvailabilityQuery.cs

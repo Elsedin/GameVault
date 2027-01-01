@@ -1,0 +1,202 @@
+<div class="details-page">
+  <a mat-button routerLink="/search" class="back-link">
+    <mat-icon>arrow_back</mat-icon>
+    {{ 'PRODUCT_DETAILS.BACK' | translate }}
+  </a>
+
+  @if (isLoading) {
+    <div class="state">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>{{ 'PRODUCT_DETAILS.LOADING' | translate }}</p>
+    </div>
+  } @else if (errorMessage) {
+    <div class="state">
+      <mat-icon class="state-icon error">error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+      <button mat-stroked-button type="button" (click)="retry()">
+        <mat-icon>refresh</mat-icon>
+        {{ 'COMMON.RETRY' | translate }}
+      </button>
+    </div>
+  } @else if (product) {
+    <section class="hero">
+      <div class="cover">
+        @if (product.coverImagePath | apiUrl; as src) {
+          <img [src]="src" [alt]="product.name" />
+        } @else {
+          <mat-icon class="placeholder" aria-hidden="true">sports_esports</mat-icon>
+        }
+      </div>
+
+      <div class="info">
+        <h1>{{ product.name }}</h1>
+
+        <div class="rating-summary">
+          <div class="stars" aria-hidden="true">
+            @for (star of ratingChoices; track star) {
+              <mat-icon>{{ starIcon(star, summary?.averageRating ?? 0) }}</mat-icon>
+            }
+          </div>
+          @if (summary && summary.reviewCount > 0) {
+            <strong>{{ 'PRODUCT_DETAILS.AVERAGE' | translate: { avg: averageLabel } }}</strong>
+            <span>{{ 'PRODUCT_DETAILS.REVIEW_COUNT' | translate: { count: summary.reviewCount } }}</span>
+          } @else {
+            <span>{{ 'PRODUCT_DETAILS.NO_RATINGS' | translate }}</span>
+          }
+        </div>
+
+        <p class="price">{{ product.priceBam | money }}</p>
+
+        <dl class="meta">
+          @if (product.publisherName) {
+            <dt>{{ 'PRODUCT_DETAILS.PUBLISHER' | translate }}</dt>
+            <dd>{{ product.publisherName }}</dd>
+          }
+          @if (product.developerStudioName) {
+            <dt>{{ 'PRODUCT_DETAILS.STUDIO' | translate }}</dt>
+            <dd>{{ product.developerStudioName }}</dd>
+          }
+          @if (product.releaseDate) {
+            <dt>{{ 'PRODUCT_DETAILS.RELEASE_DATE' | translate }}</dt>
+            <dd>{{ product.releaseDate | date: 'dd.MM.yyyy' }}</dd>
+          }
+        </dl>
+
+        <p class="muted">{{ 'PRODUCT_DETAILS.AVAILABLE' | translate: { count: product.availableLicenseCount } }}</p>
+
+        @if (product.description) {
+          <p class="description">{{ product.description }}</p>
+        }
+
+        @if (outOfStock) {
+          <span class="out-of-stock">{{ 'PRODUCT_DETAILS.OUT_OF_STOCK' | translate }}</span>
+        } @else {
+          <button mat-flat-button class="add-btn" type="button" (click)="addToCart()">
+            <mat-icon>add_shopping_cart</mat-icon>
+            {{ 'PRODUCT_DETAILS.ADD_TO_CART' | translate }}
+          </button>
+        }
+      </div>
+    </section>
+
+    <section class="reviews">
+      <h2>{{ 'PRODUCT_DETAILS.REVIEWS_TITLE' | translate }}</h2>
+
+      <div class="review-form-card">
+        <h3>{{ 'PRODUCT_DETAILS.YOUR_REVIEW' | translate }}</h3>
+
+        @if (!auth.isAuthenticated()) {
+          <p class="muted">{{ 'PRODUCT_DETAILS.LOGIN_TO_REVIEW' | translate }}</p>
+        }
+        @if (auth.isAuthenticated() && (eligibilityLoading || canReview === null)) {
+          <mat-spinner diameter="28"></mat-spinner>
+        } @else if (auth.isAuthenticated() && !canReview) {
+          @if (myReview) {
+            <p class="blocked">{{ 'PRODUCT_DETAILS.EDIT_LOCKED' | translate }}</p>
+            <div class="locked-review">
+              <div class="stars" aria-hidden="true">
+                @for (star of ratingChoices; track star) {
+                  <mat-icon>{{ starIcon(star, myReview.rating) }}</mat-icon>
+                }
+              </div>
+              <p>{{ myReview.comment }}</p>
+            </div>
+          } @else {
+            <p class="blocked">{{ 'PRODUCT_DETAILS.PURCHASE_REQUIRED' | translate }}</p>
+          }
+        } @else {
+          <form [formGroup]="reviewForm" (ngSubmit)="submitReview()">
+            <div class="rating-field">
+              <span class="field-label">{{ 'PRODUCT_DETAILS.RATING_LABEL' | translate }}</span>
+              <div class="star-picker" role="radiogroup" [attr.aria-label]="'PRODUCT_DETAILS.RATING_LABEL' | translate">
+                @for (star of ratingChoices; track star) {
+                  <button
+                    type="button"
+                    class="star-btn"
+                    [class.selected]="(reviewForm.controls.rating.value ?? 0) >= star"
+                    [attr.aria-checked]="reviewForm.controls.rating.value === star"
+                    role="radio"
+                    (click)="setRating(star)"
+                  >
+                    <mat-icon>{{ starIcon(star, reviewForm.controls.rating.value ?? 0) }}</mat-icon>
+                  </button>
+                }
+              </div>
+              @if (reviewForm.controls.rating.touched && reviewForm.controls.rating.invalid) {
+                <div class="field-error">
+                  <app-fit-field-error [control]="reviewForm.controls.rating" />
+                </div>
+              }
+            </div>
+
+            <mat-form-field appearance="outline" class="comment-field">
+              <mat-label>{{ 'PRODUCT_DETAILS.COMMENT_LABEL' | translate }}</mat-label>
+              <textarea
+                matInput
+                formControlName="comment"
+                rows="4"
+                [maxlength]="commentMaxLength"
+                [placeholder]="'PRODUCT_DETAILS.COMMENT_PLACEHOLDER' | translate"
+              ></textarea>
+              <mat-error>
+                <app-fit-field-error [control]="reviewForm.controls.comment" />
+              </mat-error>
+            </mat-form-field>
+
+            <button mat-flat-button class="add-btn" type="submit" [disabled]="isSubmitting">
+              @if (isSubmitting) {
+                <mat-spinner diameter="18"></mat-spinner>
+              }
+              {{ (myReview ? 'PRODUCT_DETAILS.UPDATE' : 'PRODUCT_DETAILS.SUBMIT') | translate }}
+            </button>
+          </form>
+        }
+      </div>
+
+      @if (reviewsLoading) {
+        <p class="muted">{{ 'PRODUCT_DETAILS.REVIEWS_LOADING' | translate }}</p>
+      } @else if (reviews.length === 0) {
+        <p class="muted">{{ 'PRODUCT_DETAILS.NO_REVIEWS' | translate }}</p>
+      } @else {
+        <ul class="review-list">
+          @for (review of reviews; track review.id) {
+            <li class="review-item">
+              <div class="review-head">
+                <strong>{{ review.customerName }}</strong>
+                <div class="stars" aria-hidden="true">
+                  @for (star of ratingChoices; track star) {
+                    <mat-icon>{{ starIcon(star, review.rating) }}</mat-icon>
+                  }
+                </div>
+                <span class="muted">{{ review.reviewedAtUtc | date: 'dd.MM.yyyy HH:mm' }}</span>
+              </div>
+              <p>{{ review.comment }}</p>
+            </li>
+          }
+        </ul>
+
+        @if (reviewsTotalPages > 1) {
+          <div class="pager">
+            <button
+              mat-stroked-button
+              type="button"
+              (click)="goToReviewsPage(reviewsPage - 1)"
+              [disabled]="reviewsPage <= 1 || reviewsLoading"
+            >
+              {{ 'PRODUCT_DETAILS.PREVIOUS' | translate }}
+            </button>
+            <span>{{ 'PRODUCT_DETAILS.PAGE' | translate: { page: reviewsPage, pages: reviewsTotalPages } }}</span>
+            <button
+              mat-stroked-button
+              type="button"
+              (click)="goToReviewsPage(reviewsPage + 1)"
+              [disabled]="reviewsPage >= reviewsTotalPages || reviewsLoading"
+            >
+              {{ 'PRODUCT_DETAILS.NEXT' | translate }}
+            </button>
+          </div>
+        }
+      }
+    </section>
+  }
+</div>
