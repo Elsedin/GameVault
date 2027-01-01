@@ -9,6 +9,7 @@ namespace Market.Infrastructure.Database;
 public partial class DatabaseContext : DbContext, IAppDbContext
 {
     public DbSet<ProductEntity> Products => Set<ProductEntity>();
+    public DbSet<ProductReviewEntity> ProductReviews => Set<ProductReviewEntity>();
     public DbSet<GenreEntity> Genres => Set<GenreEntity>();
     public DbSet<ProductGenreEntity> ProductGenres => Set<ProductGenreEntity>();
     public DbSet<PublisherEntity> Publishers => Set<PublisherEntity>();
