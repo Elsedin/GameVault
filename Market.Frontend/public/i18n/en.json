@@ -312,9 +312,16 @@
   },
   "ADMIN_DASHBOARD": {
     "TITLE": "Dashboard",
-    "SUBTITLE": "Overview of GameVault modules. Cards with links open existing pages; the rest are placeholders.",
+    "SUBTITLE": "Catalog and acquisition status counts, plus shortcuts to existing admin pages.",
     "OPEN": "Open",
     "COMING_SOON": "Coming soon",
+    "LOADING": "Loading catalog stats...",
+    "LOAD_ERROR": "Could not load catalog stats.",
+    "CHARTS": {
+      "ACQUISITIONS_TITLE": "Acquisition requests by status",
+      "PRODUCTS_TITLE": "Products by status",
+      "COUNT": "Count"
+    },
     "CARDS": {
       "ORDERS": {
         "TITLE": "Orders",
