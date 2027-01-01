@@ -8,6 +8,33 @@
   @include admin-page.header-card;
 }
 
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.chart-card {
+  @include admin-page.section-card;
+  margin-bottom: 0;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 280px;
+}
+
+.charts-state {
+  @include admin-page.state;
+  @include admin-page.card;
+  margin-bottom: 24px;
+}
+
+.charts-error {
+  @include admin-page.error-banner;
+}
+
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -89,6 +116,12 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 600px) {

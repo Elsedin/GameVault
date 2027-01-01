@@ -11,6 +11,32 @@
     </div>
   </header>
 
+  @if (isLoading) {
+    <div class="charts-state">
+      {{ 'ADMIN_DASHBOARD.LOADING' | translate }}
+    </div>
+  } @else if (errorMessage) {
+    <div class="charts-error">
+      {{ errorMessage }}
+    </div>
+  } @else {
+    <div class="charts-grid">
+      <section class="chart-card">
+        <h2>{{ 'ADMIN_DASHBOARD.CHARTS.ACQUISITIONS_TITLE' | translate }}</h2>
+        <div class="chart-wrap">
+          <canvas #acquisitionChart></canvas>
+        </div>
+      </section>
+
+      <section class="chart-card">
+        <h2>{{ 'ADMIN_DASHBOARD.CHARTS.PRODUCTS_TITLE' | translate }}</h2>
+        <div class="chart-wrap">
+          <canvas #productChart></canvas>
+        </div>
+      </section>
+    </div>
+  }
+
   <div class="cards-grid">
     @for (card of cards; track card.titleKey) {
       @if (card.link) {

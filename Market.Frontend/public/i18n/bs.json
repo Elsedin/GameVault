@@ -312,9 +312,16 @@
   },
   "ADMIN_DASHBOARD": {
     "TITLE": "Kontrolna tabla",
-    "SUBTITLE": "Pregled GameVault modula. Kartice s linkom otvaraju postojeće stranice; ostale su placeholderi.",
+    "SUBTITLE": "Broj stavki kataloga i nabavki po statusu, plus prečice do postojećih admin stranica.",
     "OPEN": "Otvori",
     "COMING_SOON": "Uskoro",
+    "LOADING": "Učitavanje statistike kataloga...",
+    "LOAD_ERROR": "Statistika kataloga se nije mogla učitati.",
+    "CHARTS": {
+      "ACQUISITIONS_TITLE": "Zahtjevi za nabavku po statusu",
+      "PRODUCTS_TITLE": "Proizvodi po statusu",
+      "COUNT": "Broj"
+    },
     "CARDS": {
       "ORDERS": {
         "TITLE": "Narudžbe",
