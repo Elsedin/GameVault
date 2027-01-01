@@ -25,6 +25,7 @@ public static class DynamicDataSeeder
         await SeedPublishersAndStudiosAsync(context);
         await SeedGenresAsync(context);
         await SeedProductsAsync(context);
+        await EnsureDemoProductCoversAsync(context);
         await SeedOrdersAsync(context);
     }
 
@@ -237,6 +238,7 @@ public static class DynamicDataSeeder
             Status = ProductStatus.Published,
             IsPublished = true,
             AvailableLicenseCount = 100,
+            CoverImagePath = "/demo/products/hollow-knight.png",
             CreatedAtUtc = now.AddDays(-12)
         };
 
@@ -251,6 +253,7 @@ public static class DynamicDataSeeder
             Status = ProductStatus.Published,
             IsPublished = true,
             AvailableLicenseCount = 80,
+            CoverImagePath = "/demo/products/hades.png",
             CreatedAtUtc = now.AddDays(-10)
         };
 
@@ -265,6 +268,7 @@ public static class DynamicDataSeeder
             Status = ProductStatus.Published,
             IsPublished = true,
             AvailableLicenseCount = 60,
+            CoverImagePath = "/demo/products/elden-ring.png",
             CreatedAtUtc = now.AddDays(-8)
         };
 
@@ -279,6 +283,7 @@ public static class DynamicDataSeeder
             Status = ProductStatus.Published,
             IsPublished = true,
             AvailableLicenseCount = 70,
+            CoverImagePath = "/demo/products/cyberpunk-2077.png",
             CreatedAtUtc = now.AddDays(-6)
         };
 
@@ -293,6 +298,7 @@ public static class DynamicDataSeeder
             Status = ProductStatus.Published,
             IsPublished = true,
             AvailableLicenseCount = 120,
+            CoverImagePath = "/demo/products/stardew-valley.png",
             CreatedAtUtc = now.AddDays(-4)
         };
 
@@ -326,6 +332,36 @@ public static class DynamicDataSeeder
 
         await context.SaveChangesAsync();
         Console.WriteLine("? Dynamic seed: 5 published products, 1 draft, genre links added.");
+    }
+
+    /// <summary>
+    /// Existing demo databases were seeded before cover images existed.
+    /// Fill a cover only when the product still has none, so an admin upload is kept.
+    /// </summary>
+    private static async Task EnsureDemoProductCoversAsync(DatabaseContext context)
+    {
+        var covers = new Dictionary<string, string>
+        {
+            ["Hollow Knight"] = "/demo/products/hollow-knight.png",
+            ["Hades"] = "/demo/products/hades.png",
+            ["Elden Ring"] = "/demo/products/elden-ring.png",
+            ["Cyberpunk 2077"] = "/demo/products/cyberpunk-2077.png",
+            ["Stardew Valley"] = "/demo/products/stardew-valley.png"
+        };
+
+        var names = covers.Keys.ToList();
+        var products = await context.Products
+            .Where(p => names.Contains(p.Name) && p.CoverImagePath == null)
+            .ToListAsync();
+
+        if (products.Count == 0)
+            return;
+
+        foreach (var product in products)
+            product.CoverImagePath = covers[product.Name];
+
+        await context.SaveChangesAsync();
+        Console.WriteLine($"? Dynamic seed: cover images set for {products.Count} demo products.");
     }
 
     /// <summary>
