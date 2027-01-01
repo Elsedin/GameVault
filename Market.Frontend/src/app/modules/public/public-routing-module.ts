@@ -7,6 +7,7 @@ import { SearchProductsComponent } from './search-products/search-products.compo
 import { CartPageComponent } from './cart-page/cart-page.component';
 import { CheckoutComponent } from './checkout/checkout.component';
 import { ConverterComponent } from './converter/converter.component';
+import { ProductDetailsComponent } from './product-details/product-details.component';
 import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
 
 const routes: Routes = [
@@ -24,9 +25,14 @@ const routes: Routes = [
         component: SearchProductsComponent
       },
       {
+        path: 'products/:id',
+        component: ProductDetailsComponent
+      },
+      {
         // Legacy /products URLs redirect to catalog search.
         path: 'products',
-        redirectTo: 'search'
+        redirectTo: 'search',
+        pathMatch: 'full'
       },
       {
         path: 'cart',

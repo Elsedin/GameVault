@@ -24,6 +24,11 @@ $text-muted: #9aa3b5;
   }
 }
 
+.product-link {
+  color: inherit;
+  text-decoration: none;
+}
+
 .product-image {
   display: flex;
   align-items: center;

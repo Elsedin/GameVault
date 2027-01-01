@@ -81,11 +81,12 @@ export interface ListOrdersQueryDto {
 
 /**
  * Product info in order items
+ * Corresponds to: ListOrdersWithItemsQueryDtoItemProduct.cs
  */
 export interface ListOrdersWithItemsQueryDtoItemProduct {
-  id: number;
-  name: string | null;
-  price: number;
+  productId: number;
+  productName: string;
+  productCategoryName: string;
 }
 
 /**
@@ -96,10 +97,7 @@ export interface ListOrdersWithItemsQueryDtoItem {
   product: ListOrdersWithItemsQueryDtoItemProduct;
   quantity: number;
   unitPrice: number;
-  discountPercent: number;
-  discountAmount: number;
-  subtotal: number;
-  total: number;
+  lineTotal: number;
 }
 
 /**

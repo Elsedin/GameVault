@@ -10,7 +10,12 @@ import {
   UpdateProductCommand,
   CheckProductNameRequest,
   CheckProductNameResponse,
-  UploadProductImageResponse
+  UploadProductImageResponse,
+  ListProductReviewsRequest,
+  ListProductReviewsResponse,
+  ProductRatingSummaryDto,
+  ProductReviewDto,
+  UpsertProductReviewCommand
 } from './products-api.models';
 import { buildHttpParams } from '../../core/models/build-http-params';
 import { CreatedResponse } from '../../core/models/created-response';
@@ -40,6 +45,37 @@ export class ProductsApiService {
    */
   getById(id: number): Observable<GetProductByIdQueryDto> {
     return this.http.get<GetProductByIdQueryDto>(`${this.baseUrl}/${id}`);
+  }
+
+  /**
+   * GET /Products/{id}/reviews (anonymous)
+   * Public paged reviews, newest first.
+   */
+  listReviews(id: number, request?: ListProductReviewsRequest): Observable<ListProductReviewsResponse> {
+    const params = request ? buildHttpParams(request as any) : undefined;
+    return this.http.get<ListProductReviewsResponse>(`${this.baseUrl}/${id}/reviews`, { params });
+  }
+
+  /**
+   * GET /Products/{id}/reviews/summary (anonymous)
+   */
+  getReviewSummary(id: number): Observable<ProductRatingSummaryDto> {
+    return this.http.get<ProductRatingSummaryDto>(`${this.baseUrl}/${id}/reviews/summary`);
+  }
+
+  /**
+   * GET /Products/{id}/reviews/me → 404 when the signed-in customer has not reviewed this product yet.
+   */
+  getMyReview(id: number): Observable<ProductReviewDto> {
+    return this.http.get<ProductReviewDto>(`${this.baseUrl}/${id}/reviews/me`);
+  }
+
+  /**
+   * PUT /Products/{id}/reviews
+   * Create or update the signed-in customer's review. Allowed only after a paid order that contains the product.
+   */
+  upsertReview(id: number, payload: UpsertProductReviewCommand): Observable<ProductReviewDto> {
+    return this.http.put<ProductReviewDto>(`${this.baseUrl}/${id}/reviews`, payload);
   }
 
   /**
